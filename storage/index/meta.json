@@ -1,14 +1,14 @@
 {
- "docs": 118,
- "chunks": 2380,
- "dim": 512,
- "vector_backend": "faiss",
- "embedding_backend": "local",
- "embedding_model": "BAAI/bge-small-zh-v1.5",
- "chunk_size": 400,
- "chunk_overlap": 60,
- "reranker": "cross_encoder",
- "built_at": "2026-12-17 17:13:35",
- "corpus_dir": "corpus",
- "corpus_fingerprint": "ae7ae32ce1ff2cb0"
+  "docs": 118,
+  "chunks": 2380,
+  "dim": 512,
+  "vector_backend": "faiss",
+  "embedding_backend": "local",
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "chunk_size": 400,
+  "chunk_overlap": 60,
+  "reranker": "cross_encoder",
+  "built_at": "2026-12-17 17:13:35",
+  "corpus_dir": "corpus",
+  "corpus_fingerprint": "818a7aed9ea4e499"
 }

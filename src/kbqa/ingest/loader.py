@@ -97,12 +97,17 @@ def save_upload(content: bytes, filename: str, target_dir: str | Path) -> Path:
 
 
 def corpus_fingerprint(corpus_dir: str | Path) -> str:
-    """语料指纹（文件名 + 修改时间 + 大小）。换了文档就必须重建索引，否则检索会命中过期语料。"""
+    """语料指纹（文件名 + 内容哈希）。换了文档就必须重建索引，否则检索会命中过期语料。
+
+    用内容哈希而不是 mtime：git clone / checkout 会把所有文件的 mtime 刷成当前时间，
+    按 mtime 判断就会在云端每次都误判成「语料变了」，把入库的索引整个重建一遍
+    （118 篇 + 2380 切块在免费额度上要 4–5 分钟，且伴随内存超限风险）。
+    """
     root = Path(corpus_dir)
     entries = []
     for path in sorted(root.rglob("*")):
         if path.is_file() and path.suffix.lower() in SUPPORTED:
-            stat = path.stat()
-            entries.append(f"{path.relative_to(root).as_posix()}|{int(stat.st_mtime)}|{stat.st_size}")
+            body = hashlib.sha1(path.read_bytes()).hexdigest()
+            entries.append(f"{path.relative_to(root).as_posix()}|{body}")
     digest = hashlib.sha1("\n".join(entries).encode("utf-8")).hexdigest()
     return digest[:16]
