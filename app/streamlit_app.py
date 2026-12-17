@@ -17,6 +17,15 @@ import streamlit as st
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE / "src"))
 
+# 云端是按「热重跑脚本」更新代码的，进程不重启，sys.modules 里的旧 kbqa 会一直
+# 生效——改了 multihop/generate 但页面行为还是上一版，很容易误判成「没生效」。
+# 每次代码版本变化时先清掉已导入的 kbqa 模块，再用版本号当缓存键重建流水线。
+CODE_VERSION = "2026-12-17-multihop-1"
+if st.session_state.get("_code_version") != CODE_VERSION:
+    for _mod in [m for m in sys.modules if m == "kbqa" or m.startswith("kbqa.")]:
+        del sys.modules[_mod]
+    st.session_state["_code_version"] = CODE_VERSION
+
 
 def _seed_env_from_secrets() -> None:
     """云端（Streamlit Cloud / Space）把配置放在 secrets 里，这里转进环境变量。
@@ -180,7 +189,7 @@ footer, #MainMenu { visibility: hidden; }
 
 
 @st.cache_resource(show_spinner="加载向量模型与索引…")
-def get_pipeline(corpus_dir: str) -> RagPipeline:
+def get_pipeline(corpus_dir: str, code_version: str) -> RagPipeline:
     settings = Settings.from_env()
     settings.corpus_dir = corpus_dir
     pipeline = RagPipeline(settings)
@@ -336,7 +345,7 @@ def run_turn(pipeline: RagPipeline, question: str, cfg: RunConfig, show_debug: b
 def main() -> None:
     settings = Settings.from_env()
     inject_css()
-    pipeline = get_pipeline(settings.corpus_dir)
+    pipeline = get_pipeline(settings.corpus_dir, CODE_VERSION)
     cfg, show_debug = render_sidebar(pipeline, settings)
 
     history = st.session_state.setdefault("history", [])
