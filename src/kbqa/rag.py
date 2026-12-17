@@ -253,6 +253,17 @@ class RagPipeline:
         queries = (
             self.rewriter.rewrite(question, history) if cfg.use_rewrite else [question]
         ) or [question]
+        # 多跳优先：一个句子里问了两件事，单次 top-k 必然漏一半，交给多跳层逐跳检索
+        if cfg.use_multihop:
+            from .multihop import answer_multihop
+
+            multi = answer_multihop(self, question, cfg, history)
+            if multi is not None:
+                if debug:
+                    multi.debug.update(
+                        {"latency_ms": {"multihop_ms": round((time.perf_counter() - t0) * 1000, 1)}}
+                    )
+                return multi
         t1 = time.perf_counter()
         contexts = self.retrieve(queries, cfg)
         t2 = time.perf_counter()

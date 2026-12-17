@@ -150,7 +150,13 @@ def _units(body: str) -> list[str]:
     return [u for u in units if u.strip()]
 
 
-def _extractive(question: str, contexts: Sequence[Retrieved], limit: int = 3) -> str:
+def _extractive(
+    question: str,
+    contexts: Sequence[Retrieved],
+    limit: int = 3,
+    max_unit_chars: int | None = None,
+    anchor_terms: Sequence[str] | None = None,
+) -> str:
     """无 LLM 时的抽取式回答：按「稀有词加权 + 数字命中」选单元，仍带引用编号，保证可核验。
 
     纯「词命中个数」有两个真实坑：口语填充词（一般、怎么办）在所有片段里都有，
@@ -169,9 +175,30 @@ def _extractive(question: str, contexts: Sequence[Retrieved], limit: int = 3) ->
             text = unit.strip()
             if len(text) < 8:
                 continue
+            # 多跳时每跳只留短句：一整段列传塞进「第1跳」读者没法看，也挤掉第二跳
+            if max_unit_chars and len(text) > max_unit_chars:
+                pieces = [p.strip() for p in re.split(r"(?<=[，,])", text) if p.strip()]
+                buf = ""
+                for piece in pieces:
+                    if len(buf) + len(piece) <= max_unit_chars:
+                        buf += piece
+                    else:
+                        if buf:
+                            units.append((idx, buf, set(tokenize(buf))))
+                        buf = piece
+                if buf:
+                    units.append((idx, buf, set(tokenize(buf))))
+                continue
             units.append((idx, text, set(tokenize(text))))
     if not units:
         return ABSTAIN
+    # 多跳第二跳已经知道问的是谁：不含这个人名的句子基本是别篇的噪声。
+    # 一句都锚不上时宁可口径化说「未提及」，也不拿别篇的句子凑数。
+    if anchor_terms:
+        anchored = [u for u in units if any(term in u[1] for term in anchor_terms if term)]
+        if not anchored:
+            return ABSTAIN
+        units = anchored
 
     df: Counter = Counter()
     for _, _, tokens in units:
@@ -221,6 +248,8 @@ def _extractive(question: str, contexts: Sequence[Retrieved], limit: int = 3) ->
         if len(lines) >= limit:
             break
     # 文言以句号断句，用「。」拼接比「；」更接近原文读感
+    if not lines:
+        return ABSTAIN
     return "。".join(lines) + "。"
 
 

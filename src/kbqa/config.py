@@ -136,8 +136,15 @@ class RunConfig:
     use_authority: bool = True
     use_multi_query: bool = True
     use_router: bool = True
+    use_multihop: bool = True
     recall_k: int = 16
     top_k: int = 5
+
+    def with_overrides(self, **kwargs) -> "RunConfig":
+        """复制一份并改若干字段——多跳时每跳要单独的 top_k，不能动全局配置。"""
+        values = {f: getattr(self, f) for f in self.__dataclass_fields__}
+        values.update(kwargs)
+        return RunConfig(**values)
 
     @classmethod
     def baseline(cls) -> "RunConfig":

@@ -60,11 +60,12 @@ st.set_page_config(
 )
 
 # 示例问题：(按钮短标签, 实际提问)
+# 前四条是「两问合一」的复杂问题，需要拆成多跳分别检索再合并；单跳系统只会答到一半
 EXAMPLES = [
-    ("项羽的叔父是谁", "项羽的叔父是谁？他后来怎么样了？"),
-    ("鸿门宴谁护着沛公", "鸿门宴上替沛公挡剑的是谁？"),
-    ("破釜沉舟", "破釜沉舟这个典故在《史记》里是怎么写的？"),
-    ("不鸣则已，一鸣惊人", "「不鸣则已，一鸣惊人」是谁说的？"),
+    ("侄子 + 巨鹿之战", "项梁的侄子是谁？这个人在巨鹿之战做了什么？"),
+    ("侄子 + 杀宋义", "项梁的侄子是谁？他为什么杀死宋义？"),
+    ("叔父 + 立楚王", "项羽的叔父是谁？项梁起兵时立了谁为楚王？"),
+    ("先祖 + 秦人起源", "恶来的父亲是谁？秦人自认祖先出自哪里？"),
 ]
 
 
@@ -196,15 +197,15 @@ def render_hero() -> None:
     st.markdown(
         """
 <div class="hero">
-  <div class="hero-eyebrow">原文 RAG · 意图路由 · 引用溯源</div>
+  <div class="hero-eyebrow">多跳检索 · 原文 RAG · 图谱关系 · 引用溯源</div>
   <h1 class="hero-title">《史记》原文知识库问答</h1>
-  <p class="hero-sub">问人物、问事件、问原话，答案都从《史记》正文里取，每条都带篇名与原文片段，
-  可以逐条点开核对；原文没写到的细节会直说「未记载」，不做推演。</p>
+  <p class="hero-sub">一个句子里问了两件事时会拆成多跳：先定人（命中图谱关系就直接给原文），
+  再查事，两跳各自检索后合并作答；每条都带篇名与原文片段，可以逐条点开核对。</p>
 </div>
 <div class="scope-grid">
   <div class="scope-card ok">
     <div class="scope-k">能答</div>
-    <p>人物关系（谁是谁的叔父/之子）· 事件经过 · 原话与典故出处 · 纪年与在位 · 名句是谁说的</p>
+    <p>人物关系（谁是谁的叔父/侄子/之子）· 事件经过 · 原话与典故出处 · 纪年与在位 · 一句话里的两问（先定人、再问事）</p>
   </div>
   <div class="scope-card no">
     <div class="scope-k">不答</div>
@@ -268,6 +269,9 @@ def render_debug(answer) -> None:
 
 
 def render_answer(answer) -> None:
+    if answer.mode == "multihop":
+        hops = (answer.debug or {}).get("hops", [])
+        st.caption(f"多跳作答：拆成 {len(hops)} 跳分别检索后合并，每跳只从自己那批片段取原文。")
     st.markdown(answer.text)
     if getattr(answer, "warnings", None):
         st.warning(
@@ -350,7 +354,7 @@ def main() -> None:
             else:
                 st.markdown(turn["content"])
 
-    question = st.chat_input("问点什么，例如：项羽的叔父是谁？")
+    question = st.chat_input("问点什么，例如：项梁的侄子是谁？这个人在巨鹿之战做了什么？")
     if question is None:
         question = st.session_state.pop("pending_question", None)
     else:
