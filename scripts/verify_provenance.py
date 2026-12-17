@@ -92,7 +92,26 @@ def main() -> None:
             print("  ! " + item)
         raise SystemExit("!! 评测集存在与语料不符的证据")
 
-    print("\n全部校验通过：语料来自 Project Gutenberg #24226，未做人工改写；评测证据均可逐字回溯到原文。")
+    print("\n== 4. 图谱关系边溯源 ==")
+    triples_path = ROOT / "kg" / "triples.jsonl"
+    if triples_path.exists():
+        rows = [json.loads(line) for line in triples_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        bad = []
+        for row in rows:
+            if row["quote"] not in corpus_text:
+                bad.append(f"{row['subject']}-{row['relation']}-{row['object']}: 引文不在语料")
+                continue
+            if row["subject"] not in row["quote"] or row["object"] not in row["quote"]:
+                bad.append(f"{row['subject']}-{row['relation']}-{row['object']}: 两端名字不在引文里")
+        print(f"关系边 {len(rows)} 条，引文与两端人名全部可回溯：{len(rows) - len(bad)}/{len(rows)}")
+        if bad:
+            for item in bad[:5]:
+                print("  ! " + item)
+            raise SystemExit("!! 图谱关系边存在不可回溯的项")
+    else:
+        print("尚未生成 kg/triples.jsonl，跳过")
+
+    print("\n全部校验通过：语料来自 Project Gutenberg #24226，未做人工改写；评测证据与图谱引文均可逐字回溯到原文。")
 
 
 if __name__ == "__main__":
