@@ -137,6 +137,7 @@ class RunConfig:
     use_multi_query: bool = True
     use_router: bool = True
     use_multihop: bool = True
+    use_graph: bool = True
     recall_k: int = 16
     top_k: int = 5
 

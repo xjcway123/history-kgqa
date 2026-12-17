@@ -20,7 +20,7 @@ sys.path.insert(0, str(BASE / "src"))
 # 云端是按「热重跑脚本」更新代码的，进程不重启，sys.modules 里的旧 kbqa 会一直
 # 生效——改了 multihop/generate 但页面行为还是上一版，很容易误判成「没生效」。
 # 每次代码版本变化时先清掉已导入的 kbqa 模块，再用版本号当缓存键重建流水线。
-CODE_VERSION = "2026-12-17-multihop-1"
+CODE_VERSION = "2026-12-17-multihop-2"
 if st.session_state.get("_code_version") != CODE_VERSION:
     for _mod in [m for m in sys.modules if m == "kbqa" or m.startswith("kbqa.")]:
         del sys.modules[_mod]
@@ -287,6 +287,8 @@ def render_answer(answer) -> None:
             "引用回查未通过，答案里的数字与所引片段不一致，建议人工复核：\n"
             + "\n".join(f"- {w}" for w in answer.warnings)
         )
+    if answer.mode == "graph":
+        st.caption("图谱直答：命中已逐字校验的亲属边，附原文句与篇名，可点开核对。")
     if answer.mode == "extractive":
         st.caption("抽取式作答：直接从命中片段里摘取原文，不做改写。")
     render_sources(answer)

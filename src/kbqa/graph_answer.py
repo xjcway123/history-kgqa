@@ -1,0 +1,140 @@
+"""关系题直答：问「A 和 B 什么关系」「A 的叔父是谁」时，先看图谱里有没有已校验的边。
+
+为什么单开一层：这类题文本检索出来的往往是「项籍为次将」「项伯者项羽季父也」这种
+旁证句，答不到关系本身。图谱里 70 条边都是逐字回溯过原文、并由确定性校验器判过
+方向的，命中就直答最稳。
+
+同时保留诚实边界：图谱只覆盖已抽出的高置信边，没抽到的亲属关系不在里面，所以答案
+末尾固定注明覆盖口径，并提示可关掉图谱直答、改走原文检索。
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from typing import Sequence
+
+from .generate import parse_citations
+from .kg import lookup as kg_lookup, partner as kg_partner
+from .multihop import ALIASES, REL_RE, _cite_chunk, _short_quote
+from .schema import Answer, Retrieved
+
+PAIR_RE = re.compile(
+    r"([\u4e00-\u9fa5]{2,3})(?:和|与|跟)([\u4e00-\u9fa5]{2,3})(?:之间)?"
+    r"(?:是什么关系|什么关系|有何关系|是何关系|的关系是什么|是什么亲属关系)"
+)
+
+# 关系只报类别、不硬报方向：边里有「A CHILD_OF B」也有「A PARENT_OF B」，
+# 用「父子关系」这类说法既准确又不会把方向说反（方向错了比不答更糟）。
+REL_LABEL = {
+    "CHILD_OF": "父子",
+    "PARENT_OF": "父子",
+    "SIBLING_OF": "兄弟",
+    "UNCLE_OF": "叔侄",
+}
+
+
+@dataclass
+class Fact:
+    subject: str
+    relation: str
+    other: str
+    chapter: str
+    quote: str
+    queried: str = ""
+
+
+def _name_candidates(name: str) -> list[str]:
+    out = [name, *ALIASES.get(name, [])]
+    out += [canonical for canonical, aliases in ALIASES.items() if name in aliases]
+    return list(dict.fromkeys(out))
+
+
+def _edges_between(a: str, b: str) -> list[Fact]:
+    facts: list[Fact] = []
+    for ca in _name_candidates(a):
+        for cb in _name_candidates(b):
+            for edge in _kg_edges():
+                if {edge.subject, edge.object} == {ca, cb}:
+                    facts.append(
+                        Fact(edge.subject, edge.relation, edge.object, edge.chapter, edge.quote, a)
+                    )
+    return facts
+
+
+def _kg_edges():
+    from .kg import load_edges
+
+    return load_edges()
+
+
+def _facts_for_relation(name: str, rel_word: str) -> list[Fact]:
+    facts: list[Fact] = []
+    for cand in _name_candidates(name):
+        for edge in kg_lookup(cand, rel_word):
+            # 保留边的原方向，另记被问的人是谁：方向靠边、措辞靠问法，两者不能混
+            facts.append(
+                Fact(edge.subject, edge.relation, edge.object, edge.chapter, edge.quote, cand)
+            )
+    return facts
+
+
+def _sentence(fact: Fact, anchor: str) -> str:
+    """配对问法只报关系类别：边里既有「A CHILD_OF B」也有「A PARENT_OF B」，硬报方向容易说反。"""
+    label = REL_LABEL.get(fact.relation, fact.relation)
+    return f"{fact.subject} 与 {fact.other} 为{label}关系"
+
+
+def _single_sentence(fact: Fact, rel_word: str) -> str:
+    """问句已经给了方向，答案要把对象点出来；方向取自边的原方向，措辞取自问法。"""
+    q = fact.queried or fact.subject
+    answer_person = fact.other if fact.subject == q else fact.subject
+    if fact.relation == "UNCLE_OF":
+        if rel_word in {"侄子", "侄儿"}:
+            return f"{answer_person} 是 {q} 之侄（原文以「季父」称其叔父）"
+        return f"{answer_person} 是 {q} 的叔父（原文作「季父」）"
+    if fact.relation in {"CHILD_OF", "PARENT_OF"}:
+        if rel_word in {"子", "儿子"}:
+            return f"{answer_person} 是 {q} 之子"
+        return f"{answer_person} 是 {q} 之父"
+    return f"{q} 与 {answer_person} 为兄弟"
+
+
+def answer_graph(question: str, pipeline, cfg) -> Answer | None:
+    """命中图谱边就返回 Answer（mode=graph）；没命中返回 None，交回检索链路。"""
+    pair = PAIR_RE.search(question)
+    rel_word = ""
+    facts: list[Fact] = []
+    if pair:
+        # 「项梁和项籍是什么关系」里 group(2) 会多吞一个「是」，去掉再配边
+        name_b = re.sub(r"(是|的|之间)+$", "", pair.group(2))
+        facts = _edges_between(pair.group(1), name_b)
+    else:
+        single = REL_RE.search(question)
+        if single:
+            rel_word = single.group(2)
+            facts = _facts_for_relation(single.group(1), rel_word)
+    if not facts:
+        return None
+
+    contexts: list[Retrieved] = []
+    lines: list[str] = []
+    for fact in facts[:2]:
+        quote = _short_quote(fact.quote, [fact.subject, fact.other])
+        cite = _cite_chunk(pipeline, quote, cfg, contexts)
+        chapter = re.sub(r"^\d+-", "", fact.chapter)
+        suffix = f"（[{cite}]）" if cite else f"（《{chapter}》，未定位到片段）"
+        stmt = _single_sentence(fact, rel_word) if rel_word else _sentence(fact, fact.subject)
+        lines.append(f"{stmt}；《{chapter}》记「{quote}」{suffix}")
+    text = "；".join(lines) + "。"
+    text += "\n\n（图谱命中的是已逐字校验的 70 条亲属边；原文里另有、但未抽成边的亲属关系不在此列。）"
+
+    return Answer(
+        question=question,
+        text=text,
+        contexts=contexts,
+        queries=[question],
+        mode="graph",
+        debug={"graph": True, "edges": [f"{f.subject}-{f.relation}-{f.other}" for f in facts]},
+        citations=parse_citations(text, contexts),
+    )

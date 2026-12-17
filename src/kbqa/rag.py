@@ -264,6 +264,15 @@ class RagPipeline:
                         {"latency_ms": {"multihop_ms": round((time.perf_counter() - t0) * 1000, 1)}}
                     )
                 return multi
+        # 关系直答：问「A 和 B 什么关系」/「A 的叔父是谁」，图谱有已校验的边就直接答
+        if cfg.use_graph:
+            from .graph_answer import answer_graph
+
+            graph = answer_graph(question, self, cfg)
+            if graph is not None:
+                if debug:
+                    graph.debug["latency_ms"] = {"graph_ms": round((time.perf_counter() - t0) * 1000, 1)}
+                return graph
         t1 = time.perf_counter()
         contexts = self.retrieve(queries, cfg)
         t2 = time.perf_counter()
