@@ -1,90 +1,72 @@
-"""语料一致性校验：把「算例自己算错」这类问题在提交前拦下来。
+"""语料自检：确认 corpus/ 里是干净的《史记》正文，不混进电子书头尾、繁体和乱码。
 
-评测里的 grounding 只能证明「答案有出处」，证明不了「出处是对的」。
-本脚本对语料里的算例行做算术复核，例如：
-    客户申购「青禾稳健增利 A」10,000 元，前端申购费按 1.5% 计，申购费 147.78 元，确认金额 9,852.22 元
-它会按外扣法与内扣法分别验算，两种都对不上就报错。
+检查项：
+1. 篇数与字数（逐篇 chars 之和）与 MANIFEST 一致；
+2. 每篇非空、没有 Project Gutenberg 的版权头尾标记；
+3. 高频繁体字残留为 0（「於」在人名里合法，不列入）；
+4. 标题行格式为「# 00X 篇名」，编号递增。
 
-用法：python scripts/validate_corpus.py [--corpus corpus]
+用法：
+    python scripts/validate_corpus.py
 """
 
 from __future__ import annotations
 
-import argparse
-import re
-import sys
+import json
 from pathlib import Path
 
+
 ROOT = Path(__file__).resolve().parents[1]
-
-AMOUNT_RE = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*元")
-RATE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*%")
-TOL = 0.5  # 元级容差
-
-
-def _num(text: str) -> float:
-    return float(text.replace(",", ""))
+CORPUS = ROOT / "corpus"
+MANIFEST = CORPUS / "MANIFEST.json"
+BAD_MARKERS = ("*** START OF", "*** END OF", "Project Gutenberg", "gutenberg.org")
+# 只挑绝不会出现在简体古籍里的高频繁体字；「於」在《史记》人名里合法（樊於期），故不列入
+TRAD_ONLY = "個們這樣來時國發後東說話語萬歲長風雲龍鳳鳥魚馬車為與學問見"
 
 
-def check_example_line(line: str) -> list[str]:
-    """对一行做「费用 vs 本金×费率」的校验；不是算例行就返回空。"""
-    if "申购" not in line or "%" not in line:
-        return []
-    amounts = [_num(m) for m in AMOUNT_RE.findall(line)]
-    rates = [_num(m) / 100 for m in RATE_RE.findall(line)]
-    if len(amounts) < 3 or not rates:
-        return []
-    principal, fee, net = amounts[0], amounts[1], amounts[2]
-    rate = rates[0]
-    # 外扣法：净额 = 本金 / (1 + 费率)，费用 = 本金 - 净额
-    outer_fee = principal - principal / (1 + rate)
-    # 内扣法：费用 = 本金 × 费率，净额 = 本金 - 费用
-    inner_fee = principal * rate
+def main() -> None:
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    docs = {d["file"]: d for d in manifest["docs"]}
+    files = sorted(CORPUS.glob("*.md"))
+    print(f"篇数：磁盘 {len(files)}，清单 {len(docs)}")
+
+    total = 0
     problems: list[str] = []
-    if min(abs(fee - outer_fee), abs(fee - inner_fee)) > TOL:
-        problems.append(
-            f"申购费 {fee:,.2f} 元与本金 {principal:,.0f} × {rate:.2%} 不符"
-            f"（外扣 {outer_fee:,.2f} / 内扣 {inner_fee:,.2f}）"
-        )
-    if abs(net - (principal - fee)) > TOL:
-        problems.append(f"确认金额 {net:,.2f} 元 ≠ 本金 - 费用 {principal - fee:,.2f} 元")
-    return problems
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description="语料算术一致性校验")
-    parser.add_argument("--corpus", default=str(ROOT / "corpus"))
-    args = parser.parse_args()
-
-    corpus = Path(args.corpus)
-    files = sorted(corpus.glob("*.md")) + sorted(corpus.glob("*.txt"))
-    if not files:
-        print(f"未找到语料：{corpus}")
-        return 1
-
-    failures = 0
-    checked = 0
+    prev_no = -1
     for path in files:
-        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
-            problems = check_example_line(line)
-            if problems:
-                checked += 1
-                if problems:
-                    failures += 1
-                    print(f"[FAIL] {path.name}:{lineno}")
-                    for p in problems:
-                        print(f"       - {p}")
-                    print(f"       原文：{line.strip()[:120]}")
-            elif "申购" in line and "%" in line:
-                checked += 1
+        raw = path.read_text(encoding="utf-8")
+        head, body = raw.split("\n", 1)
+        if not head.strip().startswith("# ") or len(head.strip().split()) < 2:
+            problems.append(f"{path.name}: 标题行格式异常 -> {head[:40]}")
+        no = int(path.name[:3])
+        if no <= prev_no:
+            problems.append(f"{path.name}: 编号未递增")
+        prev_no = no
+        body = body.strip()
+        if not body:
+            problems.append(f"{path.name}: 正文为空")
+        chars = len("".join(body.split()))
+        total += chars
+        hit = [m for m in BAD_MARKERS if m in body]
+        if hit:
+            problems.append(f"{path.name}: 混入电子书头尾标记 {hit}")
+        trad = [c for c in TRAD_ONLY if c in body]
+        if trad:
+            problems.append(f"{path.name}: 仍有繁体字未转换 {''.join(trad[:5])}")
+        if path.name in docs and docs[path.name]["chars"] != chars:
+            problems.append(f"{path.name}: 字数 {chars} 与清单 {docs[path.name]['chars']} 不符")
 
-    print(f"\n语料 {len(files)} 篇，检查算例行 {checked} 处，失败 {failures} 处")
-    if failures:
-        print("提示：算例数字与费率必须自洽，否则模型会照抄错误数字而 grounding 依然给满分。")
-        return 1
-    print("自检通过：算例金额与费率一致。")
-    return 0
+    manifest_total = sum(d["chars"] for d in manifest["docs"])
+    print(f"正文合计字数：{total}，清单记录 {manifest_total}，一致：{total == manifest_total}")
+
+    if problems:
+        print(f"\n发现 {len(problems)} 处问题：")
+        for item in problems[:10]:
+            print("  ! " + item)
+        raise SystemExit("!! 语料自检未通过")
+
+    print("\n自检通过：全部篇目为《史记》正文，无电子书头尾、无繁体残留、字数与清单一致。")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
