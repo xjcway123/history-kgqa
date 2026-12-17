@@ -15,3 +15,5 @@ storage/models/
 
 # Streamlit 本地缓存
 .streamlit/secrets.toml
+app_err.log
+app_out.log

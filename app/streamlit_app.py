@@ -49,7 +49,7 @@ from kbqa.ingest.loader import save_upload  # noqa: E402
 from kbqa.rag import RagPipeline  # noqa: E402
 
 st.set_page_config(
-    page_title="基金产品与合规知识库问答",
+    page_title="《史记》原文知识库问答",
     page_icon="📘",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -57,10 +57,10 @@ st.set_page_config(
 
 # 示例问题：(按钮短标签, 实际提问)
 EXAMPLES = [
-    ("A 类份额申购费率", "A 类份额的申购费率是多少？通过代销渠道申购执行什么费率？"),
-    ("申购 1 万元的手续费", "申购 1 万元要交多少手续费？确认金额是多少？"),
-    ("风险测评有效期", "客户风险测评的有效期是多久？过期了要怎么处理？"),
-    ("赎回款到账时间", "赎回款一般几个工作日能到账？"),
+    ("项羽的叔父是谁", "项羽的叔父是谁？他后来怎么样了？"),
+    ("鸿门宴谁护着沛公", "鸿门宴上替沛公挡剑的是谁？"),
+    ("破釜沉舟", "破釜沉舟这个典故在《史记》里是怎么写的？"),
+    ("不鸣则已，一鸣惊人", "「不鸣则已，一鸣惊人」是谁说的？"),
 ]
 
 
@@ -192,19 +192,19 @@ def render_hero() -> None:
     st.markdown(
         """
 <div class="hero">
-  <div class="hero-eyebrow">RAG · 意图路由 · 引用溯源</div>
-  <h1 class="hero-title">基金产品要素与合规知识库问答</h1>
-  <p class="hero-sub">问费率、申赎确认、适当性、投诉与反洗钱流程，答案是带原文出处的片段，
-  可以逐条点开核对；持仓收益、涨跌预测、买卖建议这类问题在检索之前就被拦住，不会让模型自由发挥。</p>
+  <div class="hero-eyebrow">原文 RAG · 意图路由 · 引用溯源</div>
+  <h1 class="hero-title">《史记》原文知识库问答</h1>
+  <p class="hero-sub">问人物、问事件、问原话，答案都从《史记》正文里取，每条都带篇名与原文片段，
+  可以逐条点开核对；原文没写到的细节会直说「未记载」，不做推演。</p>
 </div>
 <div class="scope-grid">
   <div class="scope-card ok">
     <div class="scope-k">能答</div>
-    <p>产品要素与份额类别 · 费率与费用计算 · 申赎确认与到账时间 · 风险等级与适当性 · 净值披露 · 定投与投顾规则 · 投诉与反洗钱流程</p>
+    <p>人物关系（谁是谁的叔父/之子）· 事件经过 · 原话与典故出处 · 纪年与在位 · 名句是谁说的</p>
   </div>
   <div class="scope-card no">
     <div class="scope-k">不答</div>
-    <p>我的持仓赚了多少 · 现在该不该买 / 该不该卖 · 明年能涨多少 · 具体推荐哪只产品 —— 一律给合规话术，不检索、不生成</p>
+    <p>给历史人物打分 / 该不该杀他 · 「如果项羽过了江东会怎样」 · 近现代史 · 原文没写的细节 —— 一律固定话术，不检索、不生成</p>
   </div>
 </div>
         """,
@@ -232,7 +232,7 @@ def render_sources(answer) -> None:
     st.caption(f"引用 {len(answer.contexts)} 条 · 点开可看原文片段")
     for idx, item in enumerate(answer.contexts, start=1):
         chunk = item.chunk
-        badge = "⚠️ 已废止" if chunk.status == "superseded" else "✅ 现行"
+        badge = f"《{chunk.doc_title}》"
         with st.expander(f"{badge}　[{idx}]　{chunk.doc_title} · {chunk.section}"):
             try:
                 rerank_txt = f"{float(item.rerank_score):.2f}"
@@ -302,7 +302,7 @@ def render_sidebar(pipeline: RagPipeline, settings: Settings) -> tuple[RunConfig
                 st.rerun()
 
         st.divider()
-        st.caption("示例语料为虚构合成，非任何真实机构的正式制度。")
+        st.caption("语料为 Project Gutenberg #24226 公版《史记》，仅做繁转简，未改写原文。")
 
     cfg = RunConfig(use_bm25=use_bm25, use_rerank=use_rerank, top_k=top_k)
     return cfg, show_debug
