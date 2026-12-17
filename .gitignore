@@ -1,5 +1,7 @@
-# 运行产物
-storage/
+# 运行产物（索引入库：语料固定，索引能省掉云端每次冷启动 4–5 分钟重建）
+storage/*
+!storage/index/
+!storage/index/*
 *.log
 eval/results/*.json.tmp
 
