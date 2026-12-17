@@ -346,7 +346,7 @@ def main() -> None:
             else:
                 st.markdown(turn["content"])
 
-    question = st.chat_input("问点什么，例如：申购 1 万元要交多少手续费？")
+    question = st.chat_input("问点什么，例如：项羽的叔父是谁？")
     if question is None:
         question = st.session_state.pop("pending_question", None)
     else:
