@@ -44,6 +44,10 @@ def _seed_env_from_secrets() -> None:
 
 _seed_env_from_secrets()
 
+# 重排后端固定为词面重排：文言语料上 cross-encoder 反而更差（全量评测
+# miss 0.639 vs 词面 0.833），云端 secrets 里若还留着 auto 会盖掉 .env。
+os.environ["KBQA_RERANK_BACKEND"] = "lexical"
+
 from kbqa.config import RunConfig, Settings  # noqa: E402
 from kbqa.ingest.loader import save_upload  # noqa: E402
 from kbqa.rag import RagPipeline  # noqa: E402
