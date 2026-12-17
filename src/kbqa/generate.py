@@ -150,7 +150,7 @@ def _units(body: str) -> list[str]:
     return [u for u in units if u.strip()]
 
 
-def _extractive(question: str, contexts: Sequence[Retrieved], limit: int = 4) -> str:
+def _extractive(question: str, contexts: Sequence[Retrieved], limit: int = 3) -> str:
     """无 LLM 时的抽取式回答：按「稀有词加权 + 数字命中」选单元，仍带引用编号，保证可核验。
 
     纯「词命中个数」有两个真实坑：口语填充词（一般、怎么办）在所有片段里都有，
@@ -208,11 +208,20 @@ def _extractive(question: str, contexts: Sequence[Retrieved], limit: int = 4) ->
         if any(len(toks & s) / (len(toks | s) or 1) > 0.7 for s in selected):
             continue
         selected.append(toks)
-        body = unit.strip().strip("。").replace("\n", "；").replace("。；", "；").strip("；")
+        body = unit.strip().strip("。")
+        # 文言原文常以「」引语开头，直接拼接会出现「；」张良曰：」这种断句噪声
+        body = body.lstrip("」』）)、,，；;：:。").strip()
+        body = body.replace("\n", "。").replace("。。", "。").strip("。")
+        if not body:
+            continue
+        # 引号不闭合说明这句被切断了（如「张良曰：「谁为大王…），读起来像病句，直接跳过
+        if body.count("「") != body.count("」"):
+            continue
         lines.append(f"{body}（[{idx}]）")
         if len(lines) >= limit:
             break
-    return "；".join(lines) + "。"
+    # 文言以句号断句，用「。」拼接比「；」更接近原文读感
+    return "。".join(lines) + "。"
 
 
 def verify_citations(text: str, contexts: Sequence[Retrieved]) -> list[str]:

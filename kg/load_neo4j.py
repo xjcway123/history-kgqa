@@ -114,6 +114,12 @@ def main() -> None:
             rows=mentions,
         )
 
+        # 关系边两端的人物若不在规则词典里（LLM 抽出来的新名字），先补建节点
+        s.run(
+            "UNWIND $names AS n MERGE (:Person {name:n})",
+            names=sorted({n for t in triple_rows for n in (t["subject"], t["object"])} - set(gaz)),
+        )
+
         s.run(
             "UNWIND $rows AS r MATCH (a:Person {name:r.s}), (b:Person {name:r.o}) "
             "MERGE (a)-[e:REL {type:r.rel}]->(b) SET e.quote=r.q, e.chapter=r.ch",
