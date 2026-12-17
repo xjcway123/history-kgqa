@@ -17,3 +17,5 @@ storage/models/
 .streamlit/secrets.toml
 app_err.log
 app_out.log
+
+*.bak
