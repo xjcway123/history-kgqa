@@ -1,0 +1,729 @@
+{
+ "source": {
+  "id": "Project Gutenberg eBook #24226（史記，司馬遷；Release date 2008-01-10）",
+  "url": "https://www.gutenberg.org/cache/epub/24226/pg24226.txt",
+  "license": "Project Gutenberg License：美国境内公有领域，可自由复制、赠送、再使用；仅在再分发时保留 Gutenberg 头尾声明。本项目未做任何改写，仅繁→简字符转换。",
+  "file": "shiji_gutenberg.txt",
+  "file_sha256": "cbec9346843e2f7bb9eb548dd9f708597e3d9684bbab1037cb9c2dbea88754ed",
+  "file_bytes": 1977089
+ },
+ "build": {
+  "built_at": "2026-12-17 17:12:10",
+  "script": "scripts/build_corpus.py",
+  "conversion": "opencc t2s（仅繁简字符映射，不改字、不补句、不删段）",
+  "paragraph_rule": "行首两个全角空格为新段起点，其余行视为同段续行",
+  "docs": 118,
+  "chars": 619942,
+  "skipped": "十表（侯者名册）与不足 200 字的残篇"
+ },
+ "docs": [
+  {
+   "file": "001-五帝本纪.md",
+   "paragraphs": 28,
+   "chars": 4658,
+   "sha256": "33e2defe8ac2d7db606905d3aa6e7dab266d3ddae121b810196723d980752c2e"
+  },
+  {
+   "file": "002-夏本纪.md",
+   "paragraphs": 34,
+   "chars": 4170,
+   "sha256": "d3be566df109c46776e72ee70d80929e54c66836db68d00f137e0fc973453b59"
+  },
+  {
+   "file": "003-殷本纪.md",
+   "paragraphs": 36,
+   "chars": 3660,
+   "sha256": "68357fc5c100eaa9cb9a3cee24bf94202af5ccaa2d93570cf9f52c3a01850e77"
+  },
+  {
+   "file": "004-周本纪.md",
+   "paragraphs": 82,
+   "chars": 10397,
+   "sha256": "9c3d056614519e167111c3a82453c13b019bf3ca80913645152058ff56e83072"
+  },
+  {
+   "file": "005-秦本纪.md",
+   "paragraphs": 71,
+   "chars": 10459,
+   "sha256": "b223585ceedf8137d74f31b812d849c5b911be24da2097907c35099db1f6cf59"
+  },
+  {
+   "file": "006-秦始皇本纪.md",
+   "paragraphs": 116,
+   "chars": 16029,
+   "sha256": "7667df3de4a998a87a6c87f68da60f25f856c582c006dee63cdc4f290c927f38"
+  },
+  {
+   "file": "007-项羽本纪.md",
+   "paragraphs": 45,
+   "chars": 11121,
+   "sha256": "bd8eb561643b4a7210ba8ca070bd6f76596bb31400b525a169506f87ce59dcc0"
+  },
+  {
+   "file": "008-高祖本纪.md",
+   "paragraphs": 184,
+   "chars": 23216,
+   "sha256": "a3472e3a70edada7d2aba6d1a6f235e1e2c2687677c915ee4607f943209b2bc6"
+  },
+  {
+   "file": "009-孝文本纪.md",
+   "paragraphs": 42,
+   "chars": 6724,
+   "sha256": "b959431a11b48b8bd998c0227ce65286c9f72a5dad3c45a793129779e8aa963d"
+  },
+  {
+   "file": "010-孝景本纪.md",
+   "paragraphs": 19,
+   "chars": 1738,
+   "sha256": "adf050ae19b822879b5b81b92a19989c96d47ad09f0dbcacb24d7de28adf15a1"
+  },
+  {
+   "file": "011-孝武本纪.md",
+   "paragraphs": 54,
+   "chars": 7881,
+   "sha256": "b3323aa70aca01bcc8c191351ae60bc9a4f7b1bcace9f4e090fe41401e078328"
+  },
+  {
+   "file": "021-礼书.md",
+   "paragraphs": 18,
+   "chars": 2924,
+   "sha256": "608ed8607fd41568809a0151aeb03478968fb909dcc31028b684f3cdf363edb2"
+  },
+  {
+   "file": "022-乐书.md",
+   "paragraphs": 68,
+   "chars": 8476,
+   "sha256": "3f931cec022e1594e45635f710ae22c32fa9f474547472e6bc7d562114c9cd27"
+  },
+  {
+   "file": "023-律书.md",
+   "paragraphs": 23,
+   "chars": 3140,
+   "sha256": "58ac735330c9ef5de940b6ce22b9bff826c0f2fecebcef5e002e06d18b0e7afa"
+  },
+  {
+   "file": "024-历书.md",
+   "paragraphs": 240,
+   "chars": 3962,
+   "sha256": "92a098bcef742dbd01cb016b913186fbd113677ec70cf671daefed2c6f191dc4"
+  },
+  {
+   "file": "025-天官书.md",
+   "paragraphs": 133,
+   "chars": 10673,
+   "sha256": "722bfe11a3e863346896c92d2a718b33183e6d720bd4701b0866372bd94fef2c"
+  },
+  {
+   "file": "026-封禅书.md",
+   "paragraphs": 104,
+   "chars": 13312,
+   "sha256": "c5ddb3039d04e0735a47440f78f2bdaede181ba13d5476e419345bb64d0d4b74"
+  },
+  {
+   "file": "027-河渠书.md",
+   "paragraphs": 15,
+   "chars": 2043,
+   "sha256": "9169b9d195974bb14502de4101d2385b5ed2a36a80e942a1673f572ae17d2317"
+  },
+  {
+   "file": "028-平准书.md",
+   "paragraphs": 53,
+   "chars": 6485,
+   "sha256": "b704bf610c5d0cfda630f7355b9b74f09e3706122dbda7e4a1f0f11ea2df910a"
+  },
+  {
+   "file": "029-吴太伯世家.md",
+   "paragraphs": 41,
+   "chars": 4721,
+   "sha256": "dfccf076a5ee6ddfa17401cb4d91ca1450c57cbca85aa50fe516b3aee959f3df"
+  },
+  {
+   "file": "030-齐太公世家.md",
+   "paragraphs": 82,
+   "chars": 8965,
+   "sha256": "89d58acb1be857f9d9c258caa90d9fe3614cf50980bb299c43f7cad206d5718d"
+  },
+  {
+   "file": "031-鲁周公世家.md",
+   "paragraphs": 82,
+   "chars": 7217,
+   "sha256": "8bb36af1f156aee1952ff6f3031a58be213f984332a126f15a95137156e7a2ce"
+  },
+  {
+   "file": "032-燕召公世家.md",
+   "paragraphs": 36,
+   "chars": 3174,
+   "sha256": "2f50efd2006050c8e01c00d952f1700463f29468a61065dbddde213e6c9fe5d4"
+  },
+  {
+   "file": "033-管蔡世家.md",
+   "paragraphs": 41,
+   "chars": 3095,
+   "sha256": "e3512fd12e2450fa7ce81c8f2fb79963a30ef2ee8b3908cd1ef8f021c7fd04c4"
+  },
+  {
+   "file": "034-陈杞世家.md",
+   "paragraphs": 32,
+   "chars": 3036,
+   "sha256": "04c1de9b48cc45501342e2effaa83b6389de4181aae6711e22de3996e3c99076"
+  },
+  {
+   "file": "035-卫康叔世家.md",
+   "paragraphs": 52,
+   "chars": 4233,
+   "sha256": "1b23c32e956e3555971935f637f3788656847c0e6c3ca9224ecfe38c9ee38afb"
+  },
+  {
+   "file": "036-宋微子世家.md",
+   "paragraphs": 58,
+   "chars": 5311,
+   "sha256": "ce979a4e46adf2ce10a06531100c66f30ebd8e96c817f6aff6efed875a2834c3"
+  },
+  {
+   "file": "037-晋世家.md",
+   "paragraphs": 144,
+   "chars": 15249,
+   "sha256": "36d4c1642bf76a1ff902d90ac98f6e6794ed0ad3e2cfda54989c439db1ae84fa"
+  },
+  {
+   "file": "038-楚世家.md",
+   "paragraphs": 102,
+   "chars": 13159,
+   "sha256": "497a240ac5af4519de8ceebb32ea905475c950633c515237a9767d9d3ffbef8d"
+  },
+  {
+   "file": "039-越王句践世家.md",
+   "paragraphs": 27,
+   "chars": 4658,
+   "sha256": "46514b412e0884484254a3e3203e859ab7fc2c6b3f8d5bafdbbb265a69e7df30"
+  },
+  {
+   "file": "040-郑世家.md",
+   "paragraphs": 62,
+   "chars": 5916,
+   "sha256": "c080f583e02ef9d536bf01dc9dee34b6296bb8348f428242d3e76717cc034448"
+  },
+  {
+   "file": "041-赵世家.md",
+   "paragraphs": 119,
+   "chars": 14138,
+   "sha256": "420f9059e85288c294309fe5478f6efc26e757564dfe77d1057e48d156d7c61b"
+  },
+  {
+   "file": "042-魏世家.md",
+   "paragraphs": 76,
+   "chars": 6684,
+   "sha256": "abfb7073a513adb43a14fcde24395794ddedef7bbd65b85df78e244377b8990f"
+  },
+  {
+   "file": "043-韩世家.md",
+   "paragraphs": 36,
+   "chars": 3070,
+   "sha256": "b15adb3414a5199b59472aa745eace64da85c4b36e2f72a942f848505e85cf72"
+  },
+  {
+   "file": "044-田敬仲完世家.md",
+   "paragraphs": 57,
+   "chars": 7122,
+   "sha256": "25ad919a7099cd91c186c5a671334b0abbef020729e56d4d47f9913a8e13b213"
+  },
+  {
+   "file": "045-孔子世家.md",
+   "paragraphs": 86,
+   "chars": 9410,
+   "sha256": "86ec09f79948acf2a2d830f1313844beafefc5283ed5bce5de10f15881691878"
+  },
+  {
+   "file": "046-陈涉世家.md",
+   "paragraphs": 28,
+   "chars": 3892,
+   "sha256": "abd45fe4a9fe82782eaa711f6cb57867bf4d15d7cea31c3295a35f5f0f2cec5f"
+  },
+  {
+   "file": "047-外戚世家.md",
+   "paragraphs": 47,
+   "chars": 5063,
+   "sha256": "61e72e87124ca6f25fc909c0e6fd80fc2aac7667359be520d9ddf3a767a6fba4"
+  },
+  {
+   "file": "048-楚元王世家.md",
+   "paragraphs": 11,
+   "chars": 978,
+   "sha256": "4e8cd9a4fb6dc4dc9c80951ebd76fb7d1401a02f393e2cb5d0724d0b064fa4bb"
+  },
+  {
+   "file": "049-荆燕世家.md",
+   "paragraphs": 12,
+   "chars": 1369,
+   "sha256": "c901df1ae67ff102a3a15bdba6e31b57c8f29a2238c10401dcf087c9dd2a2f38"
+  },
+  {
+   "file": "050-齐悼惠王世家.md",
+   "paragraphs": 45,
+   "chars": 4281,
+   "sha256": "8500f67ae6293e79b0b0636c816f4c7242aceb9b77637a0864659cc7a3c850ae"
+  },
+  {
+   "file": "051-萧相国世家.md",
+   "paragraphs": 18,
+   "chars": 2284,
+   "sha256": "fd9a6ec16d2d69e82db1c93f786739490ca0b3d2fa8ea580f0e8875b622f61c1"
+  },
+  {
+   "file": "052-曹相国世家.md",
+   "paragraphs": 19,
+   "chars": 2461,
+   "sha256": "6565eed90fabbc0510c30af388061f54288d8b266bcb33a69a224244313f6b14"
+  },
+  {
+   "file": "053-留侯世家.md",
+   "paragraphs": 31,
+   "chars": 4987,
+   "sha256": "0c2afdc5ff6708a83f94dd6961a580c3cdc26a782e20cae11e7496802ea78069"
+  },
+  {
+   "file": "054-陈丞相世家.md",
+   "paragraphs": 29,
+   "chars": 4378,
+   "sha256": "e19c662cdfdb298ec6ba1e24aeea35d5c19b2d10db3eb7c981c5330459131aa3"
+  },
+  {
+   "file": "055-绛侯周勃世家.md",
+   "paragraphs": 24,
+   "chars": 3467,
+   "sha256": "f4b36f28234cbada6e0dc0eee8424b79d16d268229e9734dc32f04d2f681aa33"
+  },
+  {
+   "file": "056-梁孝王世家.md",
+   "paragraphs": 27,
+   "chars": 3804,
+   "sha256": "4624158dbdb010aa283630c3f17c8d93c91f8307d50a67e38975f252c38a4023"
+  },
+  {
+   "file": "057-五宗世家.md",
+   "paragraphs": 39,
+   "chars": 2908,
+   "sha256": "80cddb37f2e70acafdc78e52b91382ae6c1418a0a3e5da951270dcd897d702d5"
+  },
+  {
+   "file": "058-三王世家.md",
+   "paragraphs": 34,
+   "chars": 5022,
+   "sha256": "10a499d581ecdb28cb3a4b0e383256cbafdbca146d3cd327edd927fd76d24e41"
+  },
+  {
+   "file": "059-伯夷列传.md",
+   "paragraphs": 6,
+   "chars": 1041,
+   "sha256": "dd9664f53fb3870ac5c60429a2be109484a4ee5686a8cac57bd3cbe31e2d0d3e"
+  },
+  {
+   "file": "060-管晏列传.md",
+   "paragraphs": 9,
+   "chars": 1292,
+   "sha256": "43a212a28dccba158b0df03772c75cc760d8405413f7b7a84d2b1124c7d6e2e5"
+  },
+  {
+   "file": "061-老子韩非列传.md",
+   "paragraphs": 28,
+   "chars": 2685,
+   "sha256": "6f2d011aaba29c7a607f5657e90cb557b330af750e1f90a0aae09088071eb54a"
+  },
+  {
+   "file": "062-司马穰苴列传.md",
+   "paragraphs": 5,
+   "chars": 997,
+   "sha256": "545b8c352021627098342016f1b55a7274b5f454bdb616a62654fec318fffd68"
+  },
+  {
+   "file": "063-孙子吴起列传.md",
+   "paragraphs": 16,
+   "chars": 2868,
+   "sha256": "eda83a81dafd8bcd5b6680ffc6ad92035d492a010331d95679bf62410c1a2085"
+  },
+  {
+   "file": "064-伍子胥列传.md",
+   "paragraphs": 25,
+   "chars": 3938,
+   "sha256": "79f9d41125f60ae1fcf2fe04e68a033813925bb5a9d1b0c7e39757fee63898f6"
+  },
+  {
+   "file": "065-仲尼弟子列传.md",
+   "paragraphs": 152,
+   "chars": 6760,
+   "sha256": "abff486c58c925eb124322b2db36f587bfdd24c563b160981709964af322668a"
+  },
+  {
+   "file": "066-商君列传.md",
+   "paragraphs": 12,
+   "chars": 3352,
+   "sha256": "0a0d6c29e1f0ba185ce76ebadd3e0b6b098d9b194cac29db4f6a70632fdac8c2"
+  },
+  {
+   "file": "067-苏秦列传.md",
+   "paragraphs": 67,
+   "chars": 9027,
+   "sha256": "e58826c63c3469b71782b6d805c4022d0eed61445cf62aff55d53893947ee1b4"
+  },
+  {
+   "file": "068-张仪列传.md",
+   "paragraphs": 60,
+   "chars": 8405,
+   "sha256": "044a1671c91d7b86b773529f80555653786c728ee8c8085d6480fd0ba722fff3"
+  },
+  {
+   "file": "069-樗里子甘茂列传.md",
+   "paragraphs": 21,
+   "chars": 3979,
+   "sha256": "7cbaece8ef0483d33acfe7693fd3ed29bfb5d668c637a3cc4cd88b2a2a5eb979"
+  },
+  {
+   "file": "070-穰侯列传.md",
+   "paragraphs": 12,
+   "chars": 2145,
+   "sha256": "856afbe09b87a362a5a501d36d724e4cd7f2735ad95c34939cf7b07659610e12"
+  },
+  {
+   "file": "071-白起王翦列传.md",
+   "paragraphs": 16,
+   "chars": 3177,
+   "sha256": "728e67700fa9803b845b232b894c6573b002c4ab4560510cb8e3a82c5be5470a"
+  },
+  {
+   "file": "072-孟子荀卿列传.md",
+   "paragraphs": 14,
+   "chars": 1778,
+   "sha256": "86084a0951d222df51b02b1c91afcbff311c8096114203b965330cb24892e224"
+  },
+  {
+   "file": "073-孟尝君列传.md",
+   "paragraphs": 20,
+   "chars": 4473,
+   "sha256": "440a9b7f95fe9bdd38653c685dc801d6f2aacb1069512d21c8b18fe55400dbc1"
+  },
+  {
+   "file": "074-平原君虞卿列传.md",
+   "paragraphs": 20,
+   "chars": 4188,
+   "sha256": "6bf64506e562389e7da0bf2de75a04b757183293f6edd858e1fc0c955606528f"
+  },
+  {
+   "file": "075-魏公子列传.md",
+   "paragraphs": 18,
+   "chars": 3241,
+   "sha256": "34e9c84363527fba6feffdfa8ecfb65683d31ade4f1a6efc1af11767eb63b72a"
+  },
+  {
+   "file": "076-春申君列传.md",
+   "paragraphs": 23,
+   "chars": 3661,
+   "sha256": "8313f589dd5da555d08595f17aa22e8e28f4a761d983c1a553972ae4cadbb478"
+  },
+  {
+   "file": "077-范睢蔡泽列传.md",
+   "paragraphs": 36,
+   "chars": 9143,
+   "sha256": "d594878d2d6e81082ebf8486a7ea025d52cbc64c6bf6d1b7ef17daf5927fbe69"
+  },
+  {
+   "file": "078-乐毅列传.md",
+   "paragraphs": 21,
+   "chars": 2577,
+   "sha256": "4f06ff1928ab9ec11e58b035c4128a01feae1c7e70a92314f3b916d036dd8a4c"
+  },
+  {
+   "file": "079-廉颇蔺相如列传.md",
+   "paragraphs": 28,
+   "chars": 4609,
+   "sha256": "643073c89870254b5728c6008593bd60a2331e3e133729b1216ef434aa4c4f64"
+  },
+  {
+   "file": "080-田单列传.md",
+   "paragraphs": 10,
+   "chars": 1413,
+   "sha256": "94de38a3981a2ef257d3130dddc5fd2cc373fd6076f9ea96ed657065d9c7ac5a"
+  },
+  {
+   "file": "081-鲁仲连邹阳列传.md",
+   "paragraphs": 28,
+   "chars": 4749,
+   "sha256": "7191a776970c3e7fb59b6cac85998ced1cdd9be242ed2b349d3fdc654f3ad571"
+  },
+  {
+   "file": "082-屈原贾生列传.md",
+   "paragraphs": 33,
+   "chars": 4012,
+   "sha256": "67ec27b3b8c1064e977d2dfff4fe2b96dd74676dbda6994f4582b09931f5c8ad"
+  },
+  {
+   "file": "083-吕不韦列传.md",
+   "paragraphs": 34,
+   "chars": 4312,
+   "sha256": "c2409f58e62654b1a4b2b9dba7ed3b4092ae7c3127e3dbad2f4cb8d789831a75"
+  },
+  {
+   "file": "084-李斯列传.md",
+   "paragraphs": 39,
+   "chars": 8857,
+   "sha256": "89cbc644dca14c64c336e74dc367ff90f682ac88add6bd2ccb0a7403bc6a51bb"
+  },
+  {
+   "file": "085-蒙恬列传.md",
+   "paragraphs": 12,
+   "chars": 2046,
+   "sha256": "b727e16480e627458bcea1335f653991d4787c3f2248b61cd97af5a4c3c923df"
+  },
+  {
+   "file": "086-张耳陈余列传.md",
+   "paragraphs": 30,
+   "chars": 5210,
+   "sha256": "907c15bb1edd38be69cecae437eb36d04b4f2bd2122ec4b68fc8ef16bb49b7ee"
+  },
+  {
+   "file": "087-魏豹彭越列传.md",
+   "paragraphs": 13,
+   "chars": 1878,
+   "sha256": "92e71206b69e0983017f9b4e8a5e1ff250b7bff38d605d392611a1fa4f4de5d9"
+  },
+  {
+   "file": "088-黥布列传.md",
+   "paragraphs": 20,
+   "chars": 3351,
+   "sha256": "cc2d7f4eac5d7fb8a9759f15fe43ca91a0ba3391531b9afbab140aa14c3064e5"
+  },
+  {
+   "file": "089-淮阴侯列传.md",
+   "paragraphs": 29,
+   "chars": 7638,
+   "sha256": "14b7d527bdb6fd8fe0bc90dc0d115d63051bcc0f27994763a49970b1c59c4e71"
+  },
+  {
+   "file": "090-韩信卢绾列传.md",
+   "paragraphs": 21,
+   "chars": 3287,
+   "sha256": "5f3f625261a42a53c177434d22643f1f9b94946d64950c2c3c1485868707f78b"
+  },
+  {
+   "file": "091-田儋列传.md",
+   "paragraphs": 15,
+   "chars": 2081,
+   "sha256": "ef4693b34460fce8eb912efd9135e861663a3869e1a7204c41001e7e0a98cab5"
+  },
+  {
+   "file": "092-樊郦滕灌列传.md",
+   "paragraphs": 35,
+   "chars": 5543,
+   "sha256": "b2c3a5d1cf495fa27cde81482f1673e8df44f309be11183414a20cdb5ece2792"
+  },
+  {
+   "file": "093-张丞相列传.md",
+   "paragraphs": 30,
+   "chars": 4514,
+   "sha256": "a650fe6470c6265da45d3dfcb2231a3e9c3bb0d32125a1117011f1dbd40d034b"
+  },
+  {
+   "file": "094-郦生陆贾列传.md",
+   "paragraphs": 24,
+   "chars": 4912,
+   "sha256": "545524535293d8ebd3aa40f887c4d004c9fd6bc8e5bdbc2d6782b38c4f31ac8a"
+  },
+  {
+   "file": "095-傅靳蒯成列传.md",
+   "paragraphs": 14,
+   "chars": 1398,
+   "sha256": "5e604460c1089071b78b55ba20986b4d7f2620917a02607ba313ccadab422cc8"
+  },
+  {
+   "file": "096-刘敬叔孙通列传.md",
+   "paragraphs": 21,
+   "chars": 3630,
+   "sha256": "0ac2fea5a08b8393f398b91b04b954bde02ca025dac4380bcb9199f3875ac3f6"
+  },
+  {
+   "file": "097-季布栾布列传.md",
+   "paragraphs": 12,
+   "chars": 2020,
+   "sha256": "b4d124e3793c875bffb5a66d084d3758ff6f30e6f6b10a568cc7110c21e2dbfd"
+  },
+  {
+   "file": "098-袁盎晁错列传.md",
+   "paragraphs": 23,
+   "chars": 3745,
+   "sha256": "6424b2c4e3a31b23cea79ff95759e32df7b96d4a3ef94214a2731476ee0eafa0"
+  },
+  {
+   "file": "099-张释之冯唐列传.md",
+   "paragraphs": 15,
+   "chars": 2502,
+   "sha256": "f9b9ad55e9b93c603eabff05f9106b5ce8346a4b5a72952fd5d3465cd8dd31cc"
+  },
+  {
+   "file": "100-万石张叔列传.md",
+   "paragraphs": 27,
+   "chars": 2819,
+   "sha256": "91ab58ae3a497db9e75b4c6790b6534ee16aa9b403b6f2757e2a96d677a2af2c"
+  },
+  {
+   "file": "101-田叔列传.md",
+   "paragraphs": 18,
+   "chars": 2730,
+   "sha256": "ec972a2f338890007c8f4522c4dcbbce5914aaf4dc5d4d744e9b0ff20233f444"
+  },
+  {
+   "file": "102-扁鹊仓公列传.md",
+   "paragraphs": 53,
+   "chars": 10079,
+   "sha256": "d47bcd856d0995fc751d763d40d50e6c99e5b86424292d08716605aa9a4ed0c9"
+  },
+  {
+   "file": "103-吴王濞列传.md",
+   "paragraphs": 21,
+   "chars": 5404,
+   "sha256": "10bfff8ee369ba799494d738bd3ca4f984820dcf204ebef5ebc1b13717f28b31"
+  },
+  {
+   "file": "104-魏其田蚡列传.md",
+   "paragraphs": 28,
+   "chars": 4693,
+   "sha256": "295088d21fca7a554812801efe2ef6c66afe6f99ea7c8753dd1a0ff4c60d29fb"
+  },
+  {
+   "file": "105-韩长孺列传.md",
+   "paragraphs": 15,
+   "chars": 2795,
+   "sha256": "144b56d01792716e0a50b7201fbe447e398febf55ba0f273500039f2166a8dcc"
+  },
+  {
+   "file": "106-李将军列传.md",
+   "paragraphs": 20,
+   "chars": 3712,
+   "sha256": "55ab6a630c24041d673d858526d6a1405fb383ae4429208e15d490e17bf248c3"
+  },
+  {
+   "file": "107-匈奴列传.md",
+   "paragraphs": 62,
+   "chars": 10804,
+   "sha256": "711e19fc5732839f2cca61a66190ddfdda18e8c792447cef21f181dcbc206d5c"
+  },
+  {
+   "file": "108-卫将军骠骑列传.md",
+   "paragraphs": 47,
+   "chars": 7007,
+   "sha256": "20e30f6e50754687bf8fbbeb672489128ee9b8bbc763add5b71608728e3efcb2"
+  },
+  {
+   "file": "109-平津侯主父列传.md",
+   "paragraphs": 30,
+   "chars": 6290,
+   "sha256": "e5e3c21f9b70b15302226ca0e43d06dbe8daa45eae2db641f3670a08dea8c7b3"
+  },
+  {
+   "file": "110-南越列传.md",
+   "paragraphs": 15,
+   "chars": 3046,
+   "sha256": "c4d63b2b7aaec60943e2bfb51b2455d4921a7e86629d15b046d335803be4e49c"
+  },
+  {
+   "file": "111-东越列传.md",
+   "paragraphs": 12,
+   "chars": 1654,
+   "sha256": "45d155859f7d588c7fa124a55cd66371343f31223f974d51568192df7d67d83f"
+  },
+  {
+   "file": "112-朝鲜列传.md",
+   "paragraphs": 11,
+   "chars": 1460,
+   "sha256": "ce57799b3fa22b71c7663d74bf523a6df810ab12522047d83a7ad9571e162142"
+  },
+  {
+   "file": "113-西南夷列传.md",
+   "paragraphs": 12,
+   "chars": 1674,
+   "sha256": "2b7999fdd39fe164edd2585d19b4a5283868d48c73198dd758eb0ada182f37f6"
+  },
+  {
+   "file": "114-司马相如列传.md",
+   "paragraphs": 73,
+   "chars": 11291,
+   "sha256": "91d9e6a304bcbbb18518c36eb72dcc9adebb1ed9db820abc9a3897158e440064"
+  },
+  {
+   "file": "115-淮南衡山列传.md",
+   "paragraphs": 31,
+   "chars": 8521,
+   "sha256": "495c96a0ba6a91257feb4a4b6cddb743f818eb309e66d2eb539fce39a5381a7f"
+  },
+  {
+   "file": "116-循吏列传.md",
+   "paragraphs": 13,
+   "chars": 1222,
+   "sha256": "da253a0aea9890fc1ce187f03d032c4c887724da52a35e038fef886025fefffe"
+  },
+  {
+   "file": "117-汲郑列传.md",
+   "paragraphs": 21,
+   "chars": 3104,
+   "sha256": "ace93a35f3495d045669ade3bd0301526bf0a93581eada824566c61d0ecc03ac"
+  },
+  {
+   "file": "118-儒林列传.md",
+   "paragraphs": 25,
+   "chars": 4116,
+   "sha256": "aa14645f57cb4333c0a22b1fe1b31b5a2fd30e385df0beb2957602b6f64b5d0a"
+  },
+  {
+   "file": "119-酷吏列传.md",
+   "paragraphs": 44,
+   "chars": 7309,
+   "sha256": "c0df4618c5085ce7ee8c00f0fd6f4db9208ffe8ecd4010aa3e13523c10b2923d"
+  },
+  {
+   "file": "120-大宛列传.md",
+   "paragraphs": 38,
+   "chars": 6590,
+   "sha256": "4454366bfab3812341fcac49e8b9f767b41ba1feb83d0cceec7c9b288d81b526"
+  },
+  {
+   "file": "121-游侠列传.md",
+   "paragraphs": 17,
+   "chars": 2484,
+   "sha256": "a5e113a45f6d18f24347454677465ca8b8dc78c695b0509d085161b26ca26443"
+  },
+  {
+   "file": "122-佞幸列传.md",
+   "paragraphs": 10,
+   "chars": 1233,
+   "sha256": "68639abed99a831a23a30cf4c41212ae5801e23b8dcd3c3bcf98ad1297a79328"
+  },
+  {
+   "file": "123-滑稽列传.md",
+   "paragraphs": 26,
+   "chars": 5983,
+   "sha256": "3af983d2e5e68a53338cde9706c940d2260ed3230764fc217ac918a19208508e"
+  },
+  {
+   "file": "124-日者列传.md",
+   "paragraphs": 22,
+   "chars": 2630,
+   "sha256": "524db3f7fbe6f8df7da6d189c1176e38922f39e4d7dc6d607617bf6bebb71839"
+  },
+  {
+   "file": "125-龟策列传.md",
+   "paragraphs": 96,
+   "chars": 10398,
+   "sha256": "d38f22b06c7388b893f79db85c29a115cdcd5c7acd9a90703ce07f0c6187dd89"
+  },
+  {
+   "file": "126-货殖列传.md",
+   "paragraphs": 43,
+   "chars": 5911,
+   "sha256": "973d6199dde58f755cb7a4517b4beb0c5ddf934234da1ee487b6e28775cf8f50"
+  },
+  {
+   "file": "127-太史公自序.md",
+   "paragraphs": 150,
+   "chars": 9429,
+   "sha256": "c12805c5aa9a79393f471b5cf9caee4947643a11283ebcf594b8c5808d7abf5f"
+  }
+ ]
+}

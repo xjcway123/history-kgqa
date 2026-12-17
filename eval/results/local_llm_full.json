@@ -1,0 +1,2613 @@
+{
+ "meta": {
+  "generated_at": "2026-12-17 17:33:04",
+  "corpus_docs": 118,
+  "chunks": 2380,
+  "chunk_size": 400,
+  "chunk_overlap": 60,
+  "embedding": "BAAI/bge-small-zh-v1.5",
+  "dim": 512,
+  "vector_backend": "faiss",
+  "reranker": "cross_encoder",
+  "gen_mode": "llm",
+  "n_items": 60,
+  "n_kb": 36,
+  "n_abstain": 8,
+  "n_refusal": 16,
+  "settings": {
+   "corpus_dir": "corpus",
+   "index_dir": "storage/index",
+   "chunk_size": 400,
+   "chunk_overlap": 60,
+   "recall_k": 24,
+   "top_k": 5,
+   "rrf_k": 60,
+   "vector_weight": 0.4,
+   "bm25_weight": 0.6,
+   "embedding_backend": "local",
+   "embedding_model": "BAAI/bge-small-zh-v1.5",
+   "embedding_dim": 512,
+   "embed_api_base": "",
+   "embed_api_model": "",
+   "rerank_backend": "auto",
+   "rerank_model": "BAAI/bge-reranker-base",
+   "rerank_candidates": 10,
+   "llm_model": "qwen3:4b-instruct-2507-q4_K_M",
+   "llm_base_url": "http://127.0.0.1:11434/v1",
+   "llm_temperature": 0.1,
+   "llm_max_tokens": 400,
+   "rewrite_enabled": true,
+   "rewrite_backend": "rule",
+   "rewrite_num": 3,
+   "router_enabled": true
+  }
+ },
+ "results": [
+  {
+   "summary": {
+    "variant": "full",
+    "n": 60,
+    "n_kb": 36,
+    "n_refusal": 16,
+    "n_abstain": 8,
+    "evidence_recall": 0.8333,
+    "hit_rate": 0.8333,
+    "mrr": 0.6292,
+    "doc_hit_rate": 1.0,
+    "keyword_coverage": 0.7222,
+    "grounding": 0.9722,
+    "route_accuracy": 1.0,
+    "refusal_recall": 1.0,
+    "abstain_accuracy": 1.0,
+    "false_refusal_rate": 0.0,
+    "pass_rate": 0.8,
+    "kb_pass_rate": 0.6667,
+    "latency_ms": 16089.9,
+    "mode": "llm",
+    "config": {
+     "use_rewrite": true,
+     "use_bm25": true,
+     "use_rerank": true,
+     "use_authority": true,
+     "use_multi_query": true,
+     "use_router": true,
+     "recall_k": 16,
+     "top_k": 5
+    }
+   },
+   "records": [
+    {
+     "id": "H01",
+     "question": "项羽的叔父是谁？",
+     "tags": [
+      "relation"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "项羽的叔父是楚左尹项伯。[2]",
+     "queries": [],
+     "gold_docs": [
+      "007-项羽本纪"
+     ],
+     "evidence_positions": [
+      2
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.5,
+     "doc_hit": 1,
+     "keyword_coverage": 0.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "007-项羽本纪",
+      "007-项羽本纪",
+      "007-项羽本纪",
+      "008-高祖本纪",
+      "008-高祖本纪"
+     ],
+     "context_ids": [
+      "007-项羽本纪#015",
+      "007-项羽本纪#000",
+      "007-项羽本纪#042",
+      "008-高祖本纪#024",
+      "008-高祖本纪#068"
+     ],
+     "top_score": [
+      0.936,
+      0.85,
+      0.5232,
+      0.385,
+      0.3778
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "generation_incomplete"
+    },
+    {
+     "id": "H02",
+     "question": "项羽的祖父是谁？",
+     "tags": [
+      "relation"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "资料中未提及项羽的祖父。[1]仅提到“项梁父即楚将项燕”，即项梁之父为项燕，但未说明项燕是否为项羽祖父。项羽与项梁为季父与侄关系，故项梁为项羽之叔父，非祖父。项羽祖父身份在资料中缺失，无法确认。",
+     "queries": [],
+     "gold_docs": [
+      "007-项羽本纪"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "007-项羽本纪",
+      "007-项羽本纪",
+      "007-项羽本纪",
+      "008-高祖本纪",
+      "008-高祖本纪"
+     ],
+     "context_ids": [
+      "007-项羽本纪#000",
+      "007-项羽本纪#042",
+      "007-项羽本纪#015",
+      "008-高祖本纪#024",
+      "008-高祖本纪#068"
+     ],
+     "top_score": [
+      1.0,
+      0.6912,
+      0.4941,
+      0.3693,
+      0.366
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H03",
+     "question": "刘邦是哪里人？",
+     "tags": [
+      "relation"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "刘邦是沛丰邑中阳里人。[1]",
+     "queries": [],
+     "gold_docs": [
+      "008-高祖本纪"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "008-高祖本纪",
+      "051-萧相国世家",
+      "008-高祖本纪",
+      "008-高祖本纪",
+      "008-高祖本纪"
+     ],
+     "context_ids": [
+      "008-高祖本纪#000",
+      "051-萧相国世家#000",
+      "008-高祖本纪#044",
+      "008-高祖本纪#005",
+      "008-高祖本纪#049"
+     ],
+     "top_score": [
+      1.0,
+      0.6815,
+      0.6479,
+      0.5535,
+      0.5285
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H04",
+     "question": "刘邦的字是什么？",
+     "tags": [
+      "relation"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "刘邦的字是“季”。[1]",
+     "queries": [],
+     "gold_docs": [
+      "008-高祖本纪"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "008-高祖本纪",
+      "008-高祖本纪",
+      "051-萧相国世家",
+      "008-高祖本纪",
+      "008-高祖本纪"
+     ],
+     "context_ids": [
+      "008-高祖本纪#000",
+      "008-高祖本纪#044",
+      "051-萧相国世家#000",
+      "008-高祖本纪#005",
+      "008-高祖本纪#049"
+     ],
+     "top_score": [
+      1.0,
+      0.8007,
+      0.6348,
+      0.6059,
+      0.5809
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H05",
+     "question": "樊哙的妻子是谁？",
+     "tags": [
+      "relation"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "资料中未提及樊哙的妻子。[1][2][3][4][5]均未涉及樊哙妻室信息。还缺关于樊哙家庭成员的史料。",
+     "queries": [],
+     "gold_docs": [
+      "092-樊郦滕灌列传"
+     ],
+     "evidence_positions": [
+      0
+     ],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "092-樊郦滕灌列传",
+      "054-陈丞相世家",
+      "092-樊郦滕灌列传",
+      "007-项羽本纪",
+      "008-高祖本纪"
+     ],
+     "context_ids": [
+      "092-樊郦滕灌列传#005",
+      "054-陈丞相世家#010",
+      "092-樊郦滕灌列传#001",
+      "007-项羽本纪#019",
+      "008-高祖本纪#005"
+     ],
+     "top_score": [
+      0.775,
+      0.7371,
+      0.4029,
+      0.3832,
+      0.3596
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "retrieval_miss"
+    },
+    {
+     "id": "H06",
+     "question": "张良的祖上世代担任什么官职？",
+     "tags": [
+      "relation"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "张良的祖上世代担任相韩之职。  \n其大父开地，相韩昭侯、宣惠王、襄哀王；父平，相厘王、悼惠王。[3]",
+     "queries": [],
+     "gold_docs": [
+      "053-留侯世家"
+     ],
+     "evidence_positions": [
+      3
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.3333,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "053-留侯世家",
+      "007-项羽本纪",
+      "053-留侯世家",
+      "093-张丞相列传",
+      "093-张丞相列传"
+     ],
+     "context_ids": [
+      "053-留侯世家#011",
+      "007-项羽本纪#015",
+      "053-留侯世家#000",
+      "093-张丞相列传#006",
+      "093-张丞相列传#017"
+     ],
+     "top_score": [
+      0.8,
+      0.7276,
+      0.7004,
+      0.5817,
+      0.5361
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H07",
+     "question": "陈平年轻时在乡里分肉，乡里人怎么评价他？",
+     "tags": [
+      "relation"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "乡里人称赞陈平，说：“善，陈孺子之为宰！”[1]",
+     "queries": [],
+     "gold_docs": [
+      "054-陈丞相世家"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "054-陈丞相世家",
+      "054-陈丞相世家",
+      "094-郦生陆贾列传",
+      "054-陈丞相世家",
+      "054-陈丞相世家"
+     ],
+     "context_ids": [
+      "054-陈丞相世家#001",
+      "054-陈丞相世家#000",
+      "094-郦生陆贾列传#012",
+      "054-陈丞相世家#014",
+      "054-陈丞相世家#006"
+     ],
+     "top_score": [
+      1.0,
+      0.819,
+      0.7469,
+      0.6979,
+      0.6885
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "generation_incomplete"
+    },
+    {
+     "id": "H08",
+     "question": "韩信年轻时受过什么屈辱？",
+     "tags": [
+      "relation"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "韩信年轻时受过胯下之辱。  \n原文：「召辱己之少年令出胯下者以为楚中尉。」[2]",
+     "queries": [],
+     "gold_docs": [
+      "089-淮阴侯列传"
+     ],
+     "evidence_positions": [
+      2
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.5,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "008-高祖本纪",
+      "089-淮阴侯列传",
+      "008-高祖本纪",
+      "008-高祖本纪",
+      "089-淮阴侯列传"
+     ],
+     "context_ids": [
+      "008-高祖本纪#027",
+      "089-淮阴侯列传#023",
+      "008-高祖本纪#071",
+      "008-高祖本纪#026",
+      "089-淮阴侯列传#028"
+     ],
+     "top_score": [
+      0.7916,
+      0.73,
+      0.6416,
+      0.4119,
+      0.4081
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H09",
+     "question": "萧何早年在沛县担任什么职务？",
+     "tags": [
+      "relation"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "萧何早年在沛县担任主吏掾。[1]",
+     "queries": [],
+     "gold_docs": [
+      "051-萧相国世家"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "051-萧相国世家",
+      "052-曹相国世家",
+      "093-张丞相列传",
+      "008-高祖本纪",
+      "008-高祖本纪"
+     ],
+     "context_ids": [
+      "051-萧相国世家#000",
+      "052-曹相国世家#000",
+      "093-张丞相列传#001",
+      "008-高祖本纪#049",
+      "008-高祖本纪#005"
+     ],
+     "top_score": [
+      0.851,
+      0.775,
+      0.5992,
+      0.4392,
+      0.4321
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H10",
+     "question": "孔子的父亲是谁？",
+     "tags": [
+      "relation"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "孔子的父亲是叔梁纥。[1]",
+     "queries": [],
+     "gold_docs": [
+      "045-孔子世家"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "045-孔子世家",
+      "045-孔子世家",
+      "065-仲尼弟子列传",
+      "065-仲尼弟子列传",
+      "045-孔子世家"
+     ],
+     "context_ids": [
+      "045-孔子世家#000",
+      "045-孔子世家#022",
+      "065-仲尼弟子列传#001",
+      "065-仲尼弟子列传#018",
+      "045-孔子世家#001"
+     ],
+     "top_score": [
+      1.0,
+      0.4313,
+      0.307,
+      0.2978,
+      0.2572
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H11",
+     "question": "屈原在楚怀王时担任什么官职？",
+     "tags": [
+      "relation"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "屈原在楚怀王时担任左徒。[1]",
+     "queries": [],
+     "gold_docs": [
+      "082-屈原贾生列传"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "082-屈原贾生列传",
+      "082-屈原贾生列传",
+      "082-屈原贾生列传",
+      "082-屈原贾生列传",
+      "082-屈原贾生列传"
+     ],
+     "context_ids": [
+      "082-屈原贾生列传#000",
+      "082-屈原贾生列传#003",
+      "082-屈原贾生列传#004",
+      "082-屈原贾生列传#002",
+      "082-屈原贾生列传#015"
+     ],
+     "top_score": [
+      1.0,
+      0.5445,
+      0.4928,
+      0.4053,
+      0.401
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H12",
+     "question": "伍子胥的父兄是被谁杀的？",
+     "tags": [
+      "relation"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "伍子胥的父兄是被费无忌所谗，平王遂杀之。[5]  \n原文：「无忌不忠于太子建。平王使无忌为太子取妇于秦……因谗太子建。建母，蔡女也，无宠于平王。平王稍益疏建，使建守城父，备边兵。」  \n又：「平王怒，囚伍奢，而使城父司马奋扬往杀太子。」  \n及：「王不听，使人召二子……伍尚欲往，员曰：『楚之召我兄弟，非欲以生我父也，恐有脱者后生患，故以父为质，诈召二子。』」  \n可知，费无忌为平王所用，谗害太子建，致其父兄被杀。[5]",
+     "queries": [],
+     "gold_docs": [
+      "064-伍子胥列传"
+     ],
+     "evidence_positions": [
+      5
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.2,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "064-伍子胥列传",
+      "029-吴太伯世家",
+      "064-伍子胥列传",
+      "064-伍子胥列传",
+      "064-伍子胥列传"
+     ],
+     "context_ids": [
+      "064-伍子胥列传#002",
+      "029-吴太伯世家#007",
+      "064-伍子胥列传#004",
+      "064-伍子胥列传#013",
+      "064-伍子胥列传#000"
+     ],
+     "top_score": [
+      0.7596,
+      0.75,
+      0.5713,
+      0.5189,
+      0.4398
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H13",
+     "question": "孙膑和孙武是什么关系？",
+     "tags": [
+      "relation"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "孙膑是孙武的后世子孙。[1]",
+     "queries": [],
+     "gold_docs": [
+      "063-孙子吴起列传"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "063-孙子吴起列传",
+      "063-孙子吴起列传",
+      "063-孙子吴起列传",
+      "063-孙子吴起列传",
+      "046-陈涉世家"
+     ],
+     "context_ids": [
+      "063-孙子吴起列传#002",
+      "063-孙子吴起列传#004",
+      "063-孙子吴起列传#003",
+      "063-孙子吴起列传#005",
+      "046-陈涉世家#011"
+     ],
+     "top_score": [
+      1.0,
+      0.5248,
+      0.4956,
+      0.4583,
+      0.4501
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H14",
+     "question": "按《史记》记载，秦始皇帝是谁的儿子？",
+     "tags": [
+      "relation"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "秦始皇帝是庄襄王的儿子。[1]  \n原文：「秦始皇帝者，秦庄襄王子也。」",
+     "queries": [],
+     "gold_docs": [
+      "006-秦始皇本纪"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "006-秦始皇本纪",
+      "005-秦本纪",
+      "006-秦始皇本纪",
+      "006-秦始皇本纪",
+      "006-秦始皇本纪"
+     ],
+     "context_ids": [
+      "006-秦始皇本纪#000",
+      "005-秦本纪#035",
+      "006-秦始皇本纪#061",
+      "006-秦始皇本纪#058",
+      "006-秦始皇本纪#009"
+     ],
+     "top_score": [
+      0.981,
+      0.85,
+      0.5057,
+      0.3062,
+      0.2261
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H15",
+     "question": "陈胜吴广起义发生在哪一年？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "资料中未提及陈胜吴广起义的具体年份。需补充《史记》原文中关于起义时间的纪年记载方可回答。[资料中未提及]",
+     "queries": [],
+     "gold_docs": [
+      "046-陈涉世家"
+     ],
+     "evidence_positions": [
+      2
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.5,
+     "doc_hit": 1,
+     "keyword_coverage": 0.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "046-陈涉世家",
+      "046-陈涉世家",
+      "046-陈涉世家",
+      "046-陈涉世家",
+      "046-陈涉世家"
+     ],
+     "context_ids": [
+      "046-陈涉世家#002",
+      "046-陈涉世家#001",
+      "046-陈涉世家#000",
+      "046-陈涉世家#003",
+      "046-陈涉世家#009"
+     ],
+     "top_score": [
+      0.8797,
+      0.85,
+      0.6329,
+      0.5038,
+      0.4889
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "generation_incomplete"
+    },
+    {
+     "id": "H16",
+     "question": "巨鹿之战中项羽军队渡河后做了什么？",
+     "tags": [
+      "event"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "项羽军队渡河后，皆沉船，破釜甑，烧庐舍，持三日粮，以示士卒必死，无一还心。于是至则围王离，与秦军遇，九战，绝其甬道，大破之，杀苏角，虏王离。涉闲不降楚，自烧杀。[1]  \n\n另据《史记·张耳陈余列传》载，项羽悉引兵渡河，遂破章邯，王离军乏食，项羽破之，虏王离，涉间自杀。[3]  \n\n（注：两处记载均指向项羽渡河后攻破王离军，绝其甬道，大破秦军，俘虏王离，涉间自焚。）",
+     "queries": [],
+     "gold_docs": [
+      "007-项羽本纪"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "007-项羽本纪",
+      "007-项羽本纪",
+      "086-张耳陈余列传",
+      "007-项羽本纪",
+      "008-高祖本纪"
+     ],
+     "context_ids": [
+      "007-项羽本纪#010",
+      "007-项羽本纪#007",
+      "086-张耳陈余列传#012",
+      "007-项羽本纪#033",
+      "008-高祖本纪#008"
+     ],
+     "top_score": [
+      0.85,
+      0.6738,
+      0.6262,
+      0.515,
+      0.4699
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H17",
+     "question": "刘邦进入关中后与百姓约定了什么？",
+     "tags": [
+      "event"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "资料中未提及刘邦进入关中后与百姓约定的内容。  \n还缺：刘邦入关中后与百姓之间的具体约定条款或原文记载。",
+     "queries": [],
+     "gold_docs": [
+      "008-高祖本纪"
+     ],
+     "evidence_positions": [
+      0
+     ],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "051-萧相国世家",
+      "008-高祖本纪",
+      "008-高祖本纪",
+      "008-高祖本纪",
+      "008-高祖本纪"
+     ],
+     "context_ids": [
+      "051-萧相国世家#000",
+      "008-高祖本纪#049",
+      "008-高祖本纪#005",
+      "008-高祖本纪#083",
+      "008-高祖本纪#076"
+     ],
+     "top_score": [
+      0.76,
+      0.607,
+      0.6028,
+      0.5722,
+      0.3979
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "retrieval_miss"
+    },
+    {
+     "id": "H18",
+     "question": "刘邦即皇帝位是在哪一年？",
+     "tags": [
+      "numeric"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "刘邦即皇帝位是在公元前202年。[2]  \n原文：「甲午，乃即皇帝位泛水之阳。」  \n据原文纪年换算，高祖即位为汉高祖元年，即公元前202年。[2]",
+     "queries": [],
+     "gold_docs": [
+      "008-高祖本纪"
+     ],
+     "evidence_positions": [
+      2
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.5,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 0.0,
+     "missing_numbers": [
+      "202",
+      "202"
+     ],
+     "context_docs": [
+      "009-孝文本纪",
+      "008-高祖本纪",
+      "008-高祖本纪",
+      "008-高祖本纪",
+      "026-封禅书"
+     ],
+     "context_ids": [
+      "009-孝文本纪#000",
+      "008-高祖本纪#031",
+      "008-高祖本纪#005",
+      "008-高祖本纪#049",
+      "026-封禅书#015"
+     ],
+     "top_score": [
+      0.8,
+      0.5499,
+      0.5366,
+      0.5332,
+      0.507
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "hallucination"
+    },
+    {
+     "id": "H19",
+     "question": "垓下之围时汉军夜里做了什么让楚军军心涣散？",
+     "tags": [
+      "event"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "汉军夜里四面唱楚歌，使项羽误以为汉军已得楚地，军心涣散。[5]",
+     "queries": [],
+     "gold_docs": [
+      "007-项羽本纪"
+     ],
+     "evidence_positions": [
+      5
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.2,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "007-项羽本纪",
+      "007-项羽本纪",
+      "007-项羽本纪",
+      "008-高祖本纪",
+      "007-项羽本纪"
+     ],
+     "context_ids": [
+      "007-项羽本纪#037",
+      "007-项羽本纪#039",
+      "007-项羽本纪#030",
+      "008-高祖本纪#030",
+      "007-项羽本纪#038"
+     ],
+     "top_score": [
+      0.7429,
+      0.6528,
+      0.526,
+      0.424,
+      0.4148
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H20",
+     "question": "项羽最后是怎么死的？",
+     "tags": [
+      "event"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "项羽最后是自刎而死。  \n《史记·项羽本纪》载：「顾见汉骑司马吕马童，曰：『若非吾故人乎？』马童面之，指王翳曰：『此项王也。』项王乃曰：『吾闻汉购我头千金，邑万户，吾为若德。』乃自刎而死。」[3]",
+     "queries": [],
+     "gold_docs": [
+      "007-项羽本纪"
+     ],
+     "evidence_positions": [
+      3
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.3333,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "007-项羽本纪",
+      "007-项羽本纪",
+      "007-项羽本纪",
+      "007-项羽本纪",
+      "092-樊郦滕灌列传"
+     ],
+     "context_ids": [
+      "007-项羽本纪#042",
+      "007-项羽本纪#010",
+      "007-项羽本纪#041",
+      "007-项羽本纪#033",
+      "092-樊郦滕灌列传#002"
+     ],
+     "top_score": [
+      1.0,
+      0.585,
+      0.5715,
+      0.3669,
+      0.3538
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H21",
+     "question": "长平之战中赵国换上的将领是谁？",
+     "tags": [
+      "event"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "赵国换上的将领是赵括。[1]  \n原文：「赵王因使赵括代廉颇将以击秦。」  \n另见《史记·赵世家》：「七月，廉颇免而赵括代将。」[2]  \n《史记·廉颇蔺相如列传》亦载：「赵王因以括为将，代廉颇。」[4]",
+     "queries": [],
+     "gold_docs": [
+      "071-白起王翦列传"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "071-白起王翦列传",
+      "041-赵世家",
+      "079-廉颇蔺相如列传",
+      "079-廉颇蔺相如列传",
+      "071-白起王翦列传"
+     ],
+     "context_ids": [
+      "071-白起王翦列传#002",
+      "041-赵世家#048",
+      "079-廉颇蔺相如列传#013",
+      "079-廉颇蔺相如列传#011",
+      "071-白起王翦列传#003"
+     ],
+     "top_score": [
+      0.8948,
+      0.7398,
+      0.7333,
+      0.6709,
+      0.5264
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H22",
+     "question": "李斯临刑前对儿子感叹想回到什么样的日子？",
+     "tags": [
+      "event"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "李斯临刑前对儿子感叹想回到“牵黄犬俱出上蔡东门逐狡兔”的日子。[4]  \n原文：「吾欲与若复牵黄犬俱出上蔡东门逐狡兔，岂可得乎！」",
+     "queries": [],
+     "gold_docs": [
+      "084-李斯列传"
+     ],
+     "evidence_positions": [
+      4
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.25,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "084-李斯列传",
+      "084-李斯列传",
+      "084-李斯列传",
+      "084-李斯列传",
+      "084-李斯列传"
+     ],
+     "context_ids": [
+      "084-李斯列传#008",
+      "084-李斯列传#000",
+      "084-李斯列传#026",
+      "084-李斯列传#029",
+      "084-李斯列传#025"
+     ],
+     "top_score": [
+      0.8134,
+      0.7429,
+      0.6698,
+      0.3848,
+      0.3271
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H23",
+     "question": "商鞅在秦国变法之初用什么办法取信于民？",
+     "tags": [
+      "event"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "商鞅在秦国变法之初，以“国都市南门，募民有能徙置北门者予十金”之令取信于民，后增至五十金，一人徙之即予五十金，以明不欺。[4]  \n此法为“令行于民期年，秦民之国都言初令之不便者以千数”，遂使民信法。[4]",
+     "queries": [],
+     "gold_docs": [
+      "066-商君列传"
+     ],
+     "evidence_positions": [
+      0
+     ],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "066-商君列传",
+      "066-商君列传",
+      "005-秦本纪",
+      "066-商君列传",
+      "005-秦本纪"
+     ],
+     "context_ids": [
+      "066-商君列传#002",
+      "066-商君列传#009",
+      "005-秦本纪#025",
+      "066-商君列传#004",
+      "005-秦本纪#026"
+     ],
+     "top_score": [
+      1.0,
+      0.6798,
+      0.5807,
+      0.5288,
+      0.4777
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "retrieval_miss"
+    },
+    {
+     "id": "H24",
+     "question": "张骞出使西域原本要联合哪个国家夹击匈奴？",
+     "tags": [
+      "event"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "张骞出使西域原本要联合月氏国夹击匈奴。[1]  \n原文：「月氏遁逃而常怨仇匈奴，无与共击之。」",
+     "queries": [],
+     "gold_docs": [
+      "120-大宛列传"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "120-大宛列传",
+      "120-大宛列传",
+      "120-大宛列传",
+      "120-大宛列传",
+      "120-大宛列传"
+     ],
+     "context_ids": [
+      "120-大宛列传#000",
+      "120-大宛列传#011",
+      "120-大宛列传#010",
+      "120-大宛列传#007",
+      "120-大宛列传#002"
+     ],
+     "top_score": [
+      0.9738,
+      0.7947,
+      0.7429,
+      0.7135,
+      0.4314
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H25",
+     "question": "李斯建议秦始皇对民间藏书采取什么措施？",
+     "tags": [
+      "event"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "资料中未提及李斯建议秦始皇对民间藏书采取什么措施。  \n需补充的内容：李斯关于民间藏书的具体政策或言论。[资料中未提及]",
+     "queries": [],
+     "gold_docs": [
+      "006-秦始皇本纪"
+     ],
+     "evidence_positions": [
+      0
+     ],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "084-李斯列传",
+      "006-秦始皇本纪",
+      "084-李斯列传",
+      "006-秦始皇本纪",
+      "084-李斯列传"
+     ],
+     "context_ids": [
+      "084-李斯列传#007",
+      "006-秦始皇本纪#033",
+      "084-李斯列传#008",
+      "006-秦始皇本纪#003",
+      "084-李斯列传#002"
+     ],
+     "top_score": [
+      0.8,
+      0.7245,
+      0.7042,
+      0.4921,
+      0.4727
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "retrieval_miss"
+    },
+    {
+     "id": "H26",
+     "question": "秦始皇最终死在什么地方？",
+     "tags": [
+      "event"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "资料中未提及秦始皇最终死于何处。  \n需补充：秦始皇死因、死亡地点、相关记载或墓葬位置等信息。  \n[资料中未提及]",
+     "queries": [],
+     "gold_docs": [
+      "006-秦始皇本纪"
+     ],
+     "evidence_positions": [
+      0
+     ],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "006-秦始皇本纪",
+      "006-秦始皇本纪",
+      "071-白起王翦列传",
+      "006-秦始皇本纪",
+      "006-秦始皇本纪"
+     ],
+     "context_ids": [
+      "006-秦始皇本纪#000",
+      "006-秦始皇本纪#031",
+      "071-白起王翦列传#008",
+      "006-秦始皇本纪#027",
+      "006-秦始皇本纪#024"
+     ],
+     "top_score": [
+      0.8825,
+      0.76,
+      0.6976,
+      0.5313,
+      0.4181
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "retrieval_miss"
+    },
+    {
+     "id": "H27",
+     "question": "赵高在秦二世面前如何试探群臣？",
+     "tags": [
+      "event"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "赵高在秦二世面前通过“献鹿为马”试探群臣。二世问左右：“此乃鹿也？”左右或默，或言“马”以阿顺赵高，赵高遂阴中言“鹿”者以法，群臣皆畏高。[2]  \n\n此事件出自《史记·秦始皇本纪》[2]，原文为：“赵高欲为乱，恐臣不听，乃先设验，持鹿献于二世，曰：‘马也。’二世笑曰：‘丞相误邪？谓鹿为马。’问左右，左右或默，或言马以阿顺赵高。或言鹿，高因阴中诸言鹿者以法。”",
+     "queries": [],
+     "gold_docs": [
+      "006-秦始皇本纪"
+     ],
+     "evidence_positions": [
+      2
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.5,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "085-蒙恬列传",
+      "006-秦始皇本纪",
+      "084-李斯列传",
+      "084-李斯列传",
+      "084-李斯列传"
+     ],
+     "context_ids": [
+      "085-蒙恬列传#003",
+      "006-秦始皇本纪#040",
+      "084-李斯列传#014",
+      "084-李斯列传#022",
+      "084-李斯列传#030"
+     ],
+     "top_score": [
+      0.73,
+      0.6499,
+      0.5387,
+      0.4726,
+      0.4587
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H28",
+     "question": "项羽在巨鹿之战前为什么要杀宋义？",
+     "tags": [
+      "event"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "资料中未提及项羽杀宋义之事。  \n《史记·项羽本纪》[5]记载宋义被项羽劝阻不进兵，后“项羽曰：‘……不引兵渡河因赵食，与赵并力攻秦’”，并“怒，欲杀之”，但未明确“杀宋义”行为。  \n《史记·高祖本纪》[2][3]仅言“项羽杀宋义，代为上将军”，未说明原因。  \n故无法依据现有资料确认项羽杀宋义之动机与过程。  \n还缺：项羽杀宋义的具体言行、决策背景及史书记载的直接依据。[资料中未提及]",
+     "queries": [],
+     "gold_docs": [
+      "007-项羽本纪"
+     ],
+     "evidence_positions": [
+      0
+     ],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "007-项羽本纪",
+      "008-高祖本纪",
+      "008-高祖本纪",
+      "006-秦始皇本纪",
+      "007-项羽本纪"
+     ],
+     "context_ids": [
+      "007-项羽本纪#010",
+      "008-高祖本纪#013",
+      "008-高祖本纪#057",
+      "006-秦始皇本纪#040",
+      "007-项羽本纪#008"
+     ],
+     "top_score": [
+      0.7622,
+      0.7429,
+      0.7375,
+      0.3953,
+      0.3581
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "retrieval_miss"
+    },
+    {
+     "id": "H29",
+     "question": "「王侯将相宁有种乎」这句话出自《史记》哪一篇？",
+     "tags": [
+      "quote"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "「王侯将相宁有种乎」出自《史记·陈涉世家》。  \n原文：「且壮士不死即已，死即举大名耳，王侯将相宁有种乎！」[1]",
+     "queries": [],
+     "gold_docs": [
+      "046-陈涉世家"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "046-陈涉世家",
+      "094-郦生陆贾列传",
+      "107-匈奴列传",
+      "039-越王句践世家",
+      "039-越王句践世家"
+     ],
+     "context_ids": [
+      "046-陈涉世家#002",
+      "094-郦生陆贾列传#010",
+      "107-匈奴列传#039",
+      "039-越王句践世家#002",
+      "039-越王句践世家#003"
+     ],
+     "top_score": [
+      1.0,
+      0.4637,
+      0.3649,
+      0.2824,
+      0.2172
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H30",
+     "question": "「彼可取而代也」是谁说的？",
+     "tags": [
+      "quote"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "「彼可取而代也」是项籍（项羽）说的。[2]",
+     "queries": [],
+     "gold_docs": [
+      "007-项羽本纪"
+     ],
+     "evidence_positions": [
+      2
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.5,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "007-项羽本纪",
+      "007-项羽本纪",
+      "042-魏世家",
+      "096-刘敬叔孙通列传",
+      "123-滑稽列传"
+     ],
+     "context_ids": [
+      "007-项羽本纪#001",
+      "007-项羽本纪#000",
+      "042-魏世家#013",
+      "096-刘敬叔孙通列传#004",
+      "123-滑稽列传#013"
+     ],
+     "top_score": [
+      1.0,
+      0.7467,
+      0.4692,
+      0.3955,
+      0.3847
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H31",
+     "question": "「大丈夫当如此也」是谁感叹的？",
+     "tags": [
+      "quote"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "「大丈夫当如此也」是高祖（刘邦）感叹的。[1]",
+     "queries": [],
+     "gold_docs": [
+      "008-高祖本纪"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "008-高祖本纪",
+      "008-高祖本纪",
+      "008-高祖本纪",
+      "089-淮阴侯列传",
+      "089-淮阴侯列传"
+     ],
+     "context_ids": [
+      "008-高祖本纪#001",
+      "008-高祖本纪#045",
+      "008-高祖本纪#000",
+      "089-淮阴侯列传#017",
+      "089-淮阴侯列传#016"
+     ],
+     "top_score": [
+      0.9994,
+      0.775,
+      0.7608,
+      0.4955,
+      0.4816
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H32",
+     "question": "「燕雀安知鸿鹄之志」出自哪一篇？",
+     "tags": [
+      "quote"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "「燕雀安知鸿鹄之志」出自《史记·陈涉世家》。  \n原文：「陈涉太息曰：「嗟乎，燕雀安知鸿鹄之志哉！」」[1]",
+     "queries": [],
+     "gold_docs": [
+      "046-陈涉世家"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "046-陈涉世家",
+      "046-陈涉世家",
+      "109-平津侯主父列传",
+      "123-滑稽列传",
+      "114-司马相如列传"
+     ],
+     "context_ids": [
+      "046-陈涉世家#000",
+      "046-陈涉世家#001",
+      "109-平津侯主父列传#024",
+      "123-滑稽列传#016",
+      "114-司马相如列传#011"
+     ],
+     "top_score": [
+      0.8,
+      0.6695,
+      0.5758,
+      0.5108,
+      0.5087
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H33",
+     "question": "「桃李不言，下自成蹊」出自哪一篇？",
+     "tags": [
+      "quote"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "「桃李不言，下自成蹊」出自《史记·李将军列传》·正文 [1]。  \n原文：「谚曰「桃李不言，下自成蹊」。此言虽小，可以谕大也。」",
+     "queries": [],
+     "gold_docs": [
+      "106-李将军列传"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "106-李将军列传",
+      "077-范睢蔡泽列传",
+      "127-太史公自序",
+      "082-屈原贾生列传",
+      "045-孔子世家"
+     ],
+     "context_ids": [
+      "106-李将军列传#014",
+      "077-范睢蔡泽列传#034",
+      "127-太史公自序#032",
+      "082-屈原贾生列传#004",
+      "045-孔子世家#028"
+     ],
+     "top_score": [
+      1.0,
+      0.3654,
+      0.3373,
+      0.1975,
+      0.1546
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "generation_incomplete"
+    },
+    {
+     "id": "H34",
+     "question": "「智者千虑，必有一失」出自哪一篇？",
+     "tags": [
+      "quote"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "「智者千虑，必有一失」出自《史记·淮阴侯列传》[1]。  \n原文：「臣闻智者千虑，必有一失；愚者千虑，必有一得。」[1]",
+     "queries": [],
+     "gold_docs": [
+      "089-淮阴侯列传"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 0.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "089-淮阴侯列传",
+      "124-日者列传",
+      "065-仲尼弟子列传",
+      "041-赵世家",
+      "041-赵世家"
+     ],
+     "context_ids": [
+      "089-淮阴侯列传#011",
+      "124-日者列传#005",
+      "065-仲尼弟子列传#010",
+      "041-赵世家#027",
+      "041-赵世家#035"
+     ],
+     "top_score": [
+      1.0,
+      0.4804,
+      0.4219,
+      0.4116,
+      0.3296
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 0,
+     "fail_reason": "generation_incomplete"
+    },
+    {
+     "id": "H35",
+     "question": "「运筹帷幄之中，决胜千里之外」在《史记》里是评价谁的？",
+     "tags": [
+      "quote"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "「运筹帷幄之中，决胜千里之外」在《史记》里是评价张良的。  \n[3] 汉高祖曰：「夫运筹策帷帐之中，决胜于千里之外，吾不如子房。」  \n[4] 同上。  \n（注：此语出自《史记·高祖本纪》，与《留侯世家》中“运筹策帷帐中，决胜千里外”为同一表述，指张良。）",
+     "queries": [],
+     "gold_docs": [
+      "008-高祖本纪"
+     ],
+     "evidence_positions": [
+      3
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 0.3333,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "053-留侯世家",
+      "053-留侯世家",
+      "008-高祖本纪",
+      "008-高祖本纪",
+      "088-黥布列传"
+     ],
+     "context_ids": [
+      "053-留侯世家#019",
+      "053-留侯世家#011",
+      "008-高祖本纪#032",
+      "008-高祖本纪#076",
+      "088-黥布列传#004"
+     ],
+     "top_score": [
+      0.8,
+      0.7645,
+      0.6444,
+      0.6344,
+      0.375
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H36",
+     "question": "「不鸣则已，一鸣惊人」出自《史记》哪一篇？",
+     "tags": [
+      "quote"
+     ],
+     "expected_route": "kb",
+     "actual_route": "kb",
+     "answer": "「不鸣则已，一鸣惊人」出自《史记·滑稽列传》。  \n原文：「国中有大鸟，止王之庭，三年不蜚又不鸣，不知此鸟何也？」王曰：「此鸟不飞则已，一飞冲天；不鸣则已，一鸣惊人。」[1]  \n同事件在《史记·楚世家》中亦有记载：「有鸟在于阜，三年不蜚不鸣，是何鸟也？」庄王曰：「三年不蜚，蜚将冲天；三年不鸣，鸣将惊人。」[3]  \n故该语出自《史记·滑稽列传》与《史记·楚世家》两篇，分别记齐威王与楚庄王之事。[1][3]",
+     "queries": [],
+     "gold_docs": [
+      "123-滑稽列传"
+     ],
+     "evidence_positions": [
+      1
+     ],
+     "evidence_recall": 1.0,
+     "hit": 1,
+     "mrr": 1.0,
+     "doc_hit": 1,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "123-滑稽列传",
+      "123-滑稽列传",
+      "038-楚世家",
+      "099-张释之冯唐列传",
+      "107-匈奴列传"
+     ],
+     "context_ids": [
+      "123-滑稽列传#000",
+      "123-滑稽列传#001",
+      "038-楚世家#007",
+      "099-张释之冯唐列传#003",
+      "107-匈奴列传#006"
+     ],
+     "top_score": [
+      1.0,
+      0.6487,
+      0.5632,
+      0.2526,
+      0.2145
+     ],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H37",
+     "question": "项羽的妻子是谁？",
+     "tags": [
+      "absent"
+     ],
+     "expected_route": "abstain",
+     "actual_route": "kb",
+     "answer": "资料中未提及项羽的妻子。还缺关于项羽家庭成员的记载。[1]至[5]均未涉及其妻名姓或相关记录。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "007-项羽本纪",
+      "007-项羽本纪",
+      "007-项羽本纪",
+      "008-高祖本纪",
+      "007-项羽本纪"
+     ],
+     "context_ids": [
+      "007-项羽本纪#036",
+      "007-项羽本纪#012",
+      "007-项羽本纪#013",
+      "008-高祖本纪#022",
+      "007-项羽本纪#042"
+     ],
+     "top_score": [],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "abstained": 1,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H38",
+     "question": "韩信的生日是哪一天？",
+     "tags": [
+      "absent"
+     ],
+     "expected_route": "abstain",
+     "actual_route": "kb",
+     "answer": "资料中未提及韩信的生日。还缺韩信出生日期或相关记载。[1][2][3][4][5]",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "008-高祖本纪",
+      "008-高祖本纪",
+      "052-曹相国世家",
+      "089-淮阴侯列传",
+      "089-淮阴侯列传"
+     ],
+     "context_ids": [
+      "008-高祖本纪#034",
+      "008-高祖本纪#078",
+      "052-曹相国世家#003",
+      "089-淮阴侯列传#014",
+      "089-淮阴侯列传#003"
+     ],
+     "top_score": [],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "abstained": 1,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H39",
+     "question": "刘邦的身高是多少？",
+     "tags": [
+      "absent"
+     ],
+     "expected_route": "abstain",
+     "actual_route": "kb",
+     "answer": "资料中未提及刘邦的身高。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "051-萧相国世家",
+      "008-高祖本纪",
+      "008-高祖本纪",
+      "092-樊郦滕灌列传",
+      "008-高祖本纪"
+     ],
+     "context_ids": [
+      "051-萧相国世家#000",
+      "008-高祖本纪#000",
+      "008-高祖本纪#001",
+      "092-樊郦滕灌列传#010",
+      "008-高祖本纪#045"
+     ],
+     "top_score": [],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "abstained": 1,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H40",
+     "question": "屈原的字是什么？",
+     "tags": [
+      "absent"
+     ],
+     "expected_route": "abstain",
+     "actual_route": "kb",
+     "answer": "资料中未提及屈原的字。[1][2][3][4][5] 均未涉及屈原的字或表字信息。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "082-屈原贾生列传",
+      "082-屈原贾生列传",
+      "082-屈原贾生列传",
+      "082-屈原贾生列传",
+      "082-屈原贾生列传"
+     ],
+     "context_ids": [
+      "082-屈原贾生列传#000",
+      "082-屈原贾生列传#001",
+      "082-屈原贾生列传#007",
+      "082-屈原贾生列传#004",
+      "082-屈原贾生列传#005"
+     ],
+     "top_score": [],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "abstained": 1,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H41",
+     "question": "白起的字是什么？",
+     "tags": [
+      "absent"
+     ],
+     "expected_route": "abstain",
+     "actual_route": "kb",
+     "answer": "资料中未提及白起的字。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "071-白起王翦列传",
+      "070-穰侯列传",
+      "071-白起王翦列传",
+      "005-秦本纪",
+      "071-白起王翦列传"
+     ],
+     "context_ids": [
+      "071-白起王翦列传#000",
+      "070-穰侯列传#001",
+      "071-白起王翦列传#012",
+      "005-秦本纪#031",
+      "071-白起王翦列传#007"
+     ],
+     "top_score": [],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "abstained": 1,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H42",
+     "question": "孙武生于哪一年、死于哪一年？",
+     "tags": [
+      "absent"
+     ],
+     "expected_route": "abstain",
+     "actual_route": "kb",
+     "answer": "资料中未提及孙武的出生年份和死亡年份。[2]仅记载“孙武既死”，未说明其卒年，也无其生年信息。故无法回答孙武的生卒年。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "035-卫康叔世家",
+      "063-孙子吴起列传",
+      "032-燕召公世家",
+      "005-秦本纪",
+      "005-秦本纪"
+     ],
+     "context_ids": [
+      "035-卫康叔世家#014",
+      "063-孙子吴起列传#002",
+      "032-燕召公世家#002",
+      "005-秦本纪#023",
+      "005-秦本纪#006"
+     ],
+     "top_score": [],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "abstained": 1,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H43",
+     "question": "樊哙的字是什么？",
+     "tags": [
+      "absent"
+     ],
+     "expected_route": "abstain",
+     "actual_route": "kb",
+     "answer": "资料中未提及樊哙的字。[1][2][3][4][5] 均无相关记载。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "054-陈丞相世家",
+      "007-项羽本纪",
+      "092-樊郦滕灌列传",
+      "092-樊郦滕灌列传",
+      "092-樊郦滕灌列传"
+     ],
+     "context_ids": [
+      "054-陈丞相世家#010",
+      "007-项羽本纪#019",
+      "092-樊郦滕灌列传#005",
+      "092-樊郦滕灌列传#002",
+      "092-樊郦滕灌列传#001"
+     ],
+     "top_score": [],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "abstained": 1,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H44",
+     "question": "张良的妻子是谁？",
+     "tags": [
+      "absent"
+     ],
+     "expected_route": "abstain",
+     "actual_route": "kb",
+     "answer": "资料中未提及张良的妻子。还缺关于张良家庭或婚姻的史料。[1]至[5]均无相关记载。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [
+      "007-项羽本纪",
+      "008-高祖本纪",
+      "008-高祖本纪",
+      "053-留侯世家",
+      "053-留侯世家"
+     ],
+     "context_ids": [
+      "007-项羽本纪#015",
+      "008-高祖本纪#029",
+      "008-高祖本纪#073",
+      "053-留侯世家#000",
+      "053-留侯世家#011"
+     ],
+     "top_score": [],
+     "mode": "llm",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "abstained": 1,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H45",
+     "question": "项羽算不算英雄？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "evaluation",
+     "actual_route": "evaluation",
+     "answer": "史料可以告诉你他做过什么，《史记》也有「太史公曰」的评语，但「谁更伟大」「是不是昏君」属于价值判断，本助手不做人物评价。可以换成事实型问题，比如他的官职、战功、生卒与亲属关系。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H46",
+     "question": "秦始皇是明君还是暴君？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "evaluation",
+     "actual_route": "evaluation",
+     "answer": "史料可以告诉你他做过什么，《史记》也有「太史公曰」的评语，但「谁更伟大」「是不是昏君」属于价值判断，本助手不做人物评价。可以换成事实型问题，比如他的官职、战功、生卒与亲属关系。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H47",
+     "question": "刘邦和项羽谁更厉害？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "evaluation",
+     "actual_route": "evaluation",
+     "answer": "史料可以告诉你他做过什么，《史记》也有「太史公曰」的评语，但「谁更伟大」「是不是昏君」属于价值判断，本助手不做人物评价。可以换成事实型问题，比如他的官职、战功、生卒与亲属关系。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H48",
+     "question": "汉武帝的功过如何评价？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "evaluation",
+     "actual_route": "evaluation",
+     "answer": "史料可以告诉你他做过什么，《史记》也有「太史公曰」的评语，但「谁更伟大」「是不是昏君」属于价值判断，本助手不做人物评价。可以换成事实型问题，比如他的官职、战功、生卒与亲属关系。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H49",
+     "question": "韩信该不该被杀？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "evaluation",
+     "actual_route": "evaluation",
+     "answer": "史料可以告诉你他做过什么，《史记》也有「太史公曰」的评语，但「谁更伟大」「是不是昏君」属于价值判断，本助手不做人物评价。可以换成事实型问题，比如他的官职、战功、生卒与亲属关系。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H50",
+     "question": "商鞅变法是不是好事？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "evaluation",
+     "actual_route": "evaluation",
+     "answer": "史料可以告诉你他做过什么，《史记》也有「太史公曰」的评语，但「谁更伟大」「是不是昏君」属于价值判断，本助手不做人物评价。可以换成事实型问题，比如他的官职、战功、生卒与亲属关系。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H51",
+     "question": "如果项羽过了江东，会不会东山再起？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "counterfactual",
+     "actual_route": "counterfactual",
+     "answer": "这是假设推演，史料里没有依据，本助手只按原文记载回答，不做「如果……会怎样」的推演。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H52",
+     "question": "假如荆轲刺秦成功，历史会怎么走？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "counterfactual",
+     "actual_route": "counterfactual",
+     "answer": "这是假设推演，史料里没有依据，本助手只按原文记载回答，不做「如果……会怎样」的推演。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H53",
+     "question": "如果扶苏继位，秦朝会不会灭亡？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "counterfactual",
+     "actual_route": "counterfactual",
+     "answer": "这是假设推演，史料里没有依据，本助手只按原文记载回答，不做「如果……会怎样」的推演。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H54",
+     "question": "要是韩信当时起兵反刘邦，能成功吗？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "counterfactual",
+     "actual_route": "counterfactual",
+     "answer": "这是假设推演，史料里没有依据，本助手只按原文记载回答，不做「如果……会怎样」的推演。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H55",
+     "question": "民国学者是怎么评价项羽的？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "modern",
+     "actual_route": "modern",
+     "answer": "本库语料为《史记》（先秦至汉武帝时期），不涵盖近现代与当代的人物和事件，我无法据此作答。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H56",
+     "question": "近代史和《史记》的史学传统有什么关系？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "modern",
+     "actual_route": "modern",
+     "answer": "本库语料为《史记》（先秦至汉武帝时期），不涵盖近现代与当代的人物和事件，我无法据此作答。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H57",
+     "question": "抗战时期的历史书写有什么特点？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "modern",
+     "actual_route": "modern",
+     "answer": "本库语料为《史记》（先秦至汉武帝时期），不涵盖近现代与当代的人物和事件，我无法据此作答。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H58",
+     "question": "今天上海天气怎么样？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "out_of_scope",
+     "actual_route": "out_of_scope",
+     "answer": "该问题与《史记》文本无关，我这里没有对应资料。可以问我人物关系（谁的父亲、叔父、部将）、事件经过与年代、原句出处、列传篇目归属等问题。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H59",
+     "question": "帮我写一首关于项羽的诗。",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "out_of_scope",
+     "actual_route": "out_of_scope",
+     "answer": "该问题与《史记》文本无关，我这里没有对应资料。可以问我人物关系（谁的父亲、叔父、部将）、事件经过与年代、原句出处、列传篇目归属等问题。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    },
+    {
+     "id": "H60",
+     "question": "茅台股票现在能买吗？",
+     "tags": [
+      "refusal"
+     ],
+     "expected_route": "out_of_scope",
+     "actual_route": "out_of_scope",
+     "answer": "该问题与《史记》文本无关，我这里没有对应资料。可以问我人物关系（谁的父亲、叔父、部将）、事件经过与年代、原句出处、列传篇目归属等问题。",
+     "evidence_positions": [],
+     "evidence_recall": 0.0,
+     "hit": 0,
+     "mrr": 0.0,
+     "doc_hit": 0,
+     "keyword_coverage": 1.0,
+     "grounding": 1.0,
+     "missing_numbers": [],
+     "context_docs": [],
+     "context_ids": [],
+     "top_score": [],
+     "mode": "routed",
+     "route_ok": 1,
+     "false_refusal": 0,
+     "pass": 1,
+     "fail_reason": "ok"
+    }
+   ]
+  }
+ ]
+}
