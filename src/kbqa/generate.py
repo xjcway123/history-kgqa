@@ -245,6 +245,11 @@ def _extractive(
         return ABSTAIN
 
     picked.sort(key=lambda x: -x[0])
+    # 分数不到首句一半的句子基本是「同篇别的段落」，留着只会稀释答案：
+    # 「桃李不言」那条会跟着拖出「每奏一篇，高帝未尝不称善」（陆贾新语），与问题无关。
+    if picked:
+        floor = picked[0][0] * 0.5
+        picked = [row for row in picked if row[0] >= floor]
     lines: list[str] = []
     cited: list[int] = []
     selected: list[set[str]] = []
