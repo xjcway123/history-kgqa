@@ -299,7 +299,10 @@ def render_answer(answer) -> None:
             + "\n".join(f"- {w}" for w in answer.warnings)
         )
     if answer.mode == "graph":
-        st.caption("图谱直答：命中已逐字校验的亲属边，附原文句与篇名，可点开核对。")
+        if (answer.debug or {}).get("alias"):
+            st.caption("别称直答：这个称呼在原文里的身份句，附篇名可点开核对。")
+        else:
+            st.caption("图谱直答：命中已逐字校验的亲属边，附原文句与篇名，可点开核对。")
     if answer.mode == "extractive":
         st.caption("抽取式作答：直接从命中片段里摘取原文，不做改写。")
     render_sources(answer)
