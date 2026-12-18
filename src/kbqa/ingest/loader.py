@@ -107,7 +107,7 @@ def corpus_fingerprint(corpus_dir: str | Path) -> str:
     entries = []
     for path in sorted(root.rglob("*")):
         if path.is_file() and path.suffix.lower() in SUPPORTED:
-            body = hashlib.sha1(path.read_bytes()).hexdigest()
+            body = hashlib.sha1(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
             entries.append(f"{path.relative_to(root).as_posix()}|{body}")
     digest = hashlib.sha1("\n".join(entries).encode("utf-8")).hexdigest()
     return digest[:16]
