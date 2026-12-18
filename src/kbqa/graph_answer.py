@@ -1,7 +1,7 @@
 """关系题直答：问「A 和 B 什么关系」「A 的叔父是谁」时，先看图谱里有没有已校验的边。
 
 为什么单开一层：这类题文本检索出来的往往是「项籍为次将」「项伯者项羽季父也」这种
-旁证句，答不到关系本身。图谱里 91 条边都是逐字回溯过原文、并由确定性校验器判过
+旁证句，答不到关系本身。图谱里 79 条边都是逐字回溯过原文、并由确定性校验器判过
 方向的，命中就直答最稳。
 
 同时保留诚实边界：图谱只覆盖已抽出的高置信边，没抽到的亲属关系不在里面，所以答案
@@ -140,7 +140,7 @@ def answer_graph(question: str, pipeline, cfg) -> Answer | None:
         stmt = _single_sentence(fact, rel_word) if rel_word else _sentence(fact, fact.subject)
         lines.append(f"{stmt}；《{chapter}》记「{quote}」{suffix}")
     text = "；".join(lines) + "。"
-    # 这条覆盖口径里刻意不写边数：答案正文出现「91」这类数字，而原文片段里没有，
+    # 这条覆盖口径里刻意不写边数：答案正文出现「79」这类数字，而原文片段里没有，
     # 评测的 grounding 关卡会把它当成编造（missing_numbers → hallucination）。
     # 边数放在侧栏/README 里讲，正文只讲「命中的是已校验边」。
     text += "\n\n（图谱命中的是已逐字校验的亲属边；原文里另有、但未抽成边的亲属关系不在此列。）"

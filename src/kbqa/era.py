@@ -77,15 +77,19 @@ def find_era(text: str) -> tuple[str, int] | None:
     return None
 
 
-def annotate(question: str, answer_text: str) -> str:
-    """问句问年份、答案里又有可换算纪年时，追加一行换算注释；否则原样返回。"""
-    if not YEAR_ASK.search(question or ""):
-        return answer_text
-    hit = find_era(answer_text)
-    if not hit:
-        return answer_text
-    phrase, year = hit
-    note = f"\n\n（按通行年表换算：原文「{phrase}」约为{_fmt(year)}；年表为外部纪年，非《史记》原文。）"
-    if "按通行年表换算" in answer_text:
-        return answer_text
-    return answer_text + note
+# 试过、已回退的方案（留个记号，别再走一遍）：
+# 「答案里没有纪年时，去召回片段里找同段/同句带纪年的句子补一条」——不行。
+# 实测把「刘邦即皇帝位」配上了《孝文本纪》的「高祖十一年」（段里有「高祖」，但不是同一件事），
+# 又把「项羽自刎」配成「秦二世三年」。年份错比没有更糟，所以只保留「答案里本来就有纪年」这一条路。
+
+
+def annotate(question: str, answer: str) -> str:
+    """问句在问年份、且答案正文里本来就有纪年时，追加一行公元年换算。"""
+    if not answer or not YEAR_ASK.search(question or ""):
+        return answer
+    found = find_era(answer)
+    if not found:
+        return answer
+    raw, bce = found
+    return f"{answer}\n\n（按通行年表换算：原文「{raw}」约为{_fmt(bce)}；年表为外部纪年，非《史记》原文。）"
+

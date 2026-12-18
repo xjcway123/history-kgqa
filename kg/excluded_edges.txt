@@ -1,0 +1,25 @@
+# 人工复核后剔除 / 改向的边（每行：subject|relation|object|处理|原因）
+# 处理取值：drop 直接剔除；fix:REL 改成 REL 关系（同一对两端）
+# 复核依据：《史记》原文语义，逐条对回 quote。
+# 这些都是「引文能对上、但关系判错」的边，是自动抽取最容易出错的一类。
+女修|CHILD_OF|大业|drop|方向反：原文「女修吞之，生子大业」，女修为母
+大业|PARENT_OF|女华|drop|「大业取少典之子，曰女华」为婚姻，非亲子
+高阳|PARENT_OF|昌意|drop|方向反，且已有「高阳 CHILD_OF 昌意」
+悼子|UNCLE_OF|简公|drop|「立灵公季父悼子，是为简公」悼子即简公本人，同一人不成边
+樗里子|PARENT_OF|秦惠王|drop|原文「秦惠王之弟也」，兄弟被判成父子
+魏侈|PARENT_OF|魏献子|drop|方向反：原文「魏献子生魏侈」
+武公|PARENT_OF|鲁桓公|drop|原文「武公生女为鲁惠公夫人，生鲁桓公」，是外祖父
+夷吾|PARENT_OF|重耳|drop|原文「夷吾母，重耳母女弟也」，为姨表兄弟
+少子|CHILD_OF|朱公|drop|「少子」是称呼不是人名
+骑士|CHILD_OF|郦生|drop|原文「沛公麾下骑士适郦生里中子也」，无亲子关系
+虢仲|PARENT_OF|虢叔|fix:SIBLING_OF|原文「虢仲、虢叔，王季之子也」，同父兄弟
+公子围|CHILD_OF|康王|fix:SIBLING_OF|原文「康王宠弟公子围」，是兄弟
+韩生|PARENT_OF|韩生孙商|drop|「韩生孙商」是孙辈，且非规范人名
+代王|PARENT_OF|四男|drop|「四男」为泛称，非人名
+臧儿|PARENT_OF|两女|drop|「两女」为泛称，非人名
+臧儿|PARENT_OF|一女|drop|「一女」为泛称，非人名
+栗姬|PARENT_OF|三国本王|drop|「三国本王」为泛称，非人名
+唐姬|PARENT_OF|一国本王|drop|「一国本王」为泛称，非人名
+庄公有宠妾|CHILD_OF|州吁|drop|端点非人名
+州吁|CHILD_OF|庄公有宠妾|drop|端点非人名
+

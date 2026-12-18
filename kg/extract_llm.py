@@ -39,7 +39,7 @@ MANUAL = ROOT / "kg" / "triples_manual.jsonl"
 BASE_URL = "http://127.0.0.1:11434/v1/chat/completions"
 MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 
-CAND = re.compile(r"(季父|叔父|伯父|之子也|之弟也|之兄也|之孙也|其父|生[\u4e00-\u9fa5]{2,3}[。，])")
+CAND = re.compile(r"(季父|叔父|伯父|之子也|之弟也|之兄也|之孙也|之曾孙|苗裔|后世子孙|之少子|之长子|之庶子|其父|生[\u4e00-\u9fa5]{2,3}[。，])")
 
 PROMPT = """你在读《史记》原文。请只根据下面这段原文，找出其中**明确写出**的亲属关系。
 
@@ -48,6 +48,7 @@ PROMPT = """你在读《史记》原文。请只根据下面这段原文，找�
 - PARENT_OF：A 是 B 的父/母
 - SIBLING_OF：A 和 B 是兄弟/姐妹
 - UNCLE_OF：A 是 B 的叔父/季父/伯父
+- DESCENDANT_OF：A 是 B 的后世子孙/苗裔/孙（隔代或更远，**不要**写成 CHILD_OF）
 
 要求：
 1. quote 必须是原文里**一字不差**的一段连续文字（可以直接复制的片段，不要改写、不要加标点）。
@@ -167,8 +168,10 @@ def main() -> None:
 
 def merge() -> None:
     """把规则边 + LLM 校验通过的边 + 人工逐句核对过的边合并去重，写回 kg/triples.jsonl。"""
+    gaz = {l.strip() for l in (ROOT / "kg" / "gazetteer.txt").read_text(encoding="utf-8").splitlines() if l.strip()}
     seen: set[tuple[str, str, str]] = set()
     rows: list[dict] = []
+    dropped: list[dict] = []
     for path in (MANUAL, OUT, RULES):
         if not path.exists():
             continue
@@ -179,10 +182,80 @@ def merge() -> None:
             key = (row["subject"], row["relation"], row["object"])
             if key in seen:
                 continue
+            if not _plausible(row, gaz):
+                dropped.append(row)
+                continue
             seen.add(key)
             rows.append(row)
+    rows = _apply_exclusions(rows, dropped)
+
     RULES.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
-    print(f"合并后 {len(rows)} 条 → {RULES.name}")
+    print(f"合并后 {len(rows)} 条，判掉 {len(dropped)} 条 → {RULES.name}")
+    for row in dropped[:12]:
+        print(f"  剔除 {row['subject']} -[{row['relation']}]-> {row['object']}")
+
+
+def _apply_exclusions(rows: list[dict], dropped: list[dict]) -> list[dict]:
+    """按 kg/excluded_edges.txt 做人工复核后的剔除与改向，保留原引文不动。"""
+    path = ROOT / "kg" / "excluded_edges.txt"
+    if not path.exists():
+        return rows
+    drop: set[tuple[str, str, str]] = set()
+    fix: dict[tuple[str, str, str], str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split("|")
+        if len(parts) < 4:
+            continue
+        subject, relation, obj, action = parts[0], parts[1], parts[2], parts[3]
+        key = (subject, relation, obj)
+        if action == "drop":
+            drop.add(key)
+        elif action.startswith("fix:"):
+            fix[key] = action.split(":", 1)[1]
+
+    out: list[dict] = []
+    fixed = 0
+    for row in rows:
+        key = (row["subject"], row["relation"], row["object"])
+        if key in drop:
+            dropped.append(row)
+            continue
+        if key in fix:
+            row = {**row, "relation": fix[key]}
+            fixed += 1
+        out.append(row)
+    print(f"人工复核清单：剔除 {len(drop)} 条、改向 {fixed} 条")
+    return out
+
+
+def _plausible(row: dict, gaz: set[str]) -> bool:
+    """合并前的最后一道人工规则：只判那些「一看就不是人名/方向说反」的边。
+
+    这两类错在 103 条边上实打实出现过：
+      - 名字不是人：「雒阳贾人」「大将军姊」——原文里的身份短语被当成名字；
+      - 方向反了：「吕臣为司徒，其父吕青为令尹」被抽成 吕臣 PARENT_OF 吕青。
+    宁可少一条边，也不要一条说反的亲属关系。
+    """
+    subject, obj, relation = row["subject"], row["object"], row["relation"]
+    quote = row.get("quote", "")
+
+    for name in (subject, obj):
+        if name in gaz:
+            continue
+        if name.endswith(("人", "姊", "妹", "母", "妻", "兄", "弟")):
+            return False
+
+    # 「A为…，其父B…」：A 是子、B 是父；抽成 A PARENT_OF B 就是方向反了
+    flipped = re.search(rf"{re.escape(subject)}为.{{0,12}}其父{re.escape(obj)}", quote)
+    if flipped and relation == "PARENT_OF":
+        return False
+    flipped2 = re.search(rf"{re.escape(obj)}为.{{0,12}}其父{re.escape(subject)}", quote)
+    if flipped2 and relation == "CHILD_OF":
+        return False
+    return True
 
 
 if __name__ == "__main__":

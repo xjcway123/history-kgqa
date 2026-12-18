@@ -108,3 +108,50 @@
 {"subject": "无泽", "relation": "PARENT_OF", "object": "喜", "quote": "无泽生喜，喜为五大夫，卒，皆葬高门。", "chapter": "127-太史公自序", "para": 1, "source": "llm", "reject_reason": "名字不合规：无泽/喜"}
 {"subject": "喜", "relation": "PARENT_OF", "object": "谈", "quote": "喜生谈，谈为太史公。", "chapter": "127-太史公自序", "para": 1, "source": "llm", "reject_reason": "名字不合规：喜/谈"}
 {"subject": "靳", "relation": "PARENT_OF", "object": "昌", "quote": "靳孙昌，昌为秦主铁官，当始皇之时。", "chapter": "127-太史公自序", "para": 1, "source": "llm", "reject_reason": "名字不合规：靳/昌"}
+{"subject": "高辛", "relation": "CHILD_OF", "object": "𫊸极", "quote": "高辛父曰𫊸极", "chapter": "001-五帝本纪", "para": 6, "source": "llm", "reject_reason": "名字不合规：高辛/𫊸极"}
+{"subject": "𫊸极", "relation": "CHILD_OF", "object": "玄嚣", "chapter": "001-五帝本纪", "para": 6, "source": "llm", "reject_reason": "名字不合规：𫊸极/玄嚣"}
+{"subject": "玄嚣", "relation": "CHILD_OF", "object": "黄帝", "chapter": "001-五帝本纪", "para": 6, "source": "llm", "reject_reason": "引文不在该篇语料里"}
+{"subject": "高辛", "relation": "SIBLING_OF", "object": "𫊸极", "chapter": "001-五帝本纪", "para": 6, "source": "llm", "reject_reason": "名字不合规：高辛/𫊸极"}
+{"subject": "高辛", "relation": "SIBLING_OF", "object": "玄嚣", "chapter": "001-五帝本纪", "para": 6, "source": "llm", "reject_reason": "引文不在该篇语料里"}
+{"subject": "高辛", "relation": "UNCLE_OF", "object": "颛顼", "chapter": "001-五帝本纪", "para": 6, "source": "llm", "reject_reason": "引文不在该篇语料里"}
+{"subject": "颛顼", "relation": "SIBLING_OF", "object": "高辛", "chapter": "001-五帝本纪", "para": 6, "source": "llm", "reject_reason": "引文不在该篇语料里"}
+{"subject": "帝太戊", "relation": "CHILD_OF", "object": "帝雍己", "quote": "帝雍己崩，弟太戊立，是为帝太戊。", "chapter": "003-殷本纪", "para": 15, "source": "llm", "reject_reason": "「帝太戊」在引文里被指为同一人的别名（是为…），关系自指"}
+{"subject": "周", "relation": "DESCENDANT_OF", "object": "周", "quote": "求周苗裔，封其后嘉三十里地，号曰周子南君，比列侯，以奉其先祭祀。", "chapter": "004-周本纪", "para": 80, "source": "llm", "reject_reason": "关系不在白名单：DESCENDANT_OF"}
+{"subject": "简公", "relation": "CHILD_OF", "object": "僖公", "quote": "葬僖公西。生惠公。", "chapter": "006-秦始皇本纪", "para": 91, "source": "llm", "reject_reason": "主体「简公」不在引文里"}
+{"subject": "圉", "relation": "SIBLING_OF", "object": "惠文王", "quote": "葬弟圉。生惠文王。", "chapter": "006-秦始皇本纪", "para": 95, "source": "llm", "reject_reason": "名字不合规：圉/惠文王"}
+{"subject": "尚", "relation": "DESCENDANT_OF", "object": "其先祖", "quote": "尚其后苗裔也", "chapter": "030-齐太公世家", "para": 0, "source": "llm", "reject_reason": "关系不在白名单：DESCENDANT_OF"}
+{"subject": "荼", "relation": "CHILD_OF", "object": "芮姬", "quote": "景公宠妾芮姬生子荼", "chapter": "030-齐太公世家", "para": 69, "source": "llm", "reject_reason": "名字不合规：荼/芮姬"}
+{"subject": "公子寿", "relation": "SIBLING_OF", "object": "公子驹", "quote": "荼诸异母兄公子寿、驹、黔奔卫", "chapter": "030-齐太公世家", "para": 69, "source": "llm", "reject_reason": "客体「公子驹」不在引文里"}
+{"subject": "公子驹", "relation": "SIBLING_OF", "object": "公子寿", "quote": "荼诸异母兄公子寿、驹、黔奔卫", "chapter": "030-齐太公世家", "para": 69, "source": "llm", "reject_reason": "主体「公子驹」不在引文里"}
+{"subject": "公子黔", "relation": "SIBLING_OF", "object": "公子寿", "quote": "荼诸异母兄公子寿、驹、公黔奔卫", "chapter": "030-齐太公世家", "para": 69, "source": "llm", "reject_reason": "引文不在该篇语料里"}
+{"subject": "公子驵", "relation": "SIBLING_OF", "object": "公子阳生", "quote": "公子驵、阳生奔鲁", "chapter": "030-齐太公世家", "para": 69, "source": "llm", "reject_reason": "客体「公子阳生」不在引文里"}
+{"subject": "太子同", "relation": "CHILD_OF", "object": "鲁桓公", "quote": "立太子同，是为庄公。", "chapter": "031-鲁周公世家", "para": 27, "source": "llm", "reject_reason": "客体「鲁桓公」不在引文里"}
+{"subject": "陈完", "relation": "CHILD_OF", "object": "嬖姬", "quote": "宣公后有嬖姬生子款", "chapter": "034-陈杞世家", "para": 11, "source": "llm", "reject_reason": "主体「陈完」不在引文里"}
+{"subject": "东楼公", "relation": "DESCENDANT_OF", "object": "夏后禹", "quote": "杞东楼公者，夏后禹之后苗裔也", "chapter": "034-陈杞世家", "para": 26, "source": "llm", "reject_reason": "关系不在白名单：DESCENDANT_OF"}
+{"subject": "陆终", "relation": "CHILD_OF", "object": "昆吾", "quote": "其长一曰昆吾；", "chapter": "038-楚世家", "para": 1, "source": "llm", "reject_reason": "主体「陆终」不在引文里"}
+{"subject": "陆终", "relation": "CHILD_OF", "object": "参胡", "quote": "二曰参胡；", "chapter": "038-楚世家", "para": 1, "source": "llm", "reject_reason": "主体「陆终」不在引文里"}
+{"subject": "陆终", "relation": "CHILD_OF", "object": "彭祖", "quote": "三曰彭祖；", "chapter": "038-楚世家", "para": 1, "source": "llm", "reject_reason": "主体「陆终」不在引文里"}
+{"subject": "陆及终", "relation": "CHILD_OF", "object": "会人", "quote": "四曰会人；", "chapter": "038-楚世家", "para": 1, "source": "llm", "reject_reason": "主体「陆及终」不在引文里"}
+{"subject": "陆终", "relation": "CHILD_OF", "object": "曹姓", "quote": "五曰曹姓；", "chapter": "038-楚世家", "para": 1, "source": "llm", "reject_reason": "主体「陆终」不在引文里"}
+{"subject": "陆终", "relation": "CHILD_OF", "object": "季连", "quote": "六曰季连，琇姓，楚其后也。", "chapter": "038-楚世家", "para": 1, "source": "llm", "reject_reason": "主体「陆终」不在引文里"}
+{"subject": "朱公长男", "relation": "CHILD_OF", "object": "朱公", "quote": "楚贵人惊告朱公长男曰：\\\"王且赦。\\\"", "chapter": "039-越王句践世家", "para": 22, "source": "llm", "reject_reason": "引文不在该篇语料里"}
+{"subject": "突", "relation": "CHILD_OF", "object": "忽", "quote": "昭公忽闻祭仲以宋要立其弟突", "chapter": "040-郑世家", "para": 7, "source": "llm", "reject_reason": "名字不合规：突/忽"}
+{"subject": "浣", "relation": "CHILD_OF", "object": "成君", "quote": "成君先死，乃取代成君子浣立为太子。", "chapter": "041-赵世家", "para": 38, "source": "llm", "reject_reason": "名字不合规：浣/成君"}
+{"subject": "毕万", "relation": "CHILD_OF", "object": "毕公高", "quote": "其苗裔曰毕万，事晋献公。", "chapter": "042-魏世家", "para": 0, "source": "llm", "reject_reason": "客体「毕公高」不在引文里"}
+{"subject": "卫青", "relation": "SIBLING_OF", "object": "伉", "quote": "长子伉为侯世子", "chapter": "047-外戚世家", "para": 36, "source": "llm", "reject_reason": "名字不合规：卫青/伉"}
+{"subject": "程姬", "relation": "CHILD_OF", "object": "右三国本王", "quote": "右三国本王皆程姬之子也", "chapter": "057-五宗世家", "para": 15, "source": "llm", "reject_reason": "复合称谓不是人名：程姬/右三国本王"}
+{"subject": "贾夫人之子", "relation": "CHILD_OF", "object": "右二国本王", "quote": "右二国本王皆贾夫人之子也", "chapter": "057-五宗世家", "para": 21, "source": "llm", "reject_reason": "复合称谓不是人名：贾夫人之子/右二国本王"}
+{"subject": "孙膑", "relation": "CHILD_OF", "object": "孙武", "quote": "膑生阿鄄之间，膑亦孙武之后世子孙也", "chapter": "063-孙子吴起列传", "para": 1, "source": "llm", "reject_reason": "主体「孙膑」不在引文里"}
+{"subject": "轸", "relation": "CHILD_OF", "object": "平王", "quote": "平王遂自取秦女而绝爱幸之，生子轸。", "chapter": "064-伍子胥列传", "para": 1, "source": "llm", "reject_reason": "名字不合规：轸/平王"}
+{"subject": "辄", "relation": "CHILD_OF", "object": "蒉聩", "quote": "灵公太子蒉聩得过南子，惧诛出奔。及灵公卒而夫人欲立公子郢。郢不肯，曰：「亡人太子之子辄在。」", "chapter": "065-仲尼弟子列传", "para": 27, "source": "llm", "reject_reason": "名字不合规：辄/蒉聩"}
+{"subject": "文", "relation": "CHILD_OF", "object": "其母", "quote": "其贱妾有子名文，文以五月五日生。", "chapter": "073-孟尝君列传", "para": 1, "source": "llm", "reject_reason": "名字不合规：文/其母"}
+{"subject": "文", "relation": "CHILD_OF", "object": "田婴", "quote": "久之，文承间问其父婴曰：「子之子为何？」曰：「为孙。」「孙之孙为何？」曰：「为玄孙。」「玄孙之及为何？」曰：「不能知也。」", "chapter": "073-孟尝君列传", "para": 2, "source": "llm", "reject_reason": "名字不合规：文/田婴"}
+{"subject": "嫪毐", "relation": "PARENT_OF", "object": "两子", "quote": "生子二人，皆匿之", "chapter": "083-吕不韦列传", "para": 11, "source": "llm", "reject_reason": "主体「嫪毐」不在引文里"}
+{"subject": "嫪毐", "relation": "PARENT_OF", "object": "两子", "quote": "生子二人，皆匿之", "chapter": "083-吕不韦列传", "para": 28, "source": "llm", "reject_reason": "主体「嫪毐」不在引文里"}
+{"subject": "郦食其", "relation": "PARENT_OF", "object": "郦疥", "quote": "郦食其子疥数将兵，功未当侯，上以其父故，封疥为高梁侯。", "chapter": "094-郦生陆贾列传", "para": 7, "source": "llm", "reject_reason": "客体「郦疥」不在引文里"}
+{"subject": "欧", "relation": "CHILD_OF", "object": "说", "quote": "御史大夫张叔者，名欧，安丘侯说之庶子也。", "chapter": "100-万石张叔列传", "para": 23, "source": "llm", "reject_reason": "名字不合规：欧/说"}
+{"subject": "冒顿", "relation": "CHILD_OF", "object": "单于头曼", "quote": "单于有太子名冒顿。", "chapter": "107-匈奴列传", "para": 5, "source": "llm", "reject_reason": "客体「单于头曼」不在引文里"}
+{"subject": "繇王居股", "relation": "DESCENDANT_OF", "object": "余善", "quote": "其先苗裔繇王居股等犹尚封为万户侯", "chapter": "111-东越列传", "para": 10, "source": "llm", "reject_reason": "关系不在白名单：DESCENDANT_OF"}
+{"subject": "庄𫏋", "relation": "CHILD_OF", "object": "楚庄王", "quote": "庄𫏋者，故楚庄王苗裔也", "chapter": "113-西南夷列传", "para": 1, "source": "llm", "reject_reason": "名字不合规：庄𫏋/楚庄王"}
+{"subject": "延", "relation": "CHILD_OF", "object": "襄", "quote": "传子至孙延、徐襄。", "chapter": "118-儒林列传", "para": 17, "source": "llm", "reject_reason": "名字不合规：延/襄"}
+{"subject": "赵兼", "relation": "PARENT_OF", "object": "周阳由", "quote": "其父赵兼以淮南王舅父侯周阳，故因姓周阳氏", "chapter": "119-酷吏列传", "para": 9, "source": "llm", "reject_reason": "客体「周阳由」不在引文里"}

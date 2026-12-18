@@ -2,15 +2,12 @@
 {"subject": "玄嚣", "relation": "CHILD_OF", "object": "嫘祖", "quote": "嫘祖为黄帝正妃，生二子，其后皆有天下：其一曰玄嚣，是为青阳，青阳降居江水；其二曰昌意，降居若水。", "chapter": "001-五帝本纪", "para": 3, "source": "llm"}
 {"subject": "高阳", "relation": "CHILD_OF", "object": "昌仆", "quote": "昌意娶蜀山氏女，曰昌仆，生高阳，高阳有圣德焉。", "chapter": "001-五帝本纪", "para": 3, "source": "llm"}
 {"subject": "高阳", "relation": "CHILD_OF", "object": "昌意", "quote": "昌意娶蜀山氏女，曰昌仆，生高阳，高阳有圣德焉。", "chapter": "001-五帝本纪", "para": 3, "source": "llm"}
-{"subject": "女修", "relation": "CHILD_OF", "object": "大业", "quote": "女修吞之，生子大业。", "chapter": "005-秦本纪", "para": 0, "source": "llm"}
-{"subject": "大业", "relation": "PARENT_OF", "object": "女华", "quote": "大业取少典之子，曰女华。", "chapter": "005-秦本纪", "para": 0, "source": "llm"}
 {"subject": "女华", "relation": "PARENT_OF", "object": "大费", "quote": "女华生大费，与禹平水土。", "chapter": "005-秦本纪", "para": 0, "source": "llm"}
 {"subject": "秦侯", "relation": "CHILD_OF", "object": "秦嬴", "quote": "秦嬴生秦侯。", "chapter": "005-秦本纪", "para": 3, "source": "llm"}
 {"subject": "公伯", "relation": "CHILD_OF", "object": "秦侯", "quote": "秦侯立十年，卒。生公伯。", "chapter": "005-秦本纪", "para": 3, "source": "llm"}
 {"subject": "秦仲", "relation": "CHILD_OF", "object": "公伯", "quote": "公伯立三年，卒。生秦仲。", "chapter": "005-秦本纪", "para": 3, "source": "llm"}
 {"subject": "世父", "relation": "CHILD_OF", "object": "庄公", "quote": "庄公居其故西犬丘，生子三人，其长男世父。", "chapter": "005-秦本纪", "para": 5, "source": "llm"}
 {"subject": "商臣", "relation": "CHILD_OF", "object": "成王", "quote": "楚太子商臣弑其父成王", "chapter": "005-秦本纪", "para": 29, "source": "llm"}
-{"subject": "悼子", "relation": "UNCLE_OF", "object": "简公", "quote": "立灵公季父悼子，是为简公。", "chapter": "005-秦本纪", "para": 43, "source": "llm"}
 {"subject": "秦始皇帝", "relation": "CHILD_OF", "object": "秦庄襄王", "quote": "秦始皇帝者，秦庄襄王子也。", "chapter": "006-秦始皇本纪", "para": 0, "source": "llm"}
 {"subject": "静公", "relation": "CHILD_OF", "object": "文公", "quote": "文公立，居西垂宫。五十年死，葬西垂。生静公。", "chapter": "006-秦始皇本纪", "para": 70, "source": "llm"}
 {"subject": "宪公", "relation": "CHILD_OF", "object": "静公", "quote": "静公不享国而死。生宪公。", "chapter": "006-秦始皇本纪", "para": 71, "source": "llm"}
@@ -22,34 +19,26 @@
 {"subject": "惠西元", "relation": "CHILD_OF", "object": "少卫姬", "quote": "少卫姬，生惠西元；", "chapter": "030-齐太公世家", "para": 41, "source": "llm"}
 {"subject": "孝公昭", "relation": "CHILD_OF", "object": "郑姬", "quote": "郑姬，生孝公昭；", "chapter": "030-齐太公世家", "para": 41, "source": "llm"}
 {"subject": "昭公潘", "relation": "CHILD_OF", "object": "葛嬴", "quote": "葛嬴，生昭公潘；", "chapter": "030-齐太公世家", "para": 41, "source": "llm"}
-{"subject": "懿公商人", "relation": "CHILD_OF", "object": "密姬", "quote": "密姬，生懿公商人；", "chapter": "030-齐太公世家", "para": 41, "source": "llm"}
 {"subject": "公子雍", "relation": "CHILD_OF", "object": "宋华子", "quote": "宋华子，生公子雍。", "chapter": "030-齐太公世家", "para": 41, "source": "llm"}
 {"subject": "子恶", "relation": "CHILD_OF", "object": "哀姜", "quote": "长妃齐女为哀姜，生子恶及视", "chapter": "031-鲁周公世家", "para": 42, "source": "llm"}
 {"subject": "子俀", "relation": "CHILD_OF", "object": "敬嬴", "quote": "次妃敬嬴，嬖爱，生子俀", "chapter": "031-鲁周公世家", "para": 42, "source": "llm"}
 {"subject": "子佗", "relation": "CHILD_OF", "object": "蔡女", "quote": "取蔡女，生子佗。", "chapter": "034-陈杞世家", "para": 5, "source": "llm"}
-{"subject": "州吁", "relation": "CHILD_OF", "object": "庄公有宠妾", "quote": "庄公有宠妾，生子州吁。", "chapter": "035-卫康叔世家", "para": 9, "source": "llm"}
 {"subject": "武公", "relation": "PARENT_OF", "object": "宣公", "quote": "十八年，武公卒，子宣公力立。", "chapter": "036-宋微子世家", "para": 25, "source": "llm"}
-{"subject": "武公", "relation": "PARENT_OF", "object": "鲁桓公", "quote": "武公生女为鲁惠公夫人，生鲁桓公。", "chapter": "036-宋微子世家", "para": 25, "source": "llm"}
-{"subject": "夷吾", "relation": "PARENT_OF", "object": "重耳", "quote": "夷吾母，重耳母女弟也。", "chapter": "037-晋世家", "para": 24, "source": "llm"}
-{"subject": "悼子", "relation": "CHILD_OF", "object": "骊姬弟", "quote": "骊姬弟生悼子。", "chapter": "037-晋世家", "para": 35, "source": "llm"}
 {"subject": "桓叔", "relation": "PARENT_OF", "object": "惠伯谈", "quote": "桓叔生惠伯谈", "chapter": "037-晋世家", "para": 113, "source": "llm"}
-{"subject": "高阳", "relation": "PARENT_OF", "object": "昌意", "quote": "高阳者，黄帝之孙，昌意之子也。", "chapter": "038-楚世家", "para": 0, "source": "llm"}
 {"subject": "鬻熊", "relation": "PARENT_OF", "object": "熊丽", "quote": "鬻熊子事文王，蚤卒。其子曰熊丽。", "chapter": "038-楚世家", "para": 2, "source": "llm"}
 {"subject": "熊丽", "relation": "PARENT_OF", "object": "熊狂", "quote": "熊丽生熊狂，熊狂生熊绎。", "chapter": "038-楚世家", "para": 2, "source": "llm"}
 {"subject": "熊狂", "relation": "PARENT_OF", "object": "熊绎", "quote": "熊狂生熊绎。", "chapter": "038-楚世家", "para": 2, "source": "llm"}
 {"subject": "熊艾", "relation": "CHILD_OF", "object": "熊绎", "quote": "熊绎生熊艾", "chapter": "038-楚世家", "para": 4, "source": "llm"}
 {"subject": "熊延", "relation": "PARENT_OF", "object": "熊勇", "quote": "熊延生熊勇。", "chapter": "038-楚世家", "para": 6, "source": "llm"}
-{"subject": "公子围", "relation": "CHILD_OF", "object": "康王", "quote": "康王宠弟公子围、子比、子晳、弃疾。", "chapter": "038-楚世家", "para": 35, "source": "llm"}
+{"subject": "公子围", "relation": "SIBLING_OF", "object": "康王", "quote": "康王宠弟公子围、子比、子晳、弃疾。", "chapter": "038-楚世家", "para": 35, "source": "llm"}
 {"subject": "公子围", "relation": "SIBLING_OF", "object": "子比", "quote": "康王宠弟公子围、子比、子晳、弃疾。", "chapter": "038-楚世家", "para": 35, "source": "llm"}
 {"subject": "公子围", "relation": "SIBLING_OF", "object": "弃疾", "quote": "康王宠弟公子围、子比、子晳、弃疾。", "chapter": "038-楚世家", "para": 35, "source": "llm"}
 {"subject": "熊珍", "relation": "CHILD_OF", "object": "平王", "quote": "平王听之，卒自娶秦女，生熊珍。", "chapter": "038-楚世家", "para": 48, "source": "llm"}
-{"subject": "少子", "relation": "CHILD_OF", "object": "朱公", "quote": "朱公居陶，生少子。", "chapter": "039-越王句践世家", "para": 19, "source": "llm"}
 {"subject": "太子忽", "relation": "CHILD_OF", "object": "邓女", "quote": "公使娶邓女，生太子忽", "chapter": "040-郑世家", "para": 6, "source": "llm"}
 {"subject": "奄父", "relation": "PARENT_OF", "object": "叔带", "quote": "奄父生叔带", "chapter": "041-赵世家", "para": 2, "source": "llm"}
 {"subject": "共孟", "relation": "PARENT_OF", "object": "赵衰", "quote": "共孟生赵衰", "chapter": "041-赵世家", "para": 5, "source": "llm"}
 {"subject": "赵鞅", "relation": "CHILD_OF", "object": "赵景叔", "quote": "赵景叔卒，生赵鞅，是为简子。", "chapter": "041-赵世家", "para": 17, "source": "llm"}
 {"subject": "魏嬴", "relation": "CHILD_OF", "object": "魏绛", "quote": "魏绛卒，谥为昭子。生魏嬴。", "chapter": "042-魏世家", "para": 4, "source": "llm"}
-{"subject": "魏侈", "relation": "PARENT_OF", "object": "魏献子", "quote": "魏献子生魏侈。", "chapter": "042-魏世家", "para": 7, "source": "llm"}
 {"subject": "陈完", "relation": "CHILD_OF", "object": "陈厉公他", "quote": "陈完者，陈厉公他之子也。", "chapter": "044-田敬仲完世家", "para": 0, "source": "llm"}
 {"subject": "厉公", "relation": "CHILD_OF", "object": "陈文公", "quote": "厉公者，陈文公少子也", "chapter": "044-田敬仲完世家", "para": 1, "source": "llm"}
 {"subject": "伯夏", "relation": "PARENT_OF", "object": "叔梁纥", "quote": "伯夏生叔梁纥。", "chapter": "045-孔子世家", "para": 0, "source": "llm"}
@@ -60,30 +49,29 @@
 {"subject": "子慎", "relation": "CHILD_OF", "object": "子高", "quote": "子高生子慎，年五十七，尝为魏相。", "chapter": "045-孔子世家", "para": 80, "source": "llm"}
 {"subject": "窦姬", "relation": "PARENT_OF", "object": "女嫖", "quote": "代王独幸窦姬，生女嫖，后生两男。", "chapter": "047-外戚世家", "para": 10, "source": "llm"}
 {"subject": "代王", "relation": "PARENT_OF", "object": "女嫖", "quote": "代王独幸窦姬，生女嫖，后生两男。", "chapter": "047-外戚世家", "para": 10, "source": "llm"}
-{"subject": "代王", "relation": "PARENT_OF", "object": "四男", "quote": "而代王王后生四男。", "chapter": "047-外戚世家", "para": 10, "source": "llm"}
-{"subject": "臧儿", "relation": "PARENT_OF", "object": "两女", "quote": "臧儿嫁为槐里王仲妻，生男曰信，与两女。", "chapter": "047-外戚世家", "para": 17, "source": "llm"}
-{"subject": "臧儿", "relation": "PARENT_OF", "object": "一女", "quote": "臧儿长女嫁为金王孙妇，生一女矣，而臧儿卜筮之，曰两女皆当贵。", "chapter": "047-外戚世家", "para": 17, "source": "llm"}
 {"subject": "儿姁", "relation": "PARENT_OF", "object": "四男", "quote": "先是臧儿又入其少女儿姁，儿姁生四男。", "chapter": "047-外戚世家", "para": 18, "source": "llm"}
 {"subject": "昭帝", "relation": "CHILD_OF", "object": "武帝", "quote": "得幸武帝，生子一人，昭帝是也。", "chapter": "047-外戚世家", "para": 42, "source": "llm"}
-{"subject": "栗姬", "relation": "PARENT_OF", "object": "三国本王", "quote": "右三国本王皆栗姬之子也", "chapter": "057-五宗世家", "para": 7, "source": "llm"}
-{"subject": "唐姬", "relation": "PARENT_OF", "object": "一国本王", "quote": "右一国本王唐姬之子也", "chapter": "057-五宗世家", "para": 24, "source": "llm"}
-{"subject": "樗里子", "relation": "PARENT_OF", "object": "秦惠王", "quote": "樗里子者，名疾，秦惠王之弟也，与惠王异母。", "chapter": "069-樗里子甘茂列传", "para": 0, "source": "llm"}
 {"subject": "穰侯", "relation": "SIBLING_OF", "object": "泾阳君", "quote": "穰侯，华阳君，昭王母宣太后之弟也；而泾阳君、高陵君皆昭王同母弟也。", "chapter": "077-范睢蔡泽列传", "para": 6, "source": "llm"}
 {"subject": "泾阳君", "relation": "SIBLING_OF", "object": "高陵君", "quote": "而泾阳君、高陵君皆昭王同母弟也。", "chapter": "077-范睢蔡泽列传", "para": 6, "source": "llm"}
 {"subject": "赵括", "relation": "CHILD_OF", "object": "赵奢", "quote": "秦之所恶，独畏马服君赵奢之子赵括为将耳。", "chapter": "079-廉颇蔺相如列传", "para": 13, "source": "llm"}
 {"subject": "梁怀王", "relation": "CHILD_OF", "object": "文帝", "quote": "梁怀王，文帝之少子，爱，而好书，故令贾生傅之。", "chapter": "082-屈原贾生列传", "para": 28, "source": "llm"}
-{"subject": "赵高", "relation": "SIBLING_OF", "object": "赵高昆弟", "quote": "赵高昆弟数人", "chapter": "085-蒙恬列传", "para": 2, "source": "llm"}
-{"subject": "骑士", "relation": "CHILD_OF", "object": "郦生", "quote": "沛公麾下骑士适郦生里中子也", "chapter": "094-郦生陆贾列传", "para": 1, "source": "llm"}
-{"subject": "厉王母", "relation": "PARENT_OF", "object": "厉王", "quote": "厉王母得幸焉，有身。", "chapter": "115-淮南衡山列传", "para": 0, "source": "llm"}
 {"subject": "长男爽", "relation": "CHILD_OF", "object": "乘舒", "quote": "王后乘舒生子三人，长男爽为太子，次男孝，次女无采。", "chapter": "115-淮南衡山列传", "para": 24, "source": "llm"}
-{"subject": "韩生", "relation": "PARENT_OF", "object": "韩生孙商", "quote": "韩生孙商为今上博士。", "chapter": "118-儒林列传", "para": 12, "source": "llm"}
+{"subject": "黄帝", "relation": "CHILD_OF", "object": "少典", "quote": "黄帝者，少典之子，姓公孙，名曰轩辕。", "chapter": "001-五帝本纪", "para": 0, "source": "llm"}
+{"subject": "帝颛顼高阳", "relation": "CHILD_OF", "object": "昌意", "quote": "帝颛顼高阳者，黄帝之孙而昌意之子也", "chapter": "001-五帝本纪", "para": 4, "source": "llm"}
+{"subject": "叔带", "relation": "CHILD_OF", "object": "惠后", "quote": "惠后生叔带，有宠于惠王", "chapter": "004-周本纪", "para": 46, "source": "llm"}
+{"subject": "虢仲", "relation": "SIBLING_OF", "object": "虢叔", "quote": "虢仲、虢叔，王季之子也，为文王卿士，其记勋在王室，藏于盟府。", "chapter": "037-晋世家", "para": 32, "source": "llm"}
+{"subject": "吴回", "relation": "PARENT_OF", "object": "陆终", "quote": "吴回生陆终。", "chapter": "038-楚世家", "para": 1, "source": "llm"}
+{"subject": "陆终", "relation": "CHILD_OF", "object": "吴回", "quote": "吴回生陆终。", "chapter": "038-楚世家", "para": 1, "source": "llm"}
+{"subject": "季连", "relation": "PARENT_OF", "object": "附沮", "quote": "季连生附沮，附沮生穴熊。", "chapter": "038-楚世家", "para": 1, "source": "llm"}
+{"subject": "附沮", "relation": "PARENT_OF", "object": "穴熊", "quote": "附沮生穴熊。", "chapter": "038-楚世家", "para": 1, "source": "llm"}
+{"subject": "句践", "relation": "CHILD_OF", "object": "允常", "quote": "允常卒，子句践立，是为越王。", "chapter": "039-越王句践世家", "para": 0, "source": "llm"}
+{"subject": "季胜", "relation": "PARENT_OF", "object": "孟增", "quote": "季胜生孟增。", "chapter": "041-赵世家", "para": 1, "source": "llm"}
 {"subject": "恶来", "relation": "CHILD_OF", "object": "蜚廉", "quote": "蜚廉生恶来。", "chapter": "005-秦本纪", "para": 2}
 {"subject": "孟增", "relation": "CHILD_OF", "object": "季胜", "quote": "季胜生孟增。", "chapter": "005-秦本纪", "para": 2}
 {"subject": "项梁", "relation": "UNCLE_OF", "object": "项籍", "quote": "\n项籍者，下相人也，字羽。初起时，年二十四。其季父项梁，梁父即楚将项燕，为秦将王翦所戮者也。项氏世世为楚将，封于项，故姓项氏。", "chapter": "007-项羽本纪", "para": 0}
 {"subject": "武公", "relation": "CHILD_OF", "object": "谋娶公", "quote": "谋娶公生武公。", "chapter": "034-陈杞世家", "para": 27}
 {"subject": "虞仲", "relation": "CHILD_OF", "object": "太王", "quote": "」宫之奇曰：「太伯、虞仲，太王之子也，太伯亡去，是以不嗣。", "chapter": "037-晋世家", "para": 32}
 {"subject": "虢叔", "relation": "CHILD_OF", "object": "王季", "quote": "虢仲、虢叔，王季之子也，为文王卿士，其记勋在王室，藏于盟府。", "chapter": "037-晋世家", "para": 32}
-{"subject": "陆终", "relation": "CHILD_OF", "object": "吴回", "quote": "吴回生陆终。", "chapter": "038-楚世家", "para": 1}
 {"subject": "熊渠", "relation": "CHILD_OF", "object": "熊杨", "quote": "熊杨生熊渠。", "chapter": "038-楚世家", "para": 4}
 {"subject": "熊勇", "relation": "CHILD_OF", "object": "熊延", "quote": "熊延生熊勇。", "chapter": "038-楚世家", "para": 6}
 {"subject": "齐桓", "relation": "CHILD_OF", "object": "卫姬", "quote": "」对曰：「齐桓，卫姬之子也，有宠于厘公。", "chapter": "038-楚世家", "para": 47}
