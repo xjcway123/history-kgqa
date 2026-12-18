@@ -20,7 +20,7 @@ sys.path.insert(0, str(BASE / "src"))
 # 云端是按「热重跑脚本」更新代码的，进程不重启，sys.modules 里的旧 kbqa 会一直
 # 生效——改了 multihop/generate 但页面行为还是上一版，很容易误判成「没生效」。
 # 每次代码版本变化时先清掉已导入的 kbqa 模块，再用版本号当缓存键重建流水线。
-CODE_VERSION = "2026-12-18-graph-4"
+CODE_VERSION = "2026-12-18-era-1"
 if st.session_state.get("_code_version") != CODE_VERSION:
     # 先释放旧流水线：cache_resource 里按旧版本号缓存的那份 pipeline 握着
     # 旧模块与整套索引，和新建的那份并存会顶爆 Streamlit Cloud 的内存上限。

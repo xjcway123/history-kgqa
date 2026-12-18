@@ -290,6 +290,12 @@ class RagPipeline:
             sel_query=(f"{question} {expand_query(question)}" if cfg.use_rewrite else question),
         )
         t3 = time.perf_counter()
+        # 问「哪一年」时补一行公元年换算：原文只有「汉五年」这类纪年，读者算不出来；
+        # 换算结果单列在注释里、标「按通行年表」，不与引文混在一起。
+        if answer.text:
+            from .era import annotate as annotate_era
+
+            answer.text = annotate_era(question, answer.text)
         if debug:
             answer.debug.update(
                 {

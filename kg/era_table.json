@@ -1,0 +1,23 @@
+{
+  "_note": "公历元年（公元前为负数）据通行年表整理，只用于把原文纪年换算成公元年前后；换算结果一律标注「按通行年表换算」，不作为原文内容。",
+  "eras": [
+    {"dynasty": "秦", "era": "始皇帝", "start_bce": -246},
+    {"dynasty": "秦", "era": "二世", "start_bce": -209},
+    {"dynasty": "汉", "era": "高祖", "start_bce": -206},
+    {"dynasty": "汉", "era": "孝惠", "start_bce": -194},
+    {"dynasty": "汉", "era": "高后", "start_bce": -187},
+    {"dynasty": "汉", "era": "孝文", "start_bce": -179},
+    {"dynasty": "汉", "era": "孝景", "start_bce": -156},
+    {"dynasty": "汉", "era": "建元", "start_bce": -140},
+    {"dynasty": "汉", "era": "元光", "start_bce": -134},
+    {"dynasty": "汉", "era": "元朔", "start_bce": -128},
+    {"dynasty": "汉", "era": "元狩", "start_bce": -122},
+    {"dynasty": "汉", "era": "元鼎", "start_bce": -116},
+    {"dynasty": "汉", "era": "元封", "start_bce": -110},
+    {"dynasty": "汉", "era": "太初", "start_bce": -104},
+    {"dynasty": "汉", "era": "天汉", "start_bce": -100},
+    {"dynasty": "汉", "era": "太始", "start_bce": -96},
+    {"dynasty": "汉", "era": "征和", "start_bce": -92},
+    {"dynasty": "汉", "era": "后元", "start_bce": -88}
+  ]
+}
