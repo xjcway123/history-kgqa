@@ -17,12 +17,14 @@ import streamlit as st
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE / "src"))
 
-# 云端按「热重跑脚本」更新代码，进程不重启。历史做法是在版本变化时删 sys.modules
-# 里的 kbqa 再重建，但实测这条路会踩两个坑：同一次运行里删完又 import 会抛
-# KeyError: 'kbqa.index.vector_store'；清完再 rerun 又可能在云端卡在冷启动。
-# 现在只用 CODE_VERSION 当 cache_resource 的键：版本变了自然重建一份流水线，
-# 旧的那份由 Streamlit 自己回收，不再手动动 sys.modules。
-CODE_VERSION = "2026-12-18-kg80c"
+# 云端按「热重跑脚本」更新代码，进程不重启。历史做法还会删 sys.modules 里的
+# kbqa 再 rerun，实测会抛 KeyError: 'kbqa.index.vector_store'，也可能卡在冷启动，
+# 已去掉。现在只做一件事：版本变了就清一次 cache_resource，让旧流水线（连同它的
+# 索引）被释放，避免新旧两份同时驻留顶爆 1GB 上限；模块本身靠云端重启加载。
+CODE_VERSION = "2026-12-18-kg80d"
+if st.session_state.get("_code_version") != CODE_VERSION:
+    st.cache_resource.clear()
+    st.session_state["_code_version"] = CODE_VERSION
 
 
 def _seed_env_from_secrets() -> None:
