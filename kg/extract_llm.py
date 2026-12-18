@@ -218,6 +218,7 @@ def _apply_exclusions(rows: list[dict], dropped: list[dict]) -> list[dict]:
 
     out: list[dict] = []
     fixed = 0
+    seen: dict[tuple[str, str, str], int] = {}
     for row in rows:
         key = (row["subject"], row["relation"], row["object"])
         if key in drop:
@@ -226,6 +227,10 @@ def _apply_exclusions(rows: list[dict], dropped: list[dict]) -> list[dict]:
         if key in fix:
             row = {**row, "relation": fix[key]}
             fixed += 1
+            key = (row["subject"], row["relation"], row["object"])
+        if key in seen:
+            continue  # 改向之后可能和原有边撞在一起，这里再按新键去一次重
+        seen[key] = 1
         out.append(row)
     print(f"人工复核清单：剔除 {len(drop)} 条、改向 {fixed} 条")
     return out

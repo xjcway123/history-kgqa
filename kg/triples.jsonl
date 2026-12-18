@@ -1,4 +1,5 @@
 {"subject": "孙膑", "relation": "DESCENDANT_OF", "object": "孙武", "quote": "孙武既死，后百余岁有孙膑。膑生阿鄄之间，膑亦孙武之后世子孙也。", "chapter": "063-孙子吴起列传", "para": 1, "source": "manual"}
+{"subject": "项燕", "relation": "PARENT_OF", "object": "项梁", "quote": "其季父项梁，梁父即楚将项燕，为秦将王翦所戮者也。", "chapter": "007-项羽本纪", "para": 0, "source": "manual"}
 {"subject": "玄嚣", "relation": "CHILD_OF", "object": "嫘祖", "quote": "嫘祖为黄帝正妃，生二子，其后皆有天下：其一曰玄嚣，是为青阳，青阳降居江水；其二曰昌意，降居若水。", "chapter": "001-五帝本纪", "para": 3, "source": "llm"}
 {"subject": "高阳", "relation": "CHILD_OF", "object": "昌仆", "quote": "昌意娶蜀山氏女，曰昌仆，生高阳，高阳有圣德焉。", "chapter": "001-五帝本纪", "para": 3, "source": "llm"}
 {"subject": "高阳", "relation": "CHILD_OF", "object": "昌意", "quote": "昌意娶蜀山氏女，曰昌仆，生高阳，高阳有圣德焉。", "chapter": "001-五帝本纪", "para": 3, "source": "llm"}

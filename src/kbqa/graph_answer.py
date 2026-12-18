@@ -1,7 +1,7 @@
 """关系题直答：问「A 和 B 什么关系」「A 的叔父是谁」时，先看图谱里有没有已校验的边。
 
 为什么单开一层：这类题文本检索出来的往往是「项籍为次将」「项伯者项羽季父也」这种
-旁证句，答不到关系本身。图谱里 79 条边都是逐字回溯过原文、并由确定性校验器判过
+旁证句，答不到关系本身。图谱里 80 条边都是逐字回溯过原文、并由确定性校验器判过
 方向的，命中就直答最稳。
 
 同时保留诚实边界：图谱只覆盖已抽出的高置信边，没抽到的亲属关系不在里面，所以答案
@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from typing import Sequence
 
 from .generate import parse_citations
+from .kg import grandchildren as kg_grandchildren, grandparents as kg_grandparents
 from .kg import lookup as kg_lookup, partner as kg_partner
 from .multihop import ALIASES, REL_RE, _cite_chunk, _short_quote
 from .schema import Answer, Retrieved
@@ -23,6 +24,13 @@ PAIR_RE = re.compile(
     r"([\u4e00-\u9fa5]{2,4})(?:和|与|跟)([\u4e00-\u9fa5]{2,4})(?:之间)?"
     r"(?:是什么关系|什么关系|有何关系|是何关系|的关系是什么|是什么亲属关系)"
 )
+
+# 「项羽的祖父是谁」：图谱里没有直连边，但叔父之父=祖父，可以两跳推出来。
+# 放在 DESC_RE 之前匹配，否则「祖父」会被当成其他关系词。
+GRAND_RE = re.compile(
+    r"([\u4e00-\u9fa5]{2,4})的(祖父|爷爷|大父|祖母|奶奶|曾祖父|曾祖|祖先|高祖)"
+)
+GRANDSON_RE = re.compile(r"([\u4e00-\u9fa5]{2,4})的(孙子|孙女|孙)")
 
 # 「孙武的后代是谁」这类问法不在 REL_RE 的直系词表里，单开一条，且必须比 REL_RE 先匹配
 DESC_RE = re.compile(
@@ -113,20 +121,71 @@ def _single_sentence(fact: Fact, rel_word: str) -> str:
     return f"{q} 与 {answer_person} 为兄弟"
 
 
+GRAND_WORDS = {"祖父", "爷爷", "大父", "曾祖父", "曾祖", "祖先", "高祖", "祖母", "奶奶"}
+
+
+def _grand_entries(name: str, word: str) -> list[tuple[str, str, list]]:
+    """返回 (答案人, 称谓, 两跳链)。祖父走「父之父/叔父之父」，孙辈走「子之子」。"""
+    out: list[tuple[str, str, list]] = []
+    if word in GRAND_WORDS:
+        if word in {"祖母", "奶奶"}:
+            label = "祖母"
+        elif word in {"曾祖父", "曾祖"}:
+            label = "曾祖"
+        elif word in {"祖先", "高祖"}:
+            label = "祖先"
+        else:
+            label = "祖父"
+        for cand in _name_candidates(name):
+            for gp, chain in kg_grandparents(cand):
+                out.append((gp, label, chain))
+    else:
+        label = "孙女" if word == "孙女" else "孙子"
+        for cand in _name_candidates(name):
+            for gc, chain in kg_grandchildren(cand):
+                out.append((gc, label, chain))
+    return out
+
+
 def answer_graph(question: str, pipeline, cfg) -> Answer | None:
     """命中图谱边就返回 Answer（mode=graph）；没命中返回 None，交回检索链路。"""
     pair = PAIR_RE.search(question)
+    grand = GRAND_RE.search(question) or GRANDSON_RE.search(question)
     rel_word = ""
     facts: list[Fact] = []
     if pair:
         # 「项梁和项籍是什么关系」里 group(2) 会多吞一个「是」，去掉再配边
         name_b = re.sub(r"(是|的|之间)+$", "", pair.group(2))
         facts = _edges_between(pair.group(1), name_b)
-    else:
+    elif grand:
+        entries = _grand_entries(grand.group(1), grand.group(2))
+        if not entries:
+            return None
+        contexts: list[Retrieved] = []
+        lines: list[str] = []
+        for person, label, chain in entries[:2]:
+            # 问祖父时用「父之父」那一步的引文；问孙辈时用「子/侄之父」那一步的引文
+            edge = chain[0] if label in {"孙子", "孙女"} else chain[-1]
+            quote = _short_quote(edge.quote, [edge.subject, edge.object])
+            cite = _cite_chunk(pipeline, quote, cfg, contexts)
+            chapter = re.sub(r"^\d+-", "", edge.chapter)
+            suffix = f"（[{cite}]）" if cite else f"（《{chapter}》，未定位到片段）"
+            lines.append(f"{person} 是 {grand.group(1)} 的{label}；《{chapter}》记「{quote}」{suffix}")
+        text = "；".join(lines) + "。"
+        text += "\n\n（这一条由两条亲属边接力推出，不是原文直述；两跳都经过逐字核对。）"
+        return Answer(
+            question=question,
+            text=text,
+            contexts=contexts,
+            queries=[question],
+            mode="graph",
+            debug={"graph": True, "grand": [f"{p}-{l}" for p, l, _ in entries]},
+            citations=parse_citations(text, contexts),
+        )
+    elif DESC_RE.search(question) or REL_RE.search(question):
         single = DESC_RE.search(question) or REL_RE.search(question)
-        if single:
-            rel_word = single.group(2)
-            facts = _facts_for_relation(single.group(1), rel_word)
+        rel_word = single.group(2)
+        facts = _facts_for_relation(single.group(1), rel_word)
     if not facts:
         return None
 

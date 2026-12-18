@@ -1,4 +1,4 @@
-"""图谱辅助：把 `kg/triples.jsonl`（79 条经校验的亲属边）读进内存，供多跳第一跳用。
+"""图谱辅助：把 `kg/triples.jsonl`（80 条经校验的亲属边）读进内存，供多跳第一跳用。
 
 只做确定性查询：把「A 的叔父」这种问法映射成边的方向与关系类型，查到就直接
 回原文引文；查不到返回空，交回文本检索，绝不补猜。
@@ -99,3 +99,57 @@ def lookup(name: str, rel_word: str) -> list[Edge]:
 
 def partner(edge: Edge, name: str) -> str:
     return edge.object if edge.subject == name else edge.subject
+
+
+def parents(name: str) -> list[tuple[str, Edge]]:
+    """返回 (父/母, 边)。亲子方向靠边本身：CHILD_OF 的 object、PARENT_OF 的 subject。"""
+    out: list[tuple[str, Edge]] = []
+    for edge in load_edges():
+        if edge.relation == "CHILD_OF" and edge.subject == name:
+            out.append((edge.object, edge))
+        elif edge.relation == "PARENT_OF" and edge.object == name:
+            out.append((edge.subject, edge))
+    return out
+
+
+def children(name: str) -> list[tuple[str, Edge]]:
+    out: list[tuple[str, Edge]] = []
+    for edge in load_edges():
+        if edge.relation == "CHILD_OF" and edge.object == name:
+            out.append((edge.subject, edge))
+        elif edge.relation == "PARENT_OF" and edge.subject == name:
+            out.append((edge.object, edge))
+    return out
+
+
+def uncles(name: str) -> list[tuple[str, Edge]]:
+    """「A 的叔父是 B」记成 B UNCLE_OF A。"""
+    return [(e.subject, e) for e in load_edges() if e.relation == "UNCLE_OF" and e.object == name]
+
+
+def grandparents(name: str) -> list[tuple[str, list[Edge]]]:
+    """两跳推祖父：父之父；《史记》里更常见的是「叔父之父」——季父与父同父，同样成立。"""
+    chains: dict[str, list[Edge]] = {}
+    for parent, edge1 in parents(name):
+        for gp, edge2 in parents(parent):
+            chains.setdefault(gp, [edge1, edge2])
+    for uncle, edge1 in uncles(name):
+        for gp, edge2 in parents(uncle):
+            chains.setdefault(gp, [edge1, edge2])
+    return list(chains.items())
+
+
+def grandchildren(name: str) -> list[tuple[str, list[Edge]]]:
+    """孙辈：先走「子之子」；再反查谁把 name 当祖父（叔父之父这条链反过来同样成立）。"""
+    chains: dict[str, list[Edge]] = {}
+    for child, edge1 in children(name):
+        for gc, edge2 in children(child):
+            chains.setdefault(gc, [edge1, edge2])
+    people = {e.subject for e in load_edges()} | {e.object for e in load_edges()}
+    for person in people:
+        if person == name:
+            continue
+        for gp, chain in grandparents(person):
+            if gp == name:
+                chains.setdefault(person, chain)
+    return list(chains.items())
