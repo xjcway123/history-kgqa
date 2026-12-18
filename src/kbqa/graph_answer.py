@@ -17,7 +17,8 @@ from typing import Sequence
 from .generate import parse_citations
 from .kg import grandchildren as kg_grandchildren, grandparents as kg_grandparents
 from .kg import lookup as kg_lookup, partner as kg_partner
-from .multihop import ALIASES, REL_RE, _cite_chunk, _short_quote
+from .aliases import candidates as alias_candidates, rows_of as alias_rows
+from .multihop import REL_RE, _cite_chunk, _short_quote
 from .schema import Answer, Retrieved
 
 PAIR_RE = re.compile(
@@ -31,6 +32,12 @@ GRAND_RE = re.compile(
     r"([\u4e00-\u9fa5]{2,4})的(祖父|爷爷|大父|祖母|奶奶|曾祖父|曾祖|祖先|高祖)"
 )
 GRANDSON_RE = re.compile(r"([\u4e00-\u9fa5]{2,4})的(孙子|孙女|孙)")
+
+# 「亚父是谁」「淮阴侯指的是谁」：问的是一个称呼指谁。别称表里每条都挂着原文身份句，
+# 直接拿原文回答，比让检索去猜「亚父」这种词要稳。
+WHO_RE = re.compile(
+    r"^(?P<name>[\u4e00-\u9fa5]{2,4}?)(?:是|就是|指的是|指的|指)?(?:谁|什么人|何人|哪位)[？?]?$"
+)
 
 # 「孙武的后代是谁」这类问法不在 REL_RE 的直系词表里，单开一条，且必须比 REL_RE 先匹配
 DESC_RE = re.compile(
@@ -58,10 +65,39 @@ class Fact:
     queried: str = ""
 
 
+def _alias_identity(question: str, pipeline, cfg) -> Answer | None:
+    """「亚父是谁」这类问称呼的题：用别称表里那条带原文证据的身份句直接答。"""
+    match = WHO_RE.match(question.strip())
+    if not match:
+        return None
+    name = match.group("name")
+    rows = [row for row in alias_rows(name) if row.alias == name]
+    if not rows:
+        return None
+    row = rows[0]
+    quote = _short_quote(row.quote, [row.alias, row.canonical])
+    contexts: list[Retrieved] = []
+    cite = _cite_chunk(pipeline, quote, cfg, contexts)
+    chapter = re.sub(r"^\d+-", "", row.chapter)
+    suffix = f"（[{cite}]）" if cite else f"（《{chapter}》，未定位到片段）"
+    if row.kind == "通名":
+        lead = f"「{row.alias}」是后世通行的叫法，《史记》原文指 {row.canonical}"
+    else:
+        lead = f"「{row.alias}」指 {row.canonical}"
+    text = f"{lead}；《{chapter}》记「{quote}」{suffix}。"
+    return Answer(
+        question=question,
+        text=text,
+        contexts=contexts,
+        queries=[question],
+        mode="graph",
+        debug={"graph": True, "alias": f"{row.alias}->{row.canonical}"},
+        citations=parse_citations(text, contexts),
+    )
 def _name_candidates(name: str) -> list[str]:
-    out = [name, *ALIASES.get(name, [])]
-    out += [canonical for canonical, aliases in ALIASES.items() if name in aliases]
-    return list(dict.fromkeys(out))
+    """问句里给的是「项羽」，图谱边挂的是「项籍」：按别称表把同一人的写法都试一遍。"""
+    name = re.sub(r"(是|的|之间)+$", "", name)
+    return alias_candidates(name)
 
 
 def _edges_between(a: str, b: str) -> list[Fact]:
@@ -149,6 +185,9 @@ def _grand_entries(name: str, word: str) -> list[tuple[str, str, list]]:
 
 def answer_graph(question: str, pipeline, cfg) -> Answer | None:
     """命中图谱边就返回 Answer（mode=graph）；没命中返回 None，交回检索链路。"""
+    who = _alias_identity(question, pipeline, cfg)
+    if who:
+        return who
     pair = PAIR_RE.search(question)
     grand = GRAND_RE.search(question) or GRANDSON_RE.search(question)
     rel_word = ""

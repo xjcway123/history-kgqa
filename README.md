@@ -23,7 +23,7 @@
 
 原文件 `shiji_gutenberg.txt` 一并放在仓库里，任何人可以自己重跑转换来复核。
 
-### 2. 三道校验（`python scripts/verify_provenance.py`）
+### 2. 四道校验 + 别称核验（`python scripts/verify_provenance.py`）
 
 ```
 == 1. 源文件校验 ==
@@ -33,7 +33,7 @@ sha256 记录=cbec9346843e2f7b… 实际=cbec9346843e2f7b…
 正文合计 619942 字，与清单记录 619942 字一致：True
 == 3. 评测集证据校验 ==
 条目 60 条，逐字核对证据 36 段，问题 0 处
-全部校验通过：语料来自 Project Gutenberg #24226，未做人工改写；评测证据均可逐字回溯到原文。
+全部校验通过：语料来自 Project Gutenberg #24226，未做人工改写；评测证据、图谱引文与人物别称均可逐字回溯到原文。
 ```
 
 三道闸分别是：
@@ -107,10 +107,10 @@ corpus/*.md ──► 按标题/段落切分（400 字 / 60 重叠）──► c
 | `:Book` | 1 | 《史记》 |
 | `:Chapter` | 118 | 篇，`id` 形如 `007-项羽本纪` |
 | `:Passage` | 2380 | 与检索层同一批 chunk，带原文 `text` |
-| `:Person` | 440 | 人名，来自篇名人物 + 规则抽取 + LLM 抽出并通过校验的新名字 |
+| `:Person` | 457 | 人名，来自篇名人物 + 规则抽取 + LLM 抽出并通过校验的新名字 |
 | `:Event` | 145 | 纪年句（`秦二世元年七月` 等），`sentence` 存原句 |
 
-边：`(:Book)-[:HAS]->(:Chapter)`、`(:Chapter)-[:CONTAINS]->(:Passage)`、`(:Passage)-[:MENTIONS {count}]->(:Person)` 共 5711 条、`(:Event)-[:IN]->(:Chapter)`、`(:Person)-[:REL {type, quote, chapter}]->(:Person)` 共 **80 条**（CHILD_OF 51 / PARENT_OF 19 / SIBLING_OF 7 / UNCLE_OF 1 / DESCENDANT_OF 2）。`REL.type ∈ {CHILD_OF, PARENT_OF, SIBLING_OF, UNCLE_OF, DESCENDANT_OF}`。
+边：`(:Book)-[:HAS]->(:Chapter)`、`(:Chapter)-[:CONTAINS]->(:Passage)`、`(:Passage)-[:MENTIONS {count}]->(:Person)` 共 5774 条、`(:Event)-[:IN]->(:Chapter)`、`(:Person)-[:REL {type, quote, chapter}]->(:Person)` 共 **80 条**（CHILD_OF 51 / PARENT_OF 19 / SIBLING_OF 7 / UNCLE_OF 1 / DESCENDANT_OF 2）。`REL.type ∈ {CHILD_OF, PARENT_OF, SIBLING_OF, UNCLE_OF, DESCENDANT_OF}`。
 
 **导入与查询**
 
@@ -137,6 +137,15 @@ python kg/query.py path 项梁 项籍
 **关系边同样过溯源闸门**：`scripts/verify_provenance.py` 第 4 项要求每条 `REL` 的 `quote` 逐字出现在语料中、且两端人名都在 `quote` 里——当前 **80/80** 通过。凡是抽出来但引文对不上的一律丢弃，图谱里没有模型推断的关系。
 
 关系类型除 `CHILD_OF / PARENT_OF / SIBLING_OF / UNCLE_OF` 外，另有 `DESCENDANT_OF` 表示隔代或远祖（例：「孙膑者，孙武之后世子孙也」）——这一类若按父子处理，会把孙子答成儿子。规则句式覆盖不到的个别句子（如「膑亦孙武之后世子孙也」，主语在原文里只剩一个「膑」字），记在 `kg/triples_manual.jsonl` 里逐条人工核对引文锚点，与自动抽出的边走同一道溯源闸门，因此仍可逐字回溯。
+
+**人物别称归一（`kg/aliases.jsonl`）**
+
+《史记》同一个人在不同篇里换称呼：项籍/项羽/项王/鲁公、韩信/淮阴侯、陈胜/陈涉、范增/亚父。用户按哪个名字问都该得到同一个答案。这张表 **31 条**，每条都带一句可逐字回溯的原文和类别（字/名/姓/称号/封号/通名），由 `scripts/verify_provenance.py` 第 5 项逐条核对，当前 **31/31** 通过。别称链允许接力（汉王→沛公→刘季→高祖），组内正名取链头。
+
+- 图谱作答、多跳实体识别统一走 `src/kbqa/aliases.py`，同一人的写法都能落到边上：「项王的叔父是谁」答得出项梁。
+- 新增「称呼身份」问法：「亚父是谁」「淮阴侯指的是谁」直接回原文身份句——「亚父者，范增也。」——而不是让检索去猜。
+- 「通名」单独标注：刘邦、嬴政、商鞅、范雎是后世通行叫法，《史记》原文一次都没写过，答案里会明确说明「原文指高祖」而不是假装原文这么写。
+- 反面结论：把别称拆成额外查询条去融合检索，实测 MRR 反而从 0.648 掉到 0.627（低质片段摊薄了融合分数），所以别称只用于图谱实体与身份问答，不进检索扩写。别称验收 `python eval/eval_alias.py` 当前 12/12。
 
 **两段式抽取（规则 + LLM 提候选 + 确定性校验）**
 
@@ -194,7 +203,8 @@ python kg/extract_llm.py --merge     # 规则边 + LLM 边 + 人工核对边（k
 1. **方向靠边、措辞靠问法**：边本身有方向（`A CHILD_OF B` 与 `A PARENT_OF B` 并存），问「A 的叔父」时答案必须说「B 是 A 的叔父」，不能拿边的字段顺序硬套——第一版就是在这里把「项籍」说成了「项梁的叔父」，被自测抓出来；
 2. **答不出就说覆盖不到**：图谱只收 80 条高置信边，没抽到的亲属关系不在里面，所以每条图谱答案末尾都固定注明覆盖口径；这类问题仍可关掉图谱直答、走原文检索。
 
-**第四坑：语料换行导致「每次冷启动都重建索引」**。云端 checkout 出来是 LF，本地 Windows 工作区是 CRLF；`corpus_fingerprint` 原来按字节哈希，于是两边指纹永远不等，云端每次冷启动都把 118 篇重建一遍（4–5 分钟，还容易顶到 1GB）。修法是三层一起做：指纹先做 `
+**第四坑：语料换行导致「每次冷启动都重建索引」**。云端 checkout 出来是 LF，本地 Windows 工作区是 CRLF；`corpus_fingerprint` 原来按字节哈希，于是两边指纹永远不等，云端每次冷启动都把 118 篇重建一遍（4–5 分钟，还容易顶到 1GB）。修法是三层一起做：指纹先做 `
+
 →
 ` 归一（`ingest/loader.py`）、语料统一存 LF（`.gitattributes: * text=auto eol=lf`）、重新生成本地索引并入库。改完冷启动回到 40–60 秒。
 

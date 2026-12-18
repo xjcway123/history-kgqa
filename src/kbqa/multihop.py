@@ -22,6 +22,8 @@ from pathlib import Path
 from .generate import ABSTAIN, _extractive
 from .schema import Answer, Retrieved
 from .kg import lookup as kg_lookup, partner as kg_partner
+from .aliases import canonical_of
+from .aliases import expand as alias_expand, find_names as alias_names, index as alias_index
 
 SPLIT_RE = re.compile(r"[？?]+|；|;|\n")
 Q_WORD_RE = re.compile(r"谁|什么|哪|几|多少|何|何处|哪里|怎样|如何|怎么|为何|为什么|是否|有没有")
@@ -32,17 +34,9 @@ REL_RE = re.compile(
     r"([\u4e00-\u9fa5]{2,3})的(叔父|季父|伯父|侄子|侄儿|父亲|父|儿子|子|兄弟|弟|兄)"
 )
 
-# 检索时的别名扩展：问「项籍」的人，原文其实写作「项羽」，不扩就召回不到
-ALIASES: dict[str, list[str]] = {
-    "项籍": ["项羽"],
-    "项羽": ["项籍"],
-    "刘邦": ["沛公", "刘季", "高祖"],
-    "张良": ["留侯"],
-    "范增": ["亚父"],
-    "陈平": ["陈丞相"],
-    "周勃": ["绛侯"],
-    "灌婴": ["颍阴侯"],
-}
+# 检索时的别名扩展：问「项籍」的人，原文其实写作「项羽」，不扩就召回不到。
+# 表本身在 kg/aliases.jsonl，每条别称都挂着可逐字回溯的原文句，不再手写在这里。
+ALIASES: dict[str, list[str]] = alias_index()
 
 MIN_HOP_CHARS = 6
 
@@ -92,10 +86,7 @@ def load_person_names(kb_root: Path | None = None) -> list[str]:
 
 
 def expand_alias(query: str) -> str:
-    extra: list[str] = []
-    for name, aliases in ALIASES.items():
-        if name in query:
-            extra.extend(a for a in aliases if a not in query)
+    extra = alias_expand(query)
     return f"{query} {' '.join(extra)}" if extra else query
 
 
@@ -121,12 +112,16 @@ def build_query(hop: str, entities: list[str]) -> str:
     # 召回到《高祖本纪》，去掉「在」后「巨鹿之战」才排到第一）
     base = re.sub(r"[在于]", " ", base)
     # 本跳问句自带实体时以问句为准；只有代词被替换进来的实体才需要额外补
+    raw: list[str] = []
     used = [n for n in entities if n and n in base]
     if not used:
-        used = [n for n in ALIASES if n in base]
+        # 问句里自带人名时以问句为准，用别名表认出它（项羽/项王/鲁公 都归到项籍）
+        raw = alias_names(base)
+        used = [n for n in dict.fromkeys(canonical_of(r) for r in raw) if n in ALIASES]
     if not used:
         used = list(entities)
-    for name in used:
+        raw = []
+    for name in (raw or used):
         base = base.replace(name, " ")
     terms = [tok for tok in re.split(r"\s+", base) if tok and tok not in FUNC_TOKENS]
     alias_extra = [alias for name in used for alias in ALIASES.get(name, [])]

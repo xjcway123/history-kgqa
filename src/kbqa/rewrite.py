@@ -11,6 +11,7 @@ import re
 
 from .llm import LLMClient, extract_json_array
 from .text import tokenize
+from .aliases import canonical_of, find_names, group
 
 PRONOUNS = ("它", "这个", "那个", "该", "上述", "这项", "那条", "此")
 FOLLOWUP_MARKERS = ("那", "还有", "另外", "呢")
@@ -82,6 +83,8 @@ class QueryRewriter:
         expansion = expand_query(question)
         if expansion:
             variants.append(f"{question} {expansion}")
+        # 别称扩展只放在图谱作答与多跳的实体识别里：实测把它做成额外查询条，
+        # 会让融合排序被低质片段摊薄（MRR 0.648→0.627），得不偿失。
         # 去重（保序）
         seen: set[str] = set()
         out: list[str] = []
@@ -184,4 +187,23 @@ def expand_query(question: str) -> str:
     for pattern, terms in (*EXPANSIONS, *EVENT_ALIASES, *PERSON_ALIASES):
         if re.search(pattern, question):
             extra.append(terms)
-    return " ".join(extra)
+    return " ".join(dict.fromkeys(extra))
+
+
+def alias_variants(question: str, limit: int = 2) -> list[str]:
+    """把问句里的人名换成同一人的另一种写法，返回独立查询条（当前未接入检索）。
+
+    留作后续实验入口：单独成条不稀释原问句的 BM25，但要接到重排之后再融合才有收益。
+    """
+    out: list[str] = []
+    for name in find_names(question):
+        canon = canonical_of(name)
+        target = canon if canon != name else next((n for n in group(name) if n != name), "")
+        if not target or target in question:
+            continue
+        variant = question.replace(name, target)
+        if variant != question and variant not in out:
+            out.append(variant)
+        if len(out) >= limit:
+            break
+    return out

@@ -1,0 +1,31 @@
+{"alias": "项羽", "canonical": "项籍", "kind": "字", "chapter": "007-项羽本纪", "quote": "项籍者，下相人也，字羽。", "note": "名籍字羽；项羽=氏「项」+字「羽」，后世通称"}
+{"alias": "项王", "canonical": "项籍", "kind": "称号", "chapter": "007-项羽本纪", "quote": "始，楚怀王初封项籍为鲁公，及其死，鲁最后下，故以鲁公礼葬项王谷城。", "note": "同句先称项籍、后称项王，指同一人"}
+{"alias": "鲁公", "canonical": "项籍", "kind": "封号", "chapter": "007-项羽本纪", "quote": "始，楚怀王初封项籍为鲁公，及其死，鲁最后下，故以鲁公礼葬项王谷城。", "note": "楚怀王所封"}
+{"alias": "刘邦", "canonical": "高祖", "kind": "通名", "chapter": "008-高祖本纪", "quote": "高祖，沛丰邑中阳里人，姓刘氏，字季。", "note": "后世通名；原文只作高祖、刘季、沛公、汉王"}
+{"alias": "刘季", "canonical": "高祖", "kind": "字", "chapter": "008-高祖本纪", "quote": "高祖，沛丰邑中阳里人，姓刘氏，字季。", "note": "姓刘氏，字季"}
+{"alias": "沛公", "canonical": "刘季", "kind": "称号", "chapter": "008-高祖本纪", "quote": "众莫敢为，乃立季为沛公。", "anchor": "季", "note": "同句：立季为沛公"}
+{"alias": "汉王", "canonical": "沛公", "kind": "封号", "chapter": "007-项羽本纪", "quote": "故立沛公为汉王，王巴、蜀、汉中，都南郑。", "note": "同句：立沛公为汉王"}
+{"alias": "留侯", "canonical": "张良", "kind": "封号", "chapter": "053-留侯世家", "quote": "留侯张良者，其先韩人也。", "note": "封号与名连称"}
+{"alias": "亚父", "canonical": "范增", "kind": "称号", "chapter": "007-项羽本纪", "quote": "亚父者，范增也。", "note": "项羽尊称范增为亚父"}
+{"alias": "绛侯", "canonical": "周勃", "kind": "封号", "chapter": "055-绛侯周勃世家", "quote": "绛侯周勃者，沛人也。", "note": "封号与名连称"}
+{"alias": "颍阴侯", "canonical": "灌婴", "kind": "封号", "chapter": "092-樊郦滕灌列传", "quote": "颍阴侯灌婴者，睢阳贩缯者也。", "note": "封号与名连称"}
+{"alias": "淮阴侯", "canonical": "韩信", "kind": "封号", "chapter": "008-高祖本纪", "quote": "后十余日，封韩信为淮阴侯，分其地为二国。", "note": "同句：封韩信为淮阴侯"}
+{"alias": "英布", "canonical": "黥布", "kind": "姓", "chapter": "088-黥布列传", "quote": "黥布者，六人也，姓英氏。", "note": "原文以黥布为称，姓英氏，后世称英布"}
+{"alias": "陈涉", "canonical": "陈胜", "kind": "字", "chapter": "046-陈涉世家", "quote": "陈胜者，阳城人也，字涉。", "note": "名胜字涉；陈涉=姓+字"}
+{"alias": "屈平", "canonical": "屈原", "kind": "名", "chapter": "082-屈原贾生列传", "quote": "屈原者，名平，楚之同姓也。", "note": "名平，字原"}
+{"alias": "秦始皇", "canonical": "秦始皇帝", "kind": "通名", "chapter": "006-秦始皇本纪", "quote": "秦始皇帝者，秦庄襄王子也。", "note": "后世通称，原文作秦始皇帝"}
+{"alias": "始皇帝", "canonical": "秦始皇帝", "kind": "称号", "chapter": "006-秦始皇本纪", "quote": "秦始皇帝者，秦庄襄王子也。", "note": "原称号的简称"}
+{"alias": "秦王政", "canonical": "秦始皇帝", "kind": "名", "chapter": "006-秦始皇本纪", "quote": "及生，名为政，姓赵氏。", "anchor": "政", "note": "名为政，姓赵氏；即位秦王时称秦王政"}
+{"alias": "嬴政", "canonical": "秦始皇帝", "kind": "通名", "chapter": "006-秦始皇本纪", "quote": "及生，名为政，姓赵氏。", "anchor": "政", "note": "后世通称；原文作姓赵氏"}
+{"alias": "仲尼", "canonical": "孔子", "kind": "字", "chapter": "045-孔子世家", "quote": "字仲尼，姓孔氏。", "note": "字仲尼，姓孔氏"}
+{"alias": "田文", "canonical": "孟尝君", "kind": "名", "chapter": "073-孟尝君列传", "quote": "孟尝君名文，姓田氏。", "note": "名文，姓田氏"}
+{"alias": "魏无忌", "canonical": "信陵君", "kind": "名", "chapter": "042-魏世家", "quote": "二十年，秦围邯郸，信陵君无忌矫夺将军晋鄙兵以救赵，赵得全。", "note": "封号与名连称"}
+{"alias": "黄歇", "canonical": "春申君", "kind": "名", "chapter": "076-春申君列传", "quote": "考烈王元年，以黄歇为相，封为春申君，赐淮北地十二县。", "note": "同句：以黄歇为相，封为春申君"}
+{"alias": "赵胜", "canonical": "平原君", "kind": "名", "chapter": "074-平原君虞卿列传", "quote": "平原君赵胜者，赵之诸公子也。", "note": "封号与名连称"}
+{"alias": "卫鞅", "canonical": "商君", "kind": "姓", "chapter": "066-商君列传", "quote": "商君者，卫之诸庶孽公子也，名鞅，姓公孙氏，其祖本姬姓也。", "note": "卫之诸庶孽公子，名鞅"}
+{"alias": "公孙鞅", "canonical": "商君", "kind": "姓名", "chapter": "066-商君列传", "quote": "商君者，卫之诸庶孽公子也，名鞅，姓公孙氏，其祖本姬姓也。", "anchor": "公孙", "note": "姓公孙氏，名鞅"}
+{"alias": "商鞅", "canonical": "商君", "kind": "通名", "chapter": "066-商君列传", "quote": "商君者，卫之诸庶孽公子也，名鞅，姓公孙氏，其祖本姬姓也。", "note": "后世通称，原文作商君"}
+{"alias": "管夷吾", "canonical": "管仲", "kind": "名", "chapter": "060-管晏列传", "quote": "管仲夷吾者，颍上人也。", "note": "名夷吾，字仲"}
+{"alias": "伍员", "canonical": "伍子胥", "kind": "名", "chapter": "064-伍子胥列传", "quote": "伍子胥者，楚人也，名员。", "note": "名员"}
+{"alias": "孙子", "canonical": "孙武", "kind": "称号", "chapter": "063-孙子吴起列传", "quote": "孙子武者，齐人也。", "anchor": "武", "note": "原文「孙子武」，即孙武"}
+{"alias": "范雎", "canonical": "范睢", "kind": "通名", "chapter": "077-范睢蔡泽列传", "quote": "范睢者，魏人也，字叔。", "note": "后世多写作范雎，原文作范睢"}

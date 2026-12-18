@@ -36,6 +36,7 @@ CORPUS = ROOT / "corpus"
 INDEX = ROOT / "storage" / "index"
 TRIPLES = ROOT / "kg" / "triples.jsonl"
 GAZ = ROOT / "kg" / "gazetteer.txt"
+ALIAS_FILE = ROOT / "kg" / "aliases.jsonl"
 
 URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
 USER = os.getenv("NEO4J_USER", "neo4j")
@@ -73,6 +74,7 @@ def events(chunks: list[dict]) -> list[dict]:
 def main() -> None:
     driver = GraphDatabase.driver(URI, auth=(USER, PASSWORD))
     triple_rows = [json.loads(line) for line in TRIPLES.read_text(encoding="utf-8").splitlines() if line.strip()]
+    aliases = [json.loads(line) for line in ALIAS_FILE.read_text(encoding="utf-8").splitlines() if line.strip()]
     gaz = [n for n in GAZ.read_text(encoding="utf-8").split() if n]
     chs = chapters()
     psgs = passages()
@@ -100,6 +102,16 @@ def main() -> None:
         )
 
         s.run("UNWIND $names AS n MERGE (:Person {name:n})", names=gaz)
+
+        # 人物别称落到节点属性上：(:Person {name:'项籍', aliases:['项羽','项王','鲁公']})
+        # 别名与正名的对应关系来自 kg/aliases.jsonl，每条都带原文身份句，接口可按需查证。
+        groups: dict[str, list[str]] = {}
+        for row in aliases:
+            groups.setdefault(row["canonical"], []).append(row["alias"])
+        s.run(
+            "UNWIND $rows AS r MERGE (p:Person {name:r.name}) SET p.aliases=r.aliases",
+            rows=[{"name": k, "aliases": sorted(v)} for k, v in groups.items()],
+        )
 
         # 片段 → 人物：人名在片段里出现就建边，count 记出现次数（可回溯到原文）
         mentions = []
