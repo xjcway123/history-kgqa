@@ -17,20 +17,12 @@ import streamlit as st
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE / "src"))
 
-# 云端是按「热重跑脚本」更新代码的，进程不重启，sys.modules 里的旧 kbqa 会一直
-# 生效——改了 multihop/generate 但页面行为还是上一版，很容易误判成「没生效」。
-# 每次代码版本变化时先清掉已导入的 kbqa 模块，再用版本号当缓存键重建流水线。
-CODE_VERSION = "2026-12-18-kg80"
-if st.session_state.get("_code_version") != CODE_VERSION:
-    # 先释放旧流水线：cache_resource 里按旧版本号缓存的那份 pipeline 握着
-    # 旧模块与整套索引，和新建的那份并存会顶爆 Streamlit Cloud 的内存上限。
-    st.cache_resource.clear()
-    for _mod in [m for m in sys.modules if m == "kbqa" or m.startswith("kbqa.")]:
-        del sys.modules[_mod]
-    st.session_state["_code_version"] = CODE_VERSION
-    # 关键是立刻 rerun：不能在同一次运行里删完模块又接着 import，
-    # 否则 `kbqa.index.vector_store` 这类子模块会撞上半初始化的父包（KeyError）。
-    st.rerun()
+# 云端按「热重跑脚本」更新代码，进程不重启。历史做法是在版本变化时删 sys.modules
+# 里的 kbqa 再重建，但实测这条路会踩两个坑：同一次运行里删完又 import 会抛
+# KeyError: 'kbqa.index.vector_store'；清完再 rerun 又可能在云端卡在冷启动。
+# 现在只用 CODE_VERSION 当 cache_resource 的键：版本变了自然重建一份流水线，
+# 旧的那份由 Streamlit 自己回收，不再手动动 sys.modules。
+CODE_VERSION = "2026-12-18-kg80c"
 
 
 def _seed_env_from_secrets() -> None:
