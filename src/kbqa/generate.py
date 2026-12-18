@@ -6,8 +6,13 @@ import re
 from collections import Counter
 from typing import Sequence
 
+from .index.bm25 import BM25Index
 from .schema import Answer, Citation, Retrieved
 from .text import split_sentences, tokenize
+
+# 问「出自哪一篇」时，答案必须带篇名：原文句子本身往往不含篇名，
+# 而「淮阴侯列传」「李将军列传」这种篇名本身就是答案的一部分。
+SOURCE_RE = re.compile(r"出自哪|哪一篇|哪篇|哪一章|什么地方|出处")
 
 # 问「多久/多少/哪一年/在位几年」这类问题时，答案必然带数量或纪年，不含数字的句子要降权
 QUANTITY_RE = re.compile(
@@ -145,7 +150,13 @@ def _units(body: str) -> list[str]:
                 units.append("；".join(block))
                 i = j
                 continue
-        units.extend(split_sentences(line))
+        # 句子末尾的收引号「」会被断句切开（「岂可得乎！」的」落到下一句），
+        # 补回来，否则整句因引号不闭合被判成残缺而丢掉——李斯那句就是这样丢的。
+        for unit in split_sentences(line):
+            if unit.count("「") > unit.count("」") and (unit + "」") in line:
+                units.append(unit + "」")
+            else:
+                units.append(unit)
         i += 1
     return [u for u in units if u.strip()]
 
@@ -173,7 +184,7 @@ def _extractive(
     for idx, item in enumerate(contexts, start=1):
         for unit in _units(_clean_body(item.chunk.text)):
             text = unit.strip()
-            if len(text) < 8:
+            if len(text) < 5:
                 continue
             # 多跳时每跳只留短句：一整段列传塞进「第1跳」读者没法看，也挤掉第二跳
             if max_unit_chars and len(text) > max_unit_chars:
@@ -200,6 +211,13 @@ def _extractive(
             return ABSTAIN
         units = anchored
 
+    # 句子级 BM25：自带长度归一化与 idf，能把「为楚怀王左徒。」这种短句抬上来。
+    # 但它单独用会压掉长叙述句（「陈胜佐之…」那句里才有纪年），所以和原来的
+    # 「稀有词加权命中数」按 1:0.5 混排——两路各有所长，混着用比任何一路都稳。
+    bm = BM25Index().build([text for _, text, _ in units])
+    bm_raw = dict(bm.search(question, k=len(units)))
+    bm_top = max(bm_raw.values(), default=1.0) or 1.0
+
     df: Counter = Counter()
     for _, _, tokens in units:
         df.update(tokens)
@@ -211,23 +229,24 @@ def _extractive(
     denom = sum(qw.values()) or 1.0
 
     picked: list[tuple[float, str, int]] = []
-    for idx, text, tokens in units:
+    for pos, (idx, text, tokens) in enumerate(units):
         inter = q_tokens & tokens
         if not inter:
             continue
-        score = sum(qw[t] for t in inter) / denom
+        score = sum(qw[t] for t in inter) / denom + 0.5 * bm_raw.get(pos, 0.0) / bm_top
         has_digit = bool(re.search(r"\d", text))
         if asks_quantity:
             # 问数量却不含数字的句子，几乎一定不是答案
             score = score + 0.3 if has_digit else score * 0.6
         score += 0.6 * len(q_nums & tokens)  # 命中问题里的编号/数值，优先级最高
-        score += 0.25 / idx  # 重排后的名次本身就是强信号：优先用最靠前的上下文
+        score += 0.15 / idx  # 重排后的名次本身就是强信号：优先用最靠前的上下文
         picked.append((score, text, idx))
     if not picked:
         return ABSTAIN
 
     picked.sort(key=lambda x: -x[0])
     lines: list[str] = []
+    cited: list[int] = []
     selected: list[set[str]] = []
     for _, unit, idx in picked:
         toks = set(tokenize(unit))
@@ -245,12 +264,18 @@ def _extractive(
         if body.count("「") != body.count("」"):
             continue
         lines.append(f"{body}（[{idx}]）")
+        cited.append(idx)
         if len(lines) >= limit:
             break
     # 文言以句号断句，用「。」拼接比「；」更接近原文读感
     if not lines:
         return ABSTAIN
-    return "。".join(lines) + "。"
+    text = "。".join(lines) + "。"
+    # 「出自哪一篇」：先把篇名摆出来，原文句子跟在后面——篇名本身就是答案
+    if SOURCE_RE.search(question) and cited:
+        title = contexts[cited[0] - 1].chunk.doc_title
+        text = f"出自《{title}》。{text}"
+    return text
 
 
 def verify_citations(text: str, contexts: Sequence[Retrieved]) -> list[str]:
