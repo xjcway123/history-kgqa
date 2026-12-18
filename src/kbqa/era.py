@@ -66,13 +66,13 @@ def find_era(text: str) -> tuple[str, int] | None:
         num = cn_to_int(match.group("num"))
         if start is not None and num > 0:
             return match.group(0), start + num - 1
-    # 「汉五年」这种只写朝代、不写帝号的：汉初纪年承高祖，秦则承始皇帝。
-    # 只认「汉/秦 + 年数」，且年数在 1–12 之间（再往后就跨帝了，不能猜）。
-    bare = re.search(rf"(?P<dyn>汉|秦)(?P<num>{_NUM})年", text or "")
+    # 「汉五年」这种只写朝代、不写帝号的：汉初叙事里「汉N年」一律承高祖，
+    # 且只在 1–12 内生效（再往后就跨帝了）。
+    # 秦不能这么认：「秦十年」可能是孝公十年，也可能是始皇十年，猜不得。
+    bare = re.search(rf"汉(?P<num>{_NUM})年", text or "")
     if bare:
-        anchor = "高祖" if bare.group("dyn") == "汉" else "始皇帝"
         num = cn_to_int(bare.group("num"))
-        start = load_eras().get(anchor)
+        start = load_eras().get("高祖")
         if start is not None and 1 <= num <= 12:
             return bare.group(0), start + num - 1
     return None

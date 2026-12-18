@@ -59,7 +59,25 @@ def main() -> None:
     ask.add_argument("--debug", action="store_true")
     chat = sub.add_parser("chat", help="交互式多轮")
     chat.add_argument("--debug", action="store_true")
+    timeline = sub.add_parser("timeline", help="人物年表：原文明确纪年的句子按公元年排序")
+    timeline.add_argument("person")
+    timeline.add_argument("--limit", type=int, default=20)
     args = parser.parse_args()
+
+    if args.cmd == "timeline":
+        from kbqa.timeline import person_timeline
+
+        rows = person_timeline(args.person, limit=args.limit)
+        if not rows:
+            print(f"原文里没有同时写着「{args.person}」和明确纪年的句子。")
+            return
+        print(f"{args.person}：{len(rows)} 条（公元年为通行年表换算，非原文）")
+        for row in rows:
+            bce = row["bce"]
+            year = f"前{-bce}" if bce < 0 else str(bce)
+            print(f"\n{year}　原文「{row['era']}」　《{row['chapter']}》")
+            print(f"  {row['sentence']}")
+        return
 
     settings = Settings.from_env()
     pipeline = _pipeline(settings)

@@ -21,7 +21,7 @@ sys.path.insert(0, str(BASE / "src"))
 # kbqa 再 rerun，实测会抛 KeyError: 'kbqa.index.vector_store'，也可能卡在冷启动，
 # 已去掉。现在只做一件事：版本变了就清一次 cache_resource，让旧流水线（连同它的
 # 索引）被释放，避免新旧两份同时驻留顶爆 1GB 上限；模块本身靠云端重启加载。
-CODE_VERSION = "2026-12-18-era1"
+CODE_VERSION = "2026-12-18-era1-timeline"
 if st.session_state.get("_code_version") != CODE_VERSION:
     st.cache_resource.clear()
     # 云端热重跑只重执行本脚本、不换进程，上一版 import 过的 kbqa.* 会留在
@@ -334,6 +334,12 @@ def render_sidebar(pipeline: RagPipeline, settings: Settings) -> tuple[RunConfig
                 st.success(f"已加入 {uploaded.name} 并重建索引")
                 st.rerun()
 
+        with st.expander("人物年表"):
+            person = st.text_input("人物", key="timeline_input", placeholder="项羽 / 韩信 / 商鞅")
+            if st.button("按原文纪年排年表", use_container_width=True) and person.strip():
+                st.session_state["timeline_person"] = person.strip()
+                st.rerun()
+
         st.divider()
         st.caption("语料为 Project Gutenberg #24226 公版《史记》，仅做繁转简，未改写原文。")
 
@@ -358,11 +364,41 @@ def run_turn(pipeline: RagPipeline, question: str, cfg: RunConfig, show_debug: b
     history.append({"role": "assistant", "content": answer.text, "answer": answer})
 
 
+def render_timeline(name: str) -> None:
+    from kbqa.timeline import person_timeline
+
+    st.markdown('<div class="section-label">人物年表</div>', unsafe_allow_html=True)
+    rows = person_timeline(name, limit=20)
+    if not rows:
+        st.caption(
+            f"原文里没有同时写着「{name}」和明确纪年的句子，这类人物排不出年表——"
+            "不做推算，只把原文有的东西摆出来。"
+        )
+    else:
+        st.caption(
+            f"《史记》原文里同时出现「{name}」和明确纪年（如「秦二世元年」）的句子，按公元年排序；"
+            "公元年是通行年表换算，不是原文。同一件事在不同篇里各记一次时，会分别列出。"
+        )
+        for row in rows:
+            bce = row["bce"]
+            year = f"前{-bce}" if bce < 0 else str(bce)
+            st.markdown(f"**{year}**　原文「{row['era']}」　《{row['chapter']}》")
+            st.markdown(f"> {row['sentence']}")
+    if st.button("收起年表", key="close_timeline"):
+        st.session_state.pop("timeline_person", None)
+        st.rerun()
+    st.divider()
+
+
 def main() -> None:
     settings = Settings.from_env()
     inject_css()
     pipeline = get_pipeline(settings.corpus_dir, CODE_VERSION)
     cfg, show_debug = render_sidebar(pipeline, settings)
+
+    person = st.session_state.get("timeline_person")
+    if person:
+        render_timeline(person)
 
     history = st.session_state.setdefault("history", [])
     if not history:
