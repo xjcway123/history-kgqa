@@ -1,4 +1,4 @@
-"""图谱辅助：把 `kg/triples.jsonl`（70 条经校验的亲属边）读进内存，供多跳第一跳用。
+"""图谱辅助：把 `kg/triples.jsonl`（91 条经校验的亲属边）读进内存，供多跳第一跳用。
 
 只做确定性查询：把「A 的叔父」这种问法映射成边的方向与关系类型，查到就直接
 回原文引文；查不到返回空，交回文本检索，绝不补猜。
@@ -25,6 +25,14 @@ REL_QUERY: dict[str, tuple[str, str]] = {
     "弟": ("SIBLING_OF", ""),
     "兄": ("SIBLING_OF", ""),
     "兄弟": ("SIBLING_OF", ""),
+    # 隔代/远祖不能当父子：「孙膑是孙武的后世子孙」若按 CHILD_OF 答就会说成儿子
+    "孙": ("DESCENDANT_OF", "object"),
+    "孙子": ("DESCENDANT_OF", "object"),
+    "后裔": ("DESCENDANT_OF", "object"),
+    "后代": ("DESCENDANT_OF", "object"),
+    "后人": ("DESCENDANT_OF", "object"),
+    "子孙": ("DESCENDANT_OF", "object"),
+    "后世子孙": ("DESCENDANT_OF", "object"),
 }
 
 REL_LABEL = {
@@ -32,6 +40,7 @@ REL_LABEL = {
     "CHILD_OF": "父子",
     "PARENT_OF": "父子",
     "SIBLING_OF": "兄弟",
+    "DESCENDANT_OF": "后世子孙",
 }
 
 

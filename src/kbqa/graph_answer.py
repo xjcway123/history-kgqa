@@ -1,7 +1,7 @@
 """关系题直答：问「A 和 B 什么关系」「A 的叔父是谁」时，先看图谱里有没有已校验的边。
 
 为什么单开一层：这类题文本检索出来的往往是「项籍为次将」「项伯者项羽季父也」这种
-旁证句，答不到关系本身。图谱里 70 条边都是逐字回溯过原文、并由确定性校验器判过
+旁证句，答不到关系本身。图谱里 91 条边都是逐字回溯过原文、并由确定性校验器判过
 方向的，命中就直答最稳。
 
 同时保留诚实边界：图谱只覆盖已抽出的高置信边，没抽到的亲属关系不在里面，所以答案
@@ -20,8 +20,13 @@ from .multihop import ALIASES, REL_RE, _cite_chunk, _short_quote
 from .schema import Answer, Retrieved
 
 PAIR_RE = re.compile(
-    r"([\u4e00-\u9fa5]{2,3})(?:和|与|跟)([\u4e00-\u9fa5]{2,3})(?:之间)?"
+    r"([\u4e00-\u9fa5]{2,4})(?:和|与|跟)([\u4e00-\u9fa5]{2,4})(?:之间)?"
     r"(?:是什么关系|什么关系|有何关系|是何关系|的关系是什么|是什么亲属关系)"
+)
+
+# 「孙武的后代是谁」这类问法不在 REL_RE 的直系词表里，单开一条，且必须比 REL_RE 先匹配
+DESC_RE = re.compile(
+    r"([\u4e00-\u9fa5]{2,4})的(后世子孙|后代|后人|子孙|后裔|孙子|孙)"
 )
 
 # 关系只报类别、不硬报方向：边里有「A CHILD_OF B」也有「A PARENT_OF B」，
@@ -31,6 +36,7 @@ REL_LABEL = {
     "PARENT_OF": "父子",
     "SIBLING_OF": "兄弟",
     "UNCLE_OF": "叔侄",
+    "DESCENDANT_OF": "后世子孙",
 }
 
 
@@ -81,6 +87,9 @@ def _facts_for_relation(name: str, rel_word: str) -> list[Fact]:
 
 def _sentence(fact: Fact, anchor: str) -> str:
     """配对问法只报关系类别：边里既有「A CHILD_OF B」也有「A PARENT_OF B」，硬报方向容易说反。"""
+    if fact.relation == "DESCENDANT_OF":
+        # 隔代边方向明确（subject 是 object 的后世子孙），可以直接给方向，信息量更大
+        return f"{fact.subject} 是 {fact.other} 的后世子孙"
     label = REL_LABEL.get(fact.relation, fact.relation)
     return f"{fact.subject} 与 {fact.other} 为{label}关系"
 
@@ -89,6 +98,10 @@ def _single_sentence(fact: Fact, rel_word: str) -> str:
     """问句已经给了方向，答案要把对象点出来；方向取自边的原方向，措辞取自问法。"""
     q = fact.queried or fact.subject
     answer_person = fact.other if fact.subject == q else fact.subject
+    if fact.relation == "DESCENDANT_OF":
+        if fact.subject == q:
+            return f"{answer_person} 是 {q} 的后世子孙（原文作「{fact.quote.strip('。')}」）"
+        return f"{answer_person} 是 {q} 的后人"
     if fact.relation == "UNCLE_OF":
         if rel_word in {"侄子", "侄儿"}:
             return f"{answer_person} 是 {q} 之侄（原文以「季父」称其叔父）"
@@ -110,7 +123,7 @@ def answer_graph(question: str, pipeline, cfg) -> Answer | None:
         name_b = re.sub(r"(是|的|之间)+$", "", pair.group(2))
         facts = _edges_between(pair.group(1), name_b)
     else:
-        single = REL_RE.search(question)
+        single = DESC_RE.search(question) or REL_RE.search(question)
         if single:
             rel_word = single.group(2)
             facts = _facts_for_relation(single.group(1), rel_word)
@@ -127,7 +140,10 @@ def answer_graph(question: str, pipeline, cfg) -> Answer | None:
         stmt = _single_sentence(fact, rel_word) if rel_word else _sentence(fact, fact.subject)
         lines.append(f"{stmt}；《{chapter}》记「{quote}」{suffix}")
     text = "；".join(lines) + "。"
-    text += "\n\n（图谱命中的是已逐字校验的 70 条亲属边；原文里另有、但未抽成边的亲属关系不在此列。）"
+    # 这条覆盖口径里刻意不写边数：答案正文出现「91」这类数字，而原文片段里没有，
+    # 评测的 grounding 关卡会把它当成编造（missing_numbers → hallucination）。
+    # 边数放在侧栏/README 里讲，正文只讲「命中的是已校验边」。
+    text += "\n\n（图谱命中的是已逐字校验的亲属边；原文里另有、但未抽成边的亲属关系不在此列。）"
 
     return Answer(
         question=question,

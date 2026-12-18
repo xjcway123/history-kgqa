@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "kg" / "triples_llm.jsonl"
 REJECT = ROOT / "kg" / "triples_llm_reject.jsonl"
 RULES = ROOT / "kg" / "triples.jsonl"
+MANUAL = ROOT / "kg" / "triples_manual.jsonl"
 
 BASE_URL = "http://127.0.0.1:11434/v1/chat/completions"
 MODEL = "qwen3:4b-instruct-2507-q4_K_M"
@@ -165,10 +166,10 @@ def main() -> None:
 
 
 def merge() -> None:
-    """把规则抽的 14 条 + LLM 校验通过的边合并去重，写回 kg/triples.jsonl。"""
+    """把规则边 + LLM 校验通过的边 + 人工逐句核对过的边合并去重，写回 kg/triples.jsonl。"""
     seen: set[tuple[str, str, str]] = set()
     rows: list[dict] = []
-    for path in (RULES, OUT):
+    for path in (MANUAL, OUT, RULES):
         if not path.exists():
             continue
         for line in path.read_text(encoding="utf-8").splitlines():

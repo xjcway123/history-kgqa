@@ -31,8 +31,12 @@ CORPUS = ROOT / "corpus"
 OUT = ROOT / "kg" / "triples.jsonl"
 GAZ = ROOT / "kg" / "gazetteer.txt"
 
-NAME = r"[\u4e00-\u9fa5]{2,3}"
+NAME = r"[\u4e00-\u9fa5]{2,4}"
 TITLE_SUFFIX = ("本纪", "世家", "列传")
+
+# 四字人名基本都是复姓打头（司马穰苴、夏侯婴…），放开到 4 字但只认复姓，
+# 否则「太伯亡去」这类四字片段会整段被当成人名
+COMPOUND_SURNAME = ("司马", "公孙", "欧阳", "夏侯", "上官", "申屠", "东方", "皇甫", "尉迟")
 
 BAD_CHARS = set("曰生于是为与而之其此者亦皆乃则所以及至闻见使令从往得死亡存")
 BAD_PREFIX = ("名", "曰", "字", "我", "吾", "汝", "尔", "致", "子", "母")
@@ -44,9 +48,19 @@ STOP_NAMES = {
 }
 
 PATTERNS = [
-    (re.compile(rf"(?P<a>{NAME})者，(?P<b>{NAME})之(?:长子|次子|少子|子)也"), "CHILD_OF"),
-    (re.compile(rf"(?P<a>{NAME})，(?P<b>{NAME})之子也"), "CHILD_OF"),
+    (
+        re.compile(rf"(?P<a>{NAME})者，(?P<b>{NAME})之(?:长子|次子|少子|中子|子)也"),
+        "CHILD_OF",
+    ),
+    (re.compile(rf"(?P<a>{NAME})，(?P<b>{NAME})之(?:长子|次子|少子|中子|子)也"), "CHILD_OF"),
     (re.compile(rf"(?P<a>{NAME})[，者]，?(?P<b>{NAME})之(?:弟|兄)也"), "SIBLING_OF"),
+    # 「孙膑者，孙武之后世子孙也」：隔代关系不能当父子，单列 DESCENDANT_OF，
+    # 否则「孙武的儿子是谁」会把孙膑答成儿子
+    (
+        re.compile(rf"(?P<a>{NAME})者，(?P<b>{NAME})之(?:后世子孙|后世|苗裔|裔孙)也"),
+        "DESCENDANT_OF",
+    ),
+    (re.compile(rf"(?P<a>{NAME})[，者]，(?P<b>{NAME})之孙也"), "DESCENDANT_OF"),
 ]
 
 # 「B生A」只在极短句里成立：长句里的「生」多半是「诸生」「生产」「发生」
@@ -65,7 +79,9 @@ def name_of(title: str) -> str:
 
 
 def valid_name(name: str, counts: Counter) -> bool:
-    if not name or name in STOP_NAMES or not 2 <= len(name) <= 3:
+    if not name or name in STOP_NAMES:
+        return False
+    if not (2 <= len(name) <= 3 or (len(name) == 4 and name.startswith(COMPOUND_SURNAME))):
         return False
     if any(ch in BAD_CHARS for ch in name) or name[0] in "其之此则乃":
         return False
@@ -106,9 +122,13 @@ def build_gazetteer(docs: dict[str, str]) -> set[str]:
 
 
 def canonical(name: str, gaz: set[str]) -> str:
-    """规范人名：去掉「公/王/侯/太」前缀，或补上「公」后缀，只要能落回词典。"""
-    for cand in (name, name[1:], name + "公", name[1:] + "公"):
-        if cand in gaz:
+    """规范人名：去掉「公/王/侯/太/孝」前缀，或补上「公」后缀，只要能落回词典。
+
+    只在首字是称谓前缀时才砍首字：无脑砍会把「司马穰苴」砍成「马穰苴」。
+    """
+    trimmed = name[1:] if name and name[0] in "公王侯太孝" else ""
+    for cand in (name, trimmed, name + "公", trimmed + "公" if trimmed else ""):
+        if cand and cand in gaz:
             return cand
     return name
 
