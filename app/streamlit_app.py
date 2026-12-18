@@ -20,7 +20,7 @@ sys.path.insert(0, str(BASE / "src"))
 # 云端是按「热重跑脚本」更新代码的，进程不重启，sys.modules 里的旧 kbqa 会一直
 # 生效——改了 multihop/generate 但页面行为还是上一版，很容易误判成「没生效」。
 # 每次代码版本变化时先清掉已导入的 kbqa 模块，再用版本号当缓存键重建流水线。
-CODE_VERSION = "2026-12-18-kg79"
+CODE_VERSION = "2026-12-18-kg79b"
 if st.session_state.get("_code_version") != CODE_VERSION:
     # 先释放旧流水线：cache_resource 里按旧版本号缓存的那份 pipeline 握着
     # 旧模块与整套索引，和新建的那份并存会顶爆 Streamlit Cloud 的内存上限。
@@ -28,6 +28,9 @@ if st.session_state.get("_code_version") != CODE_VERSION:
     for _mod in [m for m in sys.modules if m == "kbqa" or m.startswith("kbqa.")]:
         del sys.modules[_mod]
     st.session_state["_code_version"] = CODE_VERSION
+    # 关键是立刻 rerun：不能在同一次运行里删完模块又接着 import，
+    # 否则 `kbqa.index.vector_store` 这类子模块会撞上半初始化的父包（KeyError）。
+    st.rerun()
 
 
 def _seed_env_from_secrets() -> None:
