@@ -24,6 +24,17 @@ sys.path.insert(0, str(BASE / "src"))
 CODE_VERSION = "2026-12-18-alias31"
 if st.session_state.get("_code_version") != CODE_VERSION:
     st.cache_resource.clear()
+    # 云端热重跑只重执行本脚本、不换进程，上一版 import 过的 kbqa.* 会留在
+    # sys.modules 里，于是「代码更新了但行为没变」。这里把整包清掉让下面的
+    # import 重新加载；先清 cache_resource，避免旧流水线对象还攥着旧类。
+    try:
+        import importlib
+
+        for _name in [m for m in list(sys.modules) if m == "kbqa" or m.startswith("kbqa.")]:
+            del sys.modules[_name]
+        importlib.invalidate_caches()
+    except Exception:  # 清不动就照旧跑，云端重启后会自然生效
+        pass
     st.session_state["_code_version"] = CODE_VERSION
 
 
