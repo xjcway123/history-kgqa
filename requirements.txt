@@ -16,3 +16,5 @@ streamlit==1.68.0
 fastapi==0.168.1
 uvicorn[standard]>=0.30
 # 2026-12-18: 别称表（kg/aliases.jsonl）上线
+
+# 2026-12-18: 纪年换算改为句内依据（era.py）

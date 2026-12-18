@@ -21,7 +21,7 @@ sys.path.insert(0, str(BASE / "src"))
 # kbqa 再 rerun，实测会抛 KeyError: 'kbqa.index.vector_store'，也可能卡在冷启动，
 # 已去掉。现在只做一件事：版本变了就清一次 cache_resource，让旧流水线（连同它的
 # 索引）被释放，避免新旧两份同时驻留顶爆 1GB 上限；模块本身靠云端重启加载。
-CODE_VERSION = "2026-12-18-alias31b"
+CODE_VERSION = "2026-12-18-era1"
 if st.session_state.get("_code_version") != CODE_VERSION:
     st.cache_resource.clear()
     # 云端热重跑只重执行本脚本、不换进程，上一版 import 过的 kbqa.* 会留在

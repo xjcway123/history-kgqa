@@ -295,7 +295,7 @@ class RagPipeline:
         if answer.text:
             from .era import annotate as annotate_era
 
-            answer.text = annotate_era(question, answer.text)
+            answer.text = annotate_era(question, answer.text, contexts)
         if debug:
             answer.debug.update(
                 {

@@ -18,6 +18,7 @@ from functools import lru_cache
 from pathlib import Path
 
 ERA_PATH = Path(__file__).resolve().parents[2] / "kg" / "era_table.json"
+CORPUS = Path(__file__).resolve().parents[2] / "corpus"
 
 # 问句是否在问年份
 YEAR_ASK = re.compile(r"(哪一年|哪年|什么年|几年|公元|什么时候)")
@@ -78,18 +79,66 @@ def find_era(text: str) -> tuple[str, int] | None:
 
 
 # 试过、已回退的方案（留个记号，别再走一遍）：
-# 「答案里没有纪年时，去召回片段里找同段/同句带纪年的句子补一条」——不行。
-# 实测把「刘邦即皇帝位」配上了《孝文本纪》的「高祖十一年」（段里有「高祖」，但不是同一件事），
-# 又把「项羽自刎」配成「秦二世三年」。年份错比没有更糟，所以只保留「答案里本来就有纪年」这一条路。
+# 1. 「答案里没有纪年时，去召回片段里找带纪年的句子补一条」——跨篇，串事件：
+#    把「刘邦即皇帝位」配成《孝文本纪》的「高祖十一年」，把「项羽自刎」配成「秦二世三年」。
+# 2. 「按答案句在段内的位置，找同段上文最近的纪年」——段可能横跨几十年，
+#    《高祖本纪》有的段从汉五年一直写到高后八年，于是「即皇帝位」被配成高后八年。
+# 结论：只认「答案句自己带着的纪年」。句首裸纪年（「五年，…」）另算，且必须
+# 同篇出现过「汉元年」才按汉纪年推，并明确写成推定。
 
 
-def annotate(question: str, answer: str) -> str:
-    """问句在问年份、且答案正文里本来就有纪年时，追加一行公元年换算。"""
+@lru_cache(maxsize=200)
+def chapter_text(doc_id: str) -> str:
+    path = CORPUS / f"{doc_id}.md"
+    if not path.exists():
+        return ""
+    return path.read_text(encoding="utf-8").replace("\r\n", "\n")
+
+
+def _bare_year_at_start(sentence: str) -> tuple[str, int] | None:
+    """句首的裸纪年：「五年，高祖与诸侯兵共击楚军，与项羽决胜垓下」。"""
+    match = re.match(rf"^(?P<num>{_NUM})年[，、]", (sentence or "").strip())
+    if not match:
+        return None
+    num = cn_to_int(match.group("num"))
+    if not 1 <= num <= 12:
+        return None
+    return f"{match.group('num')}年", num
+
+
+def _chapter_of(contexts) -> str:
+    for item in contexts or []:
+        chunk = getattr(item, "chunk", None)
+        if chunk is not None:
+            return getattr(chunk, "doc_id", "") or ""
+    return ""
+
+
+def annotate(question: str, answer: str, contexts=None) -> str:
+    """问年份时补一行公元年，依据只取答案句自己。
+
+    1. 句中有显式纪年（「二世元年」「汉五年」）——直接换算；
+    2. 句首是裸纪年（「五年，…」）——同篇有「汉元年」才按汉纪年推，并写明是推断。
+    """
     if not answer or not YEAR_ASK.search(question or ""):
         return answer
     found = find_era(answer)
-    if not found:
+    if found:
+        raw, bce = found
+        return f"{answer}\n\n（按通行年表换算：原文「{raw}」约为{_fmt(bce)}；年表为外部纪年，非《史记》原文。）"
+    doc_id = _chapter_of(contexts)
+    if not doc_id or "汉元年" not in chapter_text(doc_id):
         return answer
-    raw, bce = found
-    return f"{answer}\n\n（按通行年表换算：原文「{raw}」约为{_fmt(bce)}；年表为外部纪年，非《史记》原文。）"
-
+    for sentence in re.split(r"(?<=[。！？])", answer):
+        bare = _bare_year_at_start(sentence)
+        if not bare:
+            continue
+        raw, num = bare
+        bce = load_eras()["高祖"] + num - 1
+        return (
+            f"{answer}\n\n"
+            f"（答案句首只写「{raw}」，未写朝代；本篇以「汉元年」起纪年，"
+            f"按通行年表推为汉{raw}，约为{_fmt(bce)}。这是依同篇纪年体例推定，非原句直书；"
+            f"年表为外部纪年，非原文。）"
+        )
+    return answer
